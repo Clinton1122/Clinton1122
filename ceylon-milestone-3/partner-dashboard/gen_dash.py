@@ -58,6 +58,22 @@ CSS='''<style>
 .zday{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
 .zday b{font-family:var(--h);font-size:20px;letter-spacing:-.2px}
 .zday span{font-size:13.5px;color:var(--mut);font-weight:600}
+.zreq{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 20px 8px;margin-top:22px}
+.zreqh{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.zreqh b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zreqh span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.zrq{display:grid;grid-template-columns:56px 1fr 140px 130px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.zrq:last-child{border-bottom:0}
+.zrq img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zrq b{display:block;font-size:15px}
+.zrq small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrq .amt{text-align:right;font-weight:800;font-size:15px}
+.zrq .amt small{font-weight:600}
+.zct{text-align:right}.zct b{font-family:var(--h);font-size:20px;color:var(--bad)}
+.zacts{display:flex;gap:8px}
+.zcanc{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.zcanc .q3{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tcf{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#FFF1A8;color:#5C4A00;font-size:11.5px;font-weight:800;margin-left:6px;white-space:nowrap}
 .zbr{display:grid;grid-template-columns:84px 56px 1.4fr 1fr 150px 130px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:8px}
 .zbr .tm{font-family:var(--h);font-size:19px;font-weight:700}
 .zbr img{width:56px;height:56px;border-radius:10px;object-fit:cover}
@@ -208,12 +224,16 @@ F=[]
 # ---------- Z1 TODAY ----------
 F.append(frame('z1','Partner · Today · desktop 1440',hd('Today')+'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
- <div class="pt"><h1>Good morning, Arkam</h1><p><b>2 things need you today.</b> Daniel's refund reply is due first, <span class="hot">in 7 h 53 m</span>.</p></div>
+ <div class="pt"><h1>Good morning, Arkam</h1><p><b>4 things need you today.</b> Daniel's refund reply is due first, <span class="hot">in 9 h 45 m</span>.</p></div>
  <div class="zg">
   <div>
    <div class="zh2">Needs you</div>
    <div class="zneed hot"><div><span class="k2"><svg class="i s"><use href="#back"/></svg>Refund request</span><h3>Daniel Okafor asked for a refund</h3><p>Pidurangala sunset hike · Wed 23 Sep, 4:00 PM · 2 adults</p><q>I've come down with a fever and the doctor says I should rest for three days.</q></div>
-    <div class="clk"><b>7 h 53 m</b><small>to reply, by 8:05 PM today</small><span class="btn p">Reply to Daniel</span></div></div>
+    <div class="clk"><b>9 h 45 m</b><small>to reply, by 8:05 PM today</small><span class="btn p">Reply to Daniel</span></div></div>
+   <div class="zneed"><div><span class="k2" style="color:var(--ink)"><svg class="i s"><use href="#cal"/></svg>New booking request</span><h3>Laura Gomez wants to book</h3><p>Kandy temple and tea country · Fri 2 Oct, 6:30 PM · 1 adult · you'd receive USD 150.09</p><p style="font-size:13px;color:var(--mut)">Laura isn't charged until you accept. Declining now doesn't affect your ranking.</p></div>
+    <div class="clk"><b style="color:var(--ink)">10 h 45 m</b><small>to accept, by 9:05 PM today</small><span class="btn d">Accept or decline</span></div></div>
+   <div class="zneed"><div><span class="k2"><svg class="i s"><use href="#back"/></svg>Refund request</span><h3>Aisha Khan asked for a refund</h3><p>Kandy temple and tea country · Wed 23 Sep, 6:30 PM · 2 adults</p><q>Our train from Ella was cancelled and we can't reach Kandy until Thursday.</q></div>
+    <div class="clk"><b style="color:var(--ink)">11 h 20 m</b><small>to reply, by 9:40 PM today</small><span class="btn">Reply to Aisha</span></div></div>
    <div class="zneed"><div><span class="k2" style="color:var(--info)"><svg class="i s"><use href="#chat"/></svg>Message, 3 hours ago</span><h3>Emma Walsh is waiting for an answer</h3><p>Sigiriya sunrise climb · Sat 26 Sep · 2 adults</p><q>Hi! Could you pick us up from our hotel in Dambulla instead of Sigiriya?</q></div>
     <div class="clk"><small style="margin-top:0">Most partners reply within 1 hour</small><span class="btn">Reply</span></div></div>
    <div class="zh2" style="margin-top:28px">Today, Tue 22 Sep</div>
@@ -236,8 +256,11 @@ def br(t,img,title,who,st,amt,sub=''):
     return f'<div class="zbr"><div class="tm">{t}</div><img src="@img:{img}:120" alt=""><div><b>{title}</b><small>{who}</small></div><div><small style="margin:0">{sub}</small></div><div>{st}</div><div class="amt n">USD {amt}<small>you receive</small></div></div>'
 F.append(frame('z2','Partner · Bookings · Upcoming · desktop 1440',hd('Bookings')+'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
- <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Bookings</h1><p><b>14 upcoming</b> in the next 7 days, 33 guests.</p></div><div class="seg"><span class="on">List</span><span>Calendar</span></div></div>
- <div class="zfil"><span class="zchip on">Upcoming 14</span><span class="zchip">Today 3</span><span class="zchip">Past</span><span class="zchip">Cancelled</span><span class="zchip"><svg class="i s"><use href="#filter"/></svg>All listings</span><span class="zsearch"><svg class="i s"><use href="#search"/></svg>Name or booking reference</span></div>
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Bookings</h1><p><b>2 new requests</b> to accept. <b>14 upcoming</b> in the next 7 days, 33 guests.</p></div><div class="seg"><span class="on">List</span><span>Calendar</span></div></div>
+ <div class="zfil"><span class="zchip on">Upcoming 14</span><span class="zchip">Requests 2</span><span class="zchip">Today 3</span><span class="zchip">Past</span><span class="zchip">Cancelled</span><span class="zchip"><svg class="i s"><use href="#filter"/></svg>All listings</span><span class="zsearch"><svg class="i s"><use href="#search"/></svg>Name or booking reference</span></div>
+ <div class="zreq"><div class="zreqh"><b>New booking requests</b><span>Accept or decline within 24 hours. Travellers aren't charged until you accept. Declining doesn't affect your ranking; cancelling after you accept does.</span></div>
+ <div class="zrq"><img src="@img:kandy-temple:120" alt=""><div><b>Laura Gomez</b><small>Kandy temple and tea country · <b style="display:inline;font-size:13px">Fri 2 Oct, 6:30 PM</b> · 1 adult</small></div><div class="amt n">USD 150.09<small>you'd receive</small></div><div class="zct"><b>10 h 45 m</b><small>by 9:05 PM today</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div>
+ <div class="zrq"><img src="@img:sigiriya:120" alt=""><div><b>Kenji Watanabe</b><small>Sigiriya sunrise climb · <b style="display:inline;font-size:13px">Sat 3 Oct, 5:30 AM</b> · 2 adults</small></div><div class="amt n">USD 300.17<small>you'd receive</small></div><div class="zct"><b style="color:var(--ink)">20 h</b><small>by 6:20 AM tomorrow</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div></div>
  <div class="zday"><b>Today, Tue 22 Sep</b><span>2 more today</span></div>
  '''+br('4:00 PM','pidurangala','Lena Fischer + 3','Pidurangala sunset hike · 4 adults',pill('Booked','neu'),'214.40','Pickup Habarana 3:15 PM')+br('6:30 PM','kandy-temple','Ravi Menon','Kandy temple and tea country · 1 adult',pill('Booked','neu'),'150.09','Meets at the Temple gate')+'''
  <div class="zday"><b>Tomorrow, Wed 23 Sep</b><span>3 bookings, 7 guests</span></div>
@@ -267,11 +290,11 @@ F.append(frame('z3','Partner · Booking details · Emma Walsh · desktop 1440',h
     <div class="ln"><span>Commission, 10% of your price</span><span class="dl"></span><span class="v n">−28.00</span></div>
     <div class="ln"><span>VAT handling fee</span><span class="dl"></span><span class="v n">−2.23</span></div>
     <div class="ln sum"><span>You receive</span><span class="dl"></span><span class="v n">USD 300.17</span></div>
-    <div class="ft">Paid out on Mon 28 Sep, after the trip. Emma paid USD 358.40 in total, including a USD 28.00 service fee to Ceylon Nooks that isn't taken from your earnings.</div></div>
-   <div class="zbox" style="margin-top:14px"><h3>Booking actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change pickup or guide</span><span class="btn">Offer Emma another date</span><span class="btn">Print guest list</span></div></div>
+    <div class="ft">Paid on Mon 28 Sep, the first Monday after the trip starts. Emma paid USD 358.40 in total, including a USD 28.00 service fee to Ceylon Nooks that isn't taken from your earnings.</div></div>
+   <div class="zbox" style="margin-top:14px"><h3>Booking actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change pickup or guide</span><span class="btn">Offer Emma another date</span><span class="btn">Print guest list</span></div>
+    <div class="zcanc"><span>Can't run this booking?</span><span class="q3">Cancel booking</span></div></div>
   </div>
  </div>
- <div class="zquiet"><span>Booking reference CNE71232877 · Emma paid by card · <b>Something wrong with this booking?</b></span><span class="q2">Get help with this booking</span></div>
 </div>'''))
 # ---------- Z4 GET HELP (alternatives first) ----------
 def alt(icon,t,s,b): return f'<div class="zalt"><span class="ic"><svg class="i"><use href="#{icon}"/></svg></span><div><b>{t}</b><small>{s}</small></div><span class="btn sm">{b}</span></div>'
@@ -308,7 +331,7 @@ F.append(frame('z5','Partner · Cancel a booking · filled in, ready to send · 
    <li><svg class="i s" style="color:var(--mut)"><use href="#back"/></svg><span><b>Emma gets USD 358.40 back</b>, everything she paid, with no fee.</span></li>
    <li><svg class="i s" style="color:var(--mut)"><use href="#wallet"/></svg><span><b>You won't receive USD 300.17</b> for this booking. If it had been paid out, it would come off your next payout.</span></li>
    <li><svg class="i s" style="color:var(--mut)"><use href="#cal"/></svg><span><b>Sat 26 Sep, 5:30 AM closes</b> for new bookings of this trip.</span></li>
-   <li><svg class="i s" style="color:var(--bad)"><use href="#alert"/></svg><span><b style="color:var(--bad)">This would be your 2nd cancellation in 12 months.</b> At 3, our team reviews your listings and may pause them.</span></li>
+   <li><svg class="i s" style="color:var(--bad)"><use href="#alert"/></svg><span><b style="color:var(--bad)">Cancelling after you accept affects your ranking in search.</b> You've cancelled 1 accepted booking this year. <span class="tcf">To confirm with Akila</span></span></li>
   </ul></div>
  </div>
 </div>'''))
@@ -422,27 +445,29 @@ F.append(frame('z12','Partner · Account · Business and notifications · deskto
 </div>'''))
 # ---------- PHONES ----------
 F.append(phone('z13','Partner · Today · phone 390','''<div class="phd"><!--LOGOSM--><span class="sp" style="flex:1"></span><span class="icb" style="width:36px;height:36px"><svg class="i s"><use href="#bell"/></svg><span class="dot"></span></span></div>
-<div class="zph"><div class="hi">Good morning, Arkam</div><div class="hi2">2 things need you today.</div>
-<div class="zpn"><span class="k2">Refund request</span><b>Daniel Okafor asked for a refund</b><div style="font-size:13px;color:var(--mut);margin-top:2px">Pidurangala sunset hike · Wed 23 Sep</div><div class="r2"><strong>7 h 53 m</strong><span class="btn p sm">Reply</span></div></div>
+<div class="zph"><div class="hi">Good morning, Arkam</div><div class="hi2">4 things need you today.</div>
+<div class="zpn"><span class="k2">Refund request</span><b>Daniel Okafor asked for a refund</b><div style="font-size:13px;color:var(--mut);margin-top:2px">Pidurangala sunset hike · Wed 23 Sep</div><div class="r2"><strong>9 h 45 m</strong><span class="btn p sm">Reply</span></div></div>
+<div class="zpn2"><span class="k2" style="color:var(--ink)">New booking request · 10 h 45 m to accept</span><b>Laura Gomez wants to book</b><p>Kandy temple and tea · Fri 2 Oct · 1 adult</p></div>
+<div class="zpn2"><span class="k2">Refund request · 11 h 20 m to reply</span><b>Aisha Khan asked for a refund</b><p>Kandy temple and tea · Wed 23 Sep</p></div>
 <div class="zpn2"><span class="k2" style="color:var(--info)">Message, 3 hours ago</span><b>Emma Walsh is waiting</b><p>“Could you pick us up from our hotel in Dambulla…”</p></div>
 <div class="zh2" style="margin-top:18px">Today, Tue 22 Sep</div>
 <div class="zpt" style="opacity:.55"><span class="tm">5:30</span><div><b>Sigiriya sunrise climb</b><small>Olivia Chen · 2 adults · ended</small></div></div>
 <div class="zpt"><span class="tm">4:00</span><div><b>Pidurangala sunset hike</b><small>Lena Fischer + 3 · pickup 3:15 PM</small></div></div>
 <div class="zpt" style="border-bottom:0"><span class="tm">6:30</span><div><b>Kandy temple and tea country</b><small>Ravi Menon · 1 adult</small></div></div>
 </div>'''+tb('Today')))
-F.append(phone('z14','Partner · Booking details, bottom of page · phone 390','''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Emma Walsh, Sat 26 Sep</div>
+F.append(phone('z14','Partner · Booking details, booking actions · phone 390','''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Emma Walsh, Sat 26 Sep</div>
 <div class="zph">
 <div class="rc" style="padding:14px 16px"><h3>Your money</h3><div class="ln" style="font-size:13.5px"><span>Your price, 2 adults</span><span class="dl"></span><span class="v n">280.00</span></div><div class="ln" style="font-size:13.5px"><span>VAT for you</span><span class="dl"></span><span class="v n">+50.40</span></div><div class="ln" style="font-size:13.5px"><span>Commission 10%</span><span class="dl"></span><span class="v n">−28.00</span></div><div class="ln" style="font-size:13.5px"><span>VAT handling</span><span class="dl"></span><span class="v n">−2.23</span></div><div class="ln sum" style="font-size:14.5px"><span>You receive</span><span class="dl"></span><span class="v n">USD 300.17</span></div></div>
-<div class="zbox" style="margin-top:12px;padding:16px"><h3>Booking actions</h3><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><span class="btn sm">Message Emma</span><span class="btn sm">Change pickup or guide</span><span class="btn sm">Offer another date</span></div></div>
-<div style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.6">Booking reference CNE71232877<br>Emma paid by card on Mon 7 Sep<br><b style="color:var(--body)">Something wrong with this booking?</b> <span style="color:var(--body);font-weight:700;text-decoration:underline;text-underline-offset:3px">Get help</span></div>
+<div class="zbox" style="margin-top:12px;padding:16px"><h3>Booking actions</h3><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><span class="btn sm">Message Emma</span><span class="btn sm">Change pickup or guide</span><span class="btn sm">Offer another date</span></div><div class="zcanc" style="margin-top:14px"><span>Can't run this booking?</span><span class="q3">Cancel booking</span></div></div>
+<div style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);line-height:1.6">Booking reference CNE71232877<br>Emma paid by card on Mon 7 Sep</div>
 </div>'''+tb('Bookings')))
 # ---------- NOTES ----------
 F.append('''<div class="fig-frame doc" id="z15" data-name="Notes · The rest of the partner dashboard">
 <div class="k">Notes · partner dashboard</div>
 <h1 style="font-size:40px">The rest of the partner dashboard, and how a partner cancels</h1>
-<p class="lede">Seven tabs, one job each. Today puts what needs the partner first, at full size. Every other tab is a place to look things up or change them. Cancelling an accepted booking exists, as Akila asked, but it's deliberately hard to reach.</p>
+<p class="lede">Seven tabs, one job each. Today puts what needs the partner first, at full size. Every other tab is a place to look things up or change them. Cancelling an accepted booking exists, as Akila asked: findable from the booking, but deliberate.</p>
 <div class="flow" style="margin-top:36px">
- <div class="fs"><em>Step 1 · Booking page</em><b>No cancel button</b><span>The booking page only offers helpful actions. At the very bottom, in grey: “Something wrong with this booking? Get help”.</span></div><div class="ar"><svg class="i"><use href="#arrow"/></svg></div>
+ <div class="fs"><em>Step 1 · Booking page</em><b>A quiet “Cancel booking” link</b><span>Under the booking actions, after the helpful ones: “Can't run this booking? Cancel booking”. Easy to find, but never the first thing you see.</span></div><div class="ar"><svg class="i"><use href="#arrow"/></svg></div>
  <div class="fs"><em>Step 2 · What's the problem?</em><b>Alternatives first</b><span>Move to another date, change the guide or vehicle, message the traveller, cancel a day for weather, or ask our team. “Cancel this booking” is a quiet link under them.</span></div><div class="ar"><svg class="i"><use href="#arrow"/></svg></div>
  <div class="fs"><em>Step 3 · Cancel form</em><b>Reason, consequences, confirm</b><span>A reason and a note are required. The partner sees what they lose, types the booking reference and ticks a box. Within 48 hours of the trip they must call us instead.</span></div><div class="ar"><svg class="i"><use href="#arrow"/></svg></div>
  <div class="fs"><em>Step 4 · Our team</em><b>Checked before it happens</b><span>The booking stays on until our team confirms, within 2 hours. We try to save it first. Only then is the traveller told and fully refunded.</span></div>
