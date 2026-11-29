@@ -1044,7 +1044,7 @@ const decideTxt=t=>{const by=decideBy(t);return by<new Date(+NOW+72*HOUR)&&by>=n
 
 /* Payment (Akila, 26 Oct). Four states, matching the admin bookings table:
    paid     paid in full at booking (Pay now)
-   later    Reserve now, pay later: the card is charged automatically 5 days before the start
+   later    Reserve now, pay later: the card is charged automatically on the charge date (set by the listing's policy); the UI shows only the date
    pending  Pay now chosen, but the payment hasn't reached us yet (for example, waiting on the bank)
    failed   the bank declined it; the spot is held for a while so the traveller can pay another way
    Cancelled bookings show their refund instead. */
@@ -1398,7 +1398,7 @@ function policy(){
     <p style="font-size:14px">Every booking has a cancellation policy, shown on the booking as real dates. For example: full refund until Sat 26 Sep, then 50% back until Wed 30 Sep, then no refund.</p>
     <p class="note ok" style="margin-top:12px"><b>Inside a refund period:</b> cancel from your booking and it’s done straight away. You get that % of what you paid, less 5% of the refund for payment processing (minimum $1).</p>
     <p class="note warn" style="margin-top:8px"><b>After the refund periods:</b> you can still ask for a refund if something unexpected happens. We ask your host first, then our team decides, usually within 2 to 3 days. Your booking stays on while we look at it, and your host might offer you a new date instead.</p>
-    <p class="note info" style="margin-top:8px"><b>Reserve now, pay later:</b> your card is charged 2 days before your full refund ends, or 5 days before the start if that’s earlier. We email you 3 days before. Cancel before the charge and you’re never charged.</p>
+    <p class="note info" style="margin-top:8px"><b>Reserve now, pay later:</b> your card is charged automatically on the date shown on your booking. We email you 3 days before. Cancel before the charge and you’re never charged.</p>
     <ul style="font-size:13px;color:var(--cn-body);margin:12px 0 0;padding-left:18px;line-height:1.7">
       <li>If your host cancels, or it was their fault, you get everything back with no fee.</li>
       <li>No-show without cancelling: no refund.</li>

@@ -1080,7 +1080,7 @@ function popCancel(){
 }
 function popBnpl(){
   const s=startAt(),t=total(),f=gw(t);
-  openModal(`${mhead('Reserve now &amp; pay later')}<div class="mb-body"><p>Secure your spot today with no upfront payment. Your card is charged automatically on the earlier of 5 days before your experience or 2 days before your full refund ends. No extra fees.</p>
+  openModal(`${mhead('Reserve now &amp; pay later')}<div class="mb-body"><p>Secure your spot today with no upfront payment. ${s?`Your card is charged automatically on ${dLong(chargeOn())}.`:'Your card is charged automatically on a set date before your experience. You’ll see the date when you pick one.'} No extra fees.</p>
   <ol class="ssteps">
    <li><span class="n">1</span><div><b>Find your experience</b><p>Choose the experience you love. Your spot is held with no upfront payment.</p></div></li>
    <li><span class="n">2</span><div><b>Make a reservation</b><p>Reserve now with zero stress. Your card is checked but not charged.</p>${s?`<span class="when">Today</span>`:''}</div></li>
