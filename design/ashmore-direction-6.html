@@ -657,6 +657,51 @@ p{margin:0}
 .tagline .wrap{padding-block:clamp(2.5rem,5vw,4rem);text-align:center}
 .tagline p{font-family:var(--display);font-weight:300;font-size:var(--s-xl);line-height:1.1;letter-spacing:-.01em}
 .tagline em{font-style:italic;color:var(--coral)}
+
+/* treatment page additions */
+.tx-tag{font-family:var(--display);font-style:italic;font-weight:300;font-size:var(--s-xl);color:var(--coral);line-height:1.1;margin-top:-.25rem}
+.who-intro{display:grid;gap:1rem;align-content:start}
+.who-intro p{color:var(--mute);font-size:var(--s-md);max-width:44ch}
+.who-list{display:grid;gap:1rem}
+.who-list.many .who-card{grid-template-columns:minmax(0,6.5rem) minmax(0,1fr)}
+.who-card .acts .btn{padding:.7rem 1rem}
+.tx-book .detail{font-family:var(--display);font-size:var(--s-md);color:var(--ink)}
+.kai .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
+.kai h2{font-size:var(--s-2xl);max-width:12ch;margin:.5rem 0 1rem}
+.kai p:not(.label){color:var(--mute);font-size:var(--s-md);max-width:40ch}
+.kai-pics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;list-style:none;margin:0;padding:0}
+.kai-pic{aspect-ratio:1;border-radius:50%;background:var(--bg-2);border:2px dashed var(--hair);display:grid;place-items:center;text-align:center}
+.kai-pic b{display:block;font-family:var(--display);font-style:italic;font-weight:300;font-size:var(--s-2xl);color:var(--coral)}
+.kai-pic span{display:block;font-size:var(--s-xs);color:var(--mute)}
+@media (max-width:860px){.kai .wrap{grid-template-columns:1fr}}
+/* clinician focus areas (player-card style stat bars) */
+.pf-focus{border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--bg);padding:1rem 1.15rem 1.1rem;max-width:36rem}
+.pf-focus-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;margin-bottom:.8rem}
+.pf-focus-h b{font-family:var(--display);font-weight:400;font-size:var(--s-lg)}
+.pf-focus-h span{font-size:var(--s-xs);color:var(--mute)}
+.pf-focus ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.pf-focus li{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr) 6.75rem;gap:.85rem;align-items:center}
+.f-name{font-weight:500;font-size:var(--s-sm);line-height:1.25}
+.f-meter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;height:.55rem}
+.f-meter i{background:var(--bg-2);border-radius:2px}
+.f-meter i.on{background:var(--coral)}
+.f-lvl{font-size:var(--s-xs);color:var(--mute);text-align:right}
+.pf-ohts .pf-focus{background:var(--bg)}
+.pf-ph{display:grid;place-items:center}
+.pf-ph b{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(4rem,3rem + 3vw,6rem);color:var(--coral)}
+.pf-ph span{position:absolute}
+.pf-todo{font-size:var(--s-xs);color:var(--mute);border-left:2px solid var(--coral);padding-left:.75rem}
+@media (max-width:520px){.pf-focus li{grid-template-columns:minmax(0,1fr) auto}.f-meter{grid-column:1/-1;grid-row:2}}
+/* mobile quick-action bar */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{display:flex;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:.6rem 16px calc(.6rem + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--hair)}
+  .mbar .btn{flex:1;justify-content:center}
+  .mbar-call{background:var(--bg-2);color:var(--ink);border:1px solid var(--hair)}
+  body{padding-bottom:4.6rem}
+}
+.urgent .u-note{display:block;font-size:var(--s-sm);font-weight:500;opacity:.85;margin-top:.15rem}
+.tm{font-size:.4em;vertical-align:1.1em;letter-spacing:0;margin-left:.04em}
 </style>
 
 <!-- Lacework pattern drawn after Ashmore House's cast-iron verandah lace; one per surface colour -->
@@ -735,9 +780,9 @@ p{margin:0}
 
   <section class="facts-strip" aria-label="Ashmore at a glance">
     <div class="wrap">
-      <p class="fact"><b>35</b><span>Celebrating thirty-five years of<br>caring for Ballarat's smiles</span></p>
-      <p class="fact"><b>7</b><span>clinicians, with over 100 years<br>of combined experience</span></p>
-      <p class="fact"><b>Same day</b><span>emergency<br>appointments</span></p>
+      <p class="fact"><b>45</b><span>Celebrating forty-five years of<br>caring for Ballarat's smiles</span></p>
+      <p class="fact"><b>8</b><span>clinicians, with over 110 years<br>of combined experience</span></p>
+      <p class="fact"><b>Same day</b><span>emergencies guaranteed*<br><small>*If you call before 12:30pm</small></span></p>
     </div>
   </section>
 
@@ -756,21 +801,22 @@ p{margin:0}
       </div>
       <div class="t-rows">
         <div class="t-row"><h3>Keep teeth healthy</h3><ul>
-          <li><a href="#treatments">Hygiene + prevention <span>→</span></a></li>
-          <li><a href="#treatments">Fillings <span>→</span></a></li>
-          <li><a href="#treatments">Kids dental <span>→</span></a></li></ul></div>
+          <li><a href="#hygiene">Hygiene + prevention <span>→</span></a></li>
+          <li><a href="#fillings">Fillings <span>→</span></a></li>
+          <li><a href="#kids">Kids dental <span>→</span></a></li></ul></div>
         <div class="t-row"><h3>Fix a problem</h3><ul>
           <li><a href="#emergency">Emergency treatment <span>→</span></a></li>
-          <li><a href="#treatments">Root canals <span>→</span></a></li>
-          <li><a href="#treatments">Wisdom teeth <span>→</span></a></li>
+          <li><a href="#root-canals">Root canals <span>→</span></a></li>
+          <li><a href="#wisdom-teeth">Wisdom teeth <span>→</span></a></li>
           <li><a href="#implants">Implants <span>→</span></a></li>
-          <li><a href="#treatments">Dentures <span>→</span></a></li></ul></div>
+          <li><a href="#dentures">Dentures <span>→</span></a></li></ul></div>
         <div class="t-row"><h3>Change your smile</h3><ul>
-          <li><a href="#invisalign">Invisalign (clear aligners) <span>→</span></a></li>
-          <li><a href="#treatments">Braces <span>→</span></a></li>
-          <li><a href="#treatments">Crowns + veneers <span>→</span></a></li>
-          <li><a href="#treatments">Bleaching <span>→</span></a></li>
-          <li><a href="#treatments">Bonding <span>→</span></a></li></ul></div>
+          <li><a href="#invisalign">Invisalign™ <span>→</span></a></li>
+          <li><a href="#clear-aligners">Clear aligners <span>→</span></a></li>
+          <li><a href="#braces">Braces <span>→</span></a></li>
+          <li><a href="#crowns-veneers">Crowns + veneers <span>→</span></a></li>
+          <li><a href="#bleaching">Bleaching <span>→</span></a></li>
+          <li><a href="#bonding">Bonding <span>→</span></a></li></ul></div>
         <div class="t-row calm-row"><h3>Feel calmer</h3><ul>
           <li><a href="#anxious-patients">Anxious patients <span>→</span></a></li>
           <li><a href="#anxious-patients">Sleep dentistry <span>→</span></a></li></ul></div>
@@ -783,9 +829,9 @@ p{margin:0}
       <div class="team-head">
         <div>
           <p class="label kicker">Our team</p>
-          <h2 class="sec-title" id="team-h">Seven clinicians, one house.</h2>
+          <h2 class="sec-title" id="team-h">Eight clinicians, one house.</h2>
         </div>
-        <p>Our five dentists and two oral health therapists have over 100 years of combined experience, supported by more than twenty skilled staff. Your smile is in safe hands. Choose who you'd like to see, or book with whoever is next available.</p>
+        <p>Five dentists. Three oral health therapists. More than 110 years of combined clinical experience. Supported by a team of over 20 dedicated staff, we bring together experience, expertise and genuine care under one roof. Choose who you'd like to see, or book with whoever is next available.</p>
       </div>
       <div class="team-tools">
         <div class="filters" role="group" aria-label="Show">
@@ -831,6 +877,11 @@ p{margin:0}
             <div class="card-body"><h3>Samantha Georgeallis</h3><p>Oral health therapist</p></div>
             <div class="card-acts"><a class="tlink" href="#team-samantha">Learn more</a><a class="btn btn-light" href="#book" aria-label="Book now with Samantha Georgeallis">Book now</a></div>
           </li>
+          <li class="card" data-kind="t">
+            <div class="portrait"><b aria-hidden="true">GL</b></div>
+            <div class="card-body"><h3>Gabby Lindsay</h3><p>Oral health therapist</p></div>
+            <div class="card-acts"><a class="tlink" href="#team-gabby">Learn more</a><a class="btn btn-light" href="#book" aria-label="Book now with Gabby Lindsay">Book now</a></div>
+          </li>
       </ul>
     </div>
   </section>
@@ -858,7 +909,8 @@ p{margin:0}
       <div class="copy">
         <p class="label">Ashmore House</p>
         <h2 id="house-h">Built in the gold rush. Still looking after Ballarat.</h2>
-        <p>Ashmore House went up at the height of Ballarat's gold rush in the late 1800s: brickwork, decorative cornices and cast-iron lace on the verandah. The practice inside has been caring for Ballarat for 35 years.</p>
+        <p>Built during Ballarat's late 1800s gold rush era, Ashmore House has stood through generations of history. Today, it is home to Ashmore Dentistry, where heritage charm meets modern dentistry, and where we've been caring for Ballarat smiles for generations.</p>
+        <p>Step inside, and you'll find a house with history, a team with experience and a place where you're always welcome.</p>
         <p class="addr">11 Drummond Street South, Ballarat VIC 3350</p>
         <p><a class="tlink" href="#about">The story of Ashmore House</a></p>
       </div>
@@ -892,7 +944,7 @@ p{margin:0}
         <div class="acts"><a class="btn btn-light" href="#book">Book online</a><a class="tlink" href="#visit">Hours, parking and paying</a></div>
         </div>
       </div>
-      <figure class="hv-photo"><div class="pic"><img src="img/reception-phone.jpg" loading="lazy" alt="A smiling receptionist in Ashmore scrubs on the phone at the front desk, the pink Ashmore Dentistry sign on the wall behind her."></div><figcaption>Rather talk to someone? Reception answers from 8:30am, Monday to Friday.</figcaption></figure>
+      <figure class="hv-photo"><div class="pic"><img src="img/reception-phone.jpg" loading="lazy" alt="A smiling receptionist in Ashmore scrubs on the phone at the front desk, the pink Ashmore Dentistry sign on the wall behind her."></div><figcaption>Prefer to talk to someone? Reception answers calls from 8:30am, Monday to Friday.</figcaption></figure>
     </div>
   </section>
 </main>
@@ -919,10 +971,10 @@ p{margin:0}
           <legend class="sr">Things that would help</legend>
           <label class="ask-row"><input type="checkbox" id="a-explain" data-note="Please explain each step before you do it."><span><b>Explain each step first</b><span>Know what's coming before it happens.</span></span></label>
           <label class="ask-row"><input type="checkbox" id="a-signal" data-note="I'd like to agree on a signal for when I need a break."><span><b>Agree on a stop signal</b><span>Raise a hand, and everything pauses.</span></span></label>
-          <label class="ask-row"><input type="checkbox" id="a-talk" data-note="For my first visit, I'd like to talk first, with no treatment."><span><b>Just talk on the first visit</b><span>Meet the dentist and ask questions. Nothing else.</span></span></label>
+          <label class="ask-row"><input type="checkbox" id="a-talk" data-note="For my first visit, I'd like to talk first, with no treatment."><span><b>Just talk on the first visit</b><span>Meet your dentist and ask questions. Nothing else.</span></span></label>
           <label class="ask-row"><input type="checkbox" id="a-long" data-note="Could I have a longer appointment, so it doesn't feel rushed?"><span><b>A longer appointment</b><span>More time, so nothing feels rushed.</span></span></label>
           <label class="ask-row"><input type="checkbox" id="a-years" data-note="It's been a long time since I last saw a dentist."><span><b>It's been a while</b><span>No judgement. It helps the team plan.</span></span></label>
-          <label class="ask-row"><input type="checkbox" id="a-sleep" data-note="I'd like to ask about sleep dentistry."><span><b>Ask about sleep dentistry</b><span>Find out whether it's an option for you.</span></span></label>
+          <label class="ask-row"><input type="checkbox" id="a-sleep" data-note="I'd like to ask about sleep dentistry."><span><b>Ask about sleep dentistry</b><span>Find out whether sleep dentistry is an option for you.</span></span></label>
         </fieldset>
         <div class="more">
           <label for="a-other">Anything else we should know?</label>
@@ -939,7 +991,7 @@ p{margin:0}
           <button class="btn btn-dark" type="button" id="copyNote">Copy note</button>
           <span class="status" id="copyStatus" role="status"></span>
         </div>
-        <p class="how">Tell the team which of these matter most. They'll plan your visit around them.</p>
+        <p class="how">Tell our team which of these matter most. We will plan your visit around them.</p>
       </aside>
     </div>
   </section>
@@ -965,13 +1017,13 @@ p{margin:0}
       <div>
         <p class="label kicker">Sleep dentistry</p>
         <h2 id="sleep-h">If you'd rather not be awake for it.</h2>
-        <p>Sleep dentistry uses medication so you're deeply relaxed, or asleep, while your dentist works. It can help if a visit feels too much to manage awake, or if you need a lot of treatment in one go.</p>
+        <p>Sleep dentistry uses medication so you're deeply relaxed, or asleep, while your dentist works. This is completed and 100% monitored by a Medical Specialist Anaesthetist. It can help if a visit feels too much to manage awake, or if you need a lot of treatment in one go.</p>
       </div>
       <div class="pay2">
-        <div><b>Is it right for me?</b><p>Your dentist checks your health and the treatment you need before recommending it.</p></div>
+        <div><b>Is it right for me?</b><p>Your dentist will consult with you and give you options and recommendations based on your suitability.</p></div>
         <div><b>How do I prepare?</b><p>You'll get clear written instructions, including when to stop eating and drinking.</p></div>
         <div><b>Getting home</b><p>Bring someone who can take you home and stay with you for the rest of the day.</p></div>
-        <div><b>What it costs</b><p>You'll get a written quote before you book.</p></div>
+        <div><b>What it costs</b><p>Cost depends on the amount of work and time required. You will get a written quote after your initial consultation.</p></div>
       </div>
     </div>
   </section>
@@ -1092,7 +1144,7 @@ p{margin:0}
       <div class="tx-copy">
         <p class="crumb"><a href="#home">Home</a> / Treatments</p>
         <h1 id="ov-h">Treatments. <em style="font-style:italic">Sorted by what you need.</em></h1>
-        <p class="tx-lede">Our treatments, grouped by the reason you'd come in. Every one starts with a conversation, and you'll know the cost before anything begins.</p>
+        <p class="tx-lede">Our treatments are grouped by the reason you'd come in. Every one starts with a conversation, and you'll know the cost before anything begins.</p>
       </div>
       <aside class="ov-side" aria-labelledby="ov-side-h">
         <h2 id="ov-side-h">Not sure which one you need?</h2>
@@ -1106,33 +1158,34 @@ p{margin:0}
       <div class="tgroup">
         <div><h2>Keep teeth healthy</h2><p>Regular care for the whole family.</p></div>
         <ul class="tcards">
-          <li><a class="tcard" href="#treatments"><b>Hygiene + prevention <span>→</span></b><p>Check-ups, cleans and advice to stop problems early.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Fillings <span>→</span></b><p>Repair decay and small breaks.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Kids dental <span>→</span></b><p>Gentle first visits and check-ups for children.</p></a></li>
+          <li><a class="tcard" href="#hygiene"><b>Hygiene + prevention <span>→</span></b><p>Check-ups, cleans and advice to stop problems early.</p></a></li>
+          <li><a class="tcard" href="#fillings"><b>Fillings <span>→</span></b><p>Repair decay and small breaks.</p></a></li>
+          <li><a class="tcard" href="#kids"><b>Kids dental <span>→</span></b><p>Gentle first visits and check-ups for children.</p></a></li>
         </ul>
       </div>
       <div class="tgroup">
         <div><h2>Fix a problem</h2><p>When something hurts, breaks or is missing.</p></div>
         <ul class="tcards">
           <li><a class="tcard" href="#emergency"><b>Emergency treatment <span>→</span></b><p>Toothache, or a broken or knocked-out tooth.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Root canals <span>→</span></b><p>Treat infection inside a tooth and save it.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Wisdom teeth <span>→</span></b><p>Assessment and removal.</p></a></li>
+          <li><a class="tcard" href="#root-canals"><b>Root canals <span>→</span></b><p>Treat infection inside a tooth and save it.</p></a></li>
+          <li><a class="tcard" href="#wisdom-teeth"><b>Wisdom teeth <span>→</span></b><p>Assessment and removal.</p></a></li>
           <li><a class="tcard" href="#implants"><b>Implants <span>→</span></b><p>Replace a missing tooth with one fixed in place.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Dentures <span>→</span></b><p>Removable replacement teeth, full or partial.</p></a></li>
+          <li><a class="tcard" href="#dentures"><b>Dentures <span>→</span></b><p>Removable replacement teeth, full or partial.</p></a></li>
         </ul>
       </div>
       <div class="tgroup">
         <div><h2>Change your smile</h2><p>Straighten, repair or brighten your teeth.</p></div>
         <ul class="tcards">
-          <li><a class="tcard" href="#invisalign"><b>Invisalign (clear aligners) <span>→</span></b><p>Clear, removable aligners.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Braces <span>→</span></b><p>Fixed braces for bigger moves.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Crowns + veneers <span>→</span></b><p>Repair, reshape or cover teeth.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Bleaching <span>→</span></b><p>Whiten your natural teeth.</p></a></li>
-          <li><a class="tcard" href="#treatments"><b>Bonding <span>→</span></b><p>Repair chips and reshape teeth with tooth-coloured resin.</p></a></li>
+          <li><a class="tcard" href="#invisalign"><b>Invisalign™ <span>→</span></b><p>Straighten your teeth without the wires.</p></a></li>
+          <li><a class="tcard" href="#clear-aligners"><b>Clear aligners <span>→</span></b><p>Invisalign™ or Angel Align™, compared.</p></a></li>
+          <li><a class="tcard" href="#braces"><b>Braces <span>→</span></b><p>Fixed braces for bigger moves.</p></a></li>
+          <li><a class="tcard" href="#crowns-veneers"><b>Crowns + veneers <span>→</span></b><p>Repair, reshape or cover teeth.</p></a></li>
+          <li><a class="tcard" href="#bleaching"><b>Bleaching <span>→</span></b><p>Whiten your natural teeth.</p></a></li>
+          <li><a class="tcard" href="#bonding"><b>Bonding <span>→</span></b><p>Repair chips and reshape teeth with tooth-coloured resin.</p></a></li>
         </ul>
       </div>
       <div class="tgroup calm-group">
-        <div><h2>Feel calmer</h2><p>If the dentist makes you anxious.</p></div>
+        <div><h2>Feel calmer</h2><p>If visiting the dentist makes you anxious.</p></div>
         <ul class="tcards">
           <li><a class="tcard" href="#anxious-patients"><b>Anxious patients <span>→</span></b><p>Plan a calmer visit, at your pace.</p></a></li>
           <li><a class="tcard" href="#anxious-patients"><b>Sleep dentistry <span>→</span></b><p>Be deeply relaxed, or asleep, for treatment.</p></a></li>
@@ -1152,8 +1205,8 @@ p{margin:0}
     <div class="wrap">
       <div class="ap-copy">
         <p class="crumb"><a href="#home">Home</a> / Our team</p>
-        <h1 id="tm-h">Our team. <em>Seven clinicians, one house.</em></h1>
-        <p class="lede">Five dentists and two oral health therapists, with over 100 years of combined experience and more than twenty skilled support staff. Choose who you'd like to see, or book with whoever is next available.</p>
+        <h1 id="tm-h">Our team. <em>Eight clinicians, one house.</em></h1>
+        <p class="lede">Our team of five dentists and three oral health therapists has over 110 years of combined experience, complemented by over twenty skilled support staff. Choose who you'd like to see, or book with whoever is next available.</p>
         <ul class="jump" id="jump" aria-label="Jump to a clinician"></ul>
       </div>
       <figure class="ap-photo"><img src="img/inside-hall.jpg" loading="lazy" alt="The front hall of Ashmore House: a white arch, pendant lights, stained glass around the front door and a sign pointing to reception."></figure>
@@ -1181,7 +1234,7 @@ p{margin:0}
       <div class="ap-copy">
         <p class="crumb"><a href="#home">Home</a> / Visit us</p>
         <h1 id="vi-h">Visit us. <em>We're at number 11.</em></h1>
-        <p class="lede">Book online or call, then find your way to Ashmore House on Drummond Street South. Everything you need before your visit is on this page.</p>
+        <p class="lede">Book online or call, then find your way to Ashmore Dentistry on Drummond Street South. Everything you need before your visit is on this page.</p>
         <p class="status-line" id="vOpen"><i aria-hidden="true"></i><span>Mon–Fri from 8:30am</span></p>
         <ul class="jump" aria-label="On this page">
           <li><a href="#book">Book online</a></li><li><a href="#v-hours">Hours + finding us</a></li><li><a href="#v-first">Your first visit</a></li><li><a href="#paying">Paying</a></li>
@@ -1216,14 +1269,15 @@ p{margin:0}
           <table class="hours" id="hours">
             <caption class="sr">Opening hours</caption>
             <tbody>
-              <tr data-d="1"><th scope="row">Monday</th><td>8:30am – 6:00pm</td></tr>
-              <tr data-d="2"><th scope="row">Tuesday</th><td>8:30am – 6:00pm</td></tr>
-              <tr data-d="3"><th scope="row">Wednesday</th><td>8:30am – 6:00pm</td></tr>
+              <tr data-d="1"><th scope="row">Monday</th><td>8:30am – 5:45pm</td></tr>
+              <tr data-d="2"><th scope="row">Tuesday</th><td>8:30am – 5:45pm</td></tr>
+              <tr data-d="3"><th scope="row">Wednesday</th><td>8:30am – 5:45pm</td></tr>
               <tr data-d="4" class="late"><th scope="row">Thursday</th><td>8:30am – 7:45pm</td></tr>
-              <tr data-d="5"><th scope="row">Friday</th><td>8:30am – 6:00pm</td></tr>
+              <tr data-d="5"><th scope="row">Friday</th><td>8:30am – 5:45pm</td></tr>
             </tbody>
           </table>
-          <p style="margin-top:1rem">Closed weekends and public holidays. In pain? See <a class="tlink" href="#emergency">emergency treatment</a>.</p>
+          <p style="margin-top:1rem">Phone lines open at 8:30am, and appointments start from 9:00am. Closed weekends and public holidays.</p>
+          <p style="margin-top:.5rem">In pain? Call before 12:30pm for a guaranteed same-day emergency appointment. See <a class="tlink" href="#emergency">emergency treatment</a>.</p>
         </div>
         <div>
           <h3>Find us</h3>
@@ -1287,7 +1341,7 @@ p{margin:0}
       <p class="crumb"><a href="#home">Home</a> / Ashmore House</p>
       <div class="ab-head">
         <h1 id="ab-h">Ashmore House. <em>Built in the gold rush.</em></h1>
-        <p class="lede">A heritage house on Drummond Street South, and a dental practice that has been part of Ballarat for 35 years.</p>
+        <p class="lede">A heritage house on Drummond Street South, and a dental practice that has been part of Ballarat for 45 years.</p>
       </div>
     </div>
     <figure class="ab-banner"><img src="img/verandah-view.jpg" alt="The view from Ashmore House's front door on a frosty morning: cast-iron verandah lace framing the front path down to Drummond Street South."></figure>
@@ -1298,8 +1352,8 @@ p{margin:0}
       <h2 class="sec-title" id="st-h2" style="margin-bottom:clamp(2rem,4vw,3rem)">Our story.</h2>
       <div class="story">
         <div class="story-row"><b>Late 1800s</b><div><h3>Built in the gold rush</h3><p>Ashmore House went up at the height of Ballarat's gold rush: brickwork, decorative cornices and cast-iron lace on the verandah.</p></div></div>
-        <div class="story-row"><b>35 years</b><div><h3>A practice for the town</h3><p>The dental practice inside has looked after Ballarat families for 35 years, many of them across several generations.</p></div></div>
-        <div class="story-row"><b>Today</b><div><h3>Seven clinicians, one house</h3><p>Five dentists and two oral health therapists, with modern equipment behind the original doors. <a class="tlink" href="#team">Meet the team</a></p></div></div>
+        <div class="story-row"><b>45 years</b><div><h3>A practice for the town</h3><p>The dental practice inside has looked after Ballarat families for 45 years, many of them across several generations.</p></div></div>
+        <div class="story-row"><b>Today</b><div><h3>Eight clinicians, one house</h3><p>Five dentists and three oral health therapists, with modern equipment behind the original doors. <a class="tlink" href="#team">Meet the team</a></p></div></div>
       </div>
     </div>
   </section>
@@ -1323,7 +1377,7 @@ p{margin:0}
       <h2 class="sec-title" id="pl-h" style="margin-bottom:clamp(2rem,4vw,3rem)">What it means for you.</h2>
       <div class="pillars">
         <div><h3>Modern care in a heritage home</h3><p>Panoramic and 3D X-rays are taken here in the house, so there's no trip across town.</p></div>
-        <div><h3>Familiar faces</h3><p>A settled team who get to know you. Dr Anna Taylor has practised in Ballarat since 1992.</p></div>
+        <div><h3>Familiar faces</h3><p>A settled team with over 110 years of combined experience who get to know you. Dr Anna Taylor has practised in Ballarat since 1992.</p></div>
         <div><h3>A family practice</h3><p>From a toddler's first check-up to implants, under one roof, with late appointments on Thursdays.</p></div>
       </div>
     </div>
@@ -1383,12 +1437,14 @@ p{margin:0}
   </div>
 </footer>
 
+<nav class="mbar" aria-label="Call or book"><a class="btn mbar-call" href="tel:+61353311959">Call (03) 5331 1959</a><a class="btn btn-light" href="#book">Book online</a></nav>
+
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Live opening status, in Ballarat time ---------- */
-  var HOURS = {1:[510,1080],2:[510,1080],3:[510,1080],4:[510,1185],5:[510,1080]}; // minutes from midnight
+  var HOURS = {1:[510,1065],2:[510,1065],3:[510,1065],4:[510,1185],5:[510,1065]}; // minutes from midnight
   var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   function fmt(m){ var h = Math.floor(m/60), mm = m%60, ap = h >= 12 ? 'pm' : 'am'; h = h%12 || 12; return h + (mm ? ':' + String(mm).padStart(2,'0') : '') + ap; }
   try {
@@ -1416,13 +1472,13 @@ p{margin:0}
       cta:{label:"Plan a calmer visit", href:"#anxious-patients"}, link:null },
     { label:"Something hurts", tag:"Emergency treatment", title:"Same day appointments guaranteed*",
       body:"Whether you've badly chipped your tooth or you have a toothache, we promise to be here when you need us most.",
-      small:"*When you call before 12 noon. If you call later in the day, we'll do our best to fit you in.",
+      small:"*If you call before 12:30pm. For calls after 1pm, we'll do our best to fit you in.",
       facts:["Open 8:30am, Mon–Fri","Until 7:45pm Thursdays","After hours, leave a message"],
       cta:{label:"Call (03) 5331 1959", href:"tel:+61353311959"}, link:{label:"What to do", href:"#emergency"} },
     { label:"It's time for a check-up", tag:"Hygiene + prevention", title:"Easy. Pick a time that suits.",
       body:"A check-up and clean with one of our dentists or oral health therapists.",
       facts:["Late appointments Thursdays","GBT (Airflow) protocol"],
-      cta:{label:"Book online", href:"#book"}, link:[{label:"Opening hours", href:"#visit"},{label:"About GBT (Airflow)", href:"#treatments"}] },
+      cta:{label:"Book online", href:"#book"}, link:[{label:"Opening hours", href:"#visit"},{label:"About GBT (Airflow)", href:"#hygiene"}] },
     { label:"I want to change my smile", tag:"Invisalign · Braces · Veneers · Bleaching · Bonding", title:"Start with a conversation.",
       body:"Talk through what you'd like to change and what's possible, before you commit to anything.",
       facts:["Invisalign + braces","Crowns, veneers, bleaching, bonding","Fully digital planning","Written quote before you start"],
@@ -1433,8 +1489,8 @@ p{margin:0}
       cta:{label:"Book a consultation", href:"#book"}, link:{label:"About implants", href:"#implants"} },
     { label:"It's for my kids", tag:"Kids dental", title:"A family practice for life.",
       body:"Bring the kids in early so the dentist becomes a familiar, ordinary part of growing up.",
-      facts:["After-school hours available","Ask about the Child Dental Benefits Schedule: up to $1,158 every two years"],
-      cta:{label:"Book online", href:"#book"}, link:[{label:"Meet the team", href:"#team"},{label:"Child Dental Benefits Schedule", href:"https://www.servicesaustralia.gov.au/child-dental-benefits-schedule", ext:true}] },
+      facts:["Committed to making kids' visits fun","After-school hours available","Ask about the Child Dental Benefits Schedule: up to $1,158 every two years"],
+      cta:{label:"Book online", href:"#book"}, link:[{label:"Meet Kai and Coco", href:"#kids"},{label:"Child Dental Benefits Schedule", href:"https://www.servicesaustralia.gov.au/child-dental-benefits-schedule", ext:true}] },
     { label:"New patient", tag:"New patients", title:"Welcome to Ashmore.",
       body:"Your first visit is a full check-up and clean, and a chance to meet your dentist and ask anything you like.",
       facts:["Book online, any time","Forms done at home","Health fund claims on the day"],
@@ -1523,137 +1579,131 @@ p{margin:0}
   /* ---------- Clinicians (bios from Ashmore's current site, lightly edited) ---------- */
   var TEAM = [
     { slug:'george', img:'img/team/george.jpg', kind:'d', name:'Dr George Abdelmalek', first:'Dr George', role:'Dentist',
-      bio:['George is a nice guy who happens to know a lot about teeth, and loves helping patients reach their dental goals.','He has a very calming nature, and takes the time to provide high quality treatment in a pain and stress free environment.'],
-      tags:['Calm, unhurried care','General dentistry'] },
+      bio:['George is a nice guy who happens to know a lot about teeth, and loves helping patients reach their dental goals. He has a very calming nature, and takes the time to provide high-quality treatment in a pain- and stress-free environment. George has been looking after the Ballarat community for over 9 years.',
+           'He believes there is no cookie-cutter approach to treatment planning. Every person has the right to decide how they would like their dental health managed, and how it fits with their current and future goals, so all of his patients are closely involved in their own treatment decisions.',
+           'George is known for his keen eye for detail, and loves helping patients improve their smile, particularly with clear aligners and tooth bonding. He considers himself a dental purist who cares about quality, conservative and aesthetic treatment designed to last for many years.',
+           'He is a sought-after educator, often teaching other dentists about clear aligners and aesthetic dentistry. He is involved in dental product design and is a key opinion leader for a number of dental companies, and has taught and examined fourth- and fifth-year dental students at La Trobe University in Bendigo for over 10 years.'],
+      focus:[['Clear aligners',5],['Tooth bonding',5],['Porcelain crowns',4],['Dental implants',4],['General dentistry',3]],
+      tags:['Calm, unhurried care','Postgraduate Diploma in Dental Implantology','Teaches at La Trobe University'] },
     { slug:'anna', img:'img/team/anna.jpg', kind:'d', name:'Dr Anna Taylor', first:'Dr Anna', role:'Dentist',
       bio:['Anna graduated from the University of Melbourne in 1992, and has lived and practised dentistry in Ballarat ever since. Restorative and general dentistry are her main areas of interest and further study.','She is committed to building relationships with patients, and working with them to create and keep healthy smiles for the long term.'],
-      tags:['Restorative dentistry','General dentistry','In Ballarat since 1992'] },
+      focus:[['Restorative dentistry',5],['General dentistry',5]],
+      tags:['In Ballarat since 1992'] },
     { slug:'aba', img:'img/team/aba.jpg', kind:'d', name:'Dr Aba Saeed', first:'Dr Aba', role:'Dentist',
-      bio:['Aba has a strong interest in early orthodontics, braces and aligners (Invisalign), as well as general dentistry, with several diplomas and further training in these areas.','His patients know him as friendly and calming, with an eye for precision. Children and families enjoy their visits with him.'],
-      tags:['Early orthodontics','Braces',['Invisalign','#invisalign'],'Kids + families'] },
+      bio:['Aba has a strong interest in surgery, early orthodontics, braces, aligners (Invisalign) and dental implants, as well as general dentistry, with several postgraduate diplomas and further training in these areas.','His patients know him as friendly and calming, with an eye for precision. Children and families enjoy their visits with him.'],
+      focus:[['Braces',5],['Invisalign™',5],['Early orthodontics',5],['Dental implants',4],['Kids + families',4],['General dentistry',3]],
+      tags:['Postgraduate diplomas in orthodontics and implantology'] },
     { slug:'plutarch', img:'img/team/plutarch.jpg', kind:'d', name:'Dr Plutarch Deliyannis', first:'Dr Plutarch', role:'Dentist',
       bio:['Plutarch enjoys all aspects of clinical dentistry, and also teaches dental undergraduate students at La Trobe University.','He is approachable and easy to talk to, and aims to make every patient feel more comfortable about coming to the dentist.'],
-      tags:['All-round dentistry','Teaches at La Trobe'] },
+      focus:[['All-round dentistry',5]],
+      tags:['Teaches at La Trobe University'] },
     { slug:'sam', img:'img/team/sam.jpg', kind:'d', name:'Dr Sam Saeed', first:'Dr Sam', role:'Dentist',
-      bio:['Sam uses his communication skills to make every visit a good experience, with a warm and kind approach to all of his patients.','He has a special interest in high quality family dentistry, and looks forward to building lifelong relationships with Ballarat families.'],
-      tags:['Family dentistry','General dentistry'] },
+      bio:['Sam uses his communication skills to make every visit a good experience, with a warm and kind approach to all of his patients.','He has a special interest in high-quality family dentistry, and looks forward to building lifelong relationships with Ballarat families.'],
+      focus:[['Family dentistry',5],['General dentistry',5],['Clear aligners',4]],
+      tags:[] },
     { slug:'sophie', img:'img/team/sophie.jpg', kind:'t', name:'Sophie Norden', first:'Sophie', role:'Oral health therapist',
       bio:['Sophie has been an oral health therapist since graduating from the University of Melbourne in 2008.','She has a particular interest in treating gum disease, preventive care, orthodontics and teeth whitening, and in making treatment as comfortable as possible.'],
-      tags:['Gum disease','Prevention','Orthodontics','Teeth whitening'] },
+      focus:[['Gum disease',5],['Prevention',5],['Orthodontics',4],['Teeth whitening',4]],
+      tags:['Since 2008'] },
     { slug:'samantha', img:'img/team/samantha.jpg', kind:'t', name:'Samantha Georgeallis', first:'Samantha', role:'Oral health therapist',
       bio:['Samantha graduated from La Trobe University in 2015 with a degree in Oral Health Therapy, and has a strong passion for orthodontics.','Known for her warm, friendly approach, she focuses on genuine connections with patients and a comfortable experience at every visit.'],
-      tags:['Orthodontics','Cleans + prevention'] }
+      focus:[['Orthodontics',5],['Cleans + prevention',5]],
+      tags:['Since 2015'] },
+    { slug:'gabby', img:null, initials:'GL', kind:'t', name:'Gabby Lindsay', first:'Gabby', role:'Oral health therapist',
+      bio:[], todo:'Profile coming soon: Gabby\'s bio, photo and graduation year still to come.',
+      focus:[['Cleans + prevention',5],['Kids dental',4]],
+      tags:[] }
   ];
+  /* Focus areas: a player-card style stat bar per treatment. 5 = main focus, 4 = strong interest, 3 = also provides.
+     The levels are placeholders until each clinician confirms their own. */
+  var LEVEL = {5:'Main focus',4:'Strong interest',3:'Also provides'};
   var BY = {}; TEAM.forEach(function(c){ BY[c.slug] = c; });
   (function(){
     var tag = function(t){ return '<li>' + (typeof t === 'string' ? t : '<a href="' + t[1] + '">' + t[0] + '</a>') + '</li>'; };
-    var card = function(c){ return '<article class="profile" id="team-' + c.slug + '" aria-labelledby="pf-' + c.slug + '">' +
-      '<div class="pf-pic"><img src="' + c.img + '" alt="' + c.name + '" loading="lazy" width="800" height="1000"></div>' +
+    var meter = function(n){ var o = ''; for (var i = 1; i <= 5; i++) o += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return o; };
+    var focus = function(c){ return '<div class="pf-focus" aria-labelledby="pff-' + c.slug + '"><div class="pf-focus-h"><b id="pff-' + c.slug + '">Focus areas</b><span>What ' + c.first.replace(/^Dr /,'') + ' is most interested in</span></div><ul>' +
+      c.focus.map(function(f){ return '<li><span class="f-name">' + f[0] + '</span><span class="f-meter" role="img" aria-label="' + LEVEL[f[1]] + '">' + meter(f[1]) + '</span><span class="f-lvl">' + LEVEL[f[1]] + '</span></li>'; }).join('') + '</ul></div>'; };
+    var pic = function(c){ return c.img ? '<div class="pf-pic"><img src="' + c.img + '" alt="' + c.name + '" loading="lazy" width="800" height="1000"></div>' : '<div class="pf-pic pf-ph"><b aria-hidden="true">' + c.initials + '</b></div>'; };
+    var card = function(c){ return '<article class="profile" id="team-' + c.slug + '" aria-labelledby="pf-' + c.slug + '">' + pic(c) +
       '<div class="pf-body"><p class="label">' + c.role + '</p><h3 id="pf-' + c.slug + '">' + c.name + '</h3>' + c.bio.map(function(b){ return '<p>' + b + '</p>'; }).join('') +
-      '<ul class="pf-tags">' + c.tags.map(tag).join('') + '</ul>' +
+      (c.todo ? '<p class="pf-todo">' + c.todo + '</p>' : '') + focus(c) +
+      (c.tags.length ? '<ul class="pf-tags">' + c.tags.map(tag).join('') + '</ul>' : '') +
       '<div class="acts"><a class="btn btn-light" href="#book">Book with ' + c.first + '</a></div></div></article>'; };
     var d = document.getElementById('pfDentists'), t = document.getElementById('pfOhts'), j = document.getElementById('jump');
     d.innerHTML = TEAM.filter(function(c){ return c.kind === 'd'; }).map(card).join('');
     t.innerHTML = TEAM.filter(function(c){ return c.kind === 't'; }).map(card).join('');
-    j.innerHTML = TEAM.map(function(c){ return '<li><a href="#team-' + c.slug + '">' + c.name.replace(/^Dr /, 'Dr ') + '</a></li>'; }).join('');
+    j.innerHTML = TEAM.map(function(c){ return '<li><a href="#team-' + c.slug + '">' + c.name + '</a></li>'; }).join('');
   })();
 
   /* ---------- Treatment pages: every treatment is filled from one record like these ---------- */
   var PHONE = '(03) 5331 1959';
   var TX = {
-    implants: {
-      group:'Fix a problem', title:'Implants',
-      lede:'A replacement tooth fixed to a small post in your jaw bone, so it stays in place like a natural tooth.',
-      cta:'Book a consultation',
-      glance:[['First visit','An exam and X-rays, often with a 3D scan'],['Treatment time','Usually a few months, in stages'],['Cost','Quoted at your consultation'],['Pay over time','Zip Pay · DentiCare']],
-      fit:['A tooth is missing, or needs to come out','You would rather not wear a removable denture','A gap is making it harder to chew or smile'],
-      fitNote:'Implants need healthy gums and enough bone to hold them. Your dentist checks this first, and talks you through the other ways to fill a gap if an implant isn\'t the best fit.',
-      media:[['img/inside-xray.jpg','The practice\'s Dentsply Sirona Axeos X-ray unit, its screen set to a panoramic scan.','Planned with panoramic and 3D X-rays, taken on site.'],['img/inside-surgery.jpg','A dentist wearing magnifying loupes and a dental assistant, both in sterile blue gowns, treating a patient under a surgical light.','Placed in a fully sterile room.']],
-      steps:[['Talk it through','Your dentist examines the area and takes X-rays, often with a 3D scan, to plan where the implant will go.'],['See the plan','You see the plan, the timeline and the cost before you agree to anything.'],['Placing the implant','The post is placed with the area numbed, then left to heal and join with the bone.'],['Your new tooth','Once it has healed, a crown is made to match your other teeth and fitted on top.']],
-      stepsNote:'From first conversation to your finished tooth.',
-      price:'Written quote at your consultation',
-      faqs:[['Does it hurt?','The area is numbed for the procedure. Most people feel some tenderness for a few days afterwards, and everyday pain relief usually manages it. If you\'re nervous, ask about sleep dentistry.'],['How long does it take?','Usually a few months from start to finish, because the implant needs time to heal before the crown goes on. Your dentist will give you a timeline for your mouth.'],['How do I look after it?','Brush and floss around it like a natural tooth, and keep up your regular check-ups and cleans.'],['Can I claim on my health fund?','Some extras policies cover part of the cost. Bring your card and we\'ll check what you\'re covered for.']],
-      more:[['Crowns + veneers','Repair or cover damaged teeth'],['Wisdom teeth','Assessment and removal'],['Root canals','Treat infection and save a tooth']]
-    },
-    invisalign: {
-      group:'Change your smile', title:'Invisalign',
-      lede:'Clear, removable aligners that move teeth gradually, as an alternative to fixed braces.',
-      cta:'Book a consultation',
-      glance:[['Check-ins','Every 6 to 10 weeks'],['Treatment time','Usually 6 to 18 months'],['Cost','Quoted at your consultation'],['Pay over time','Zip Pay · DentiCare']],
-      fit:['Your teeth are crowded, gapped or crooked','You would rather not have metal braces','You want to take them out to eat and brush'],
-      fitNote:'Your dentist will tell you honestly if aligners suit your teeth, or if something else would work better.',
-      media:[['img/tx-scan.jpg','A dentist in Ashmore scrubs taking a digital scan of a patient\'s teeth with a handheld wand, the 3D image building on the screen beside them.','Your teeth are scanned in 3D with a small handheld wand.'],['img/tx-scan-review.jpg','A dentist pointing to a 3D model of a patient\'s teeth on a screen while the patient looks on and smiles.','Then you see your teeth on screen and talk through the plan together.']],
-      packages:{ title:'Invisalign packages.', lede:'Three ways to start, depending on how much your teeth need to move. Your dentist will recommend one at your consultation.',
-        example:true,
-        cols:[{name:'Minor',sub:'Small gaps or slight crowding',price:'From $X,XXX'},{name:'Moderate',sub:'Crowding, spacing or bite changes',price:'From $X,XXX',featured:true},{name:'Comprehensive',sub:'Bigger moves, full treatment',price:'From $X,XXX'}],
-        rows:[['Consultation and 3D scan',[true,true,true]],['See your plan on screen first',[true,true,true]],['Aligner sets','Up to 10','Up to 20','As many as needed'],['Check-in visits','Every 8 to 10 weeks','Every 6 to 8 weeks','Every 6 to 8 weeks'],['Refinement aligners',[false,'1 round','Included']],['Retainers at the end',[true,true,true]],['Take-home whitening',[false,false,true]]],
-        foot:'Prices are a guide. You get a written quote before treatment starts, and can pay over time with Zip Pay or DentiCare.' },
-      who:'aba', whoNote:'Dr Aba Saeed has a strong interest in braces and aligners, with further training in orthodontics.',
-      steps:[['Talk it through','Say what you would like to change. Your dentist checks whether aligners suit you.'],['See the plan','You see the plan and the cost before you agree to anything.'],['Wear your aligners','You wear them most of the day and night, and swap to each new set as planned.'],['Check-ins','Regular visits to see how your teeth are moving.']],
-      stepsNote:'From first conversation to your final retainer.',
-      price:'Written quote at your consultation',
-      faqs:[['How long will it take?','Most treatments take between six and eighteen months. Your dentist will give you an estimate for your teeth at the consultation.'],['Does it hurt?','Most people feel some pressure for a day or two with each new set. It settles quickly, and there are no wires or brackets to rub.'],['Can I claim on my health fund?','If your extras cover includes orthodontics, you may be able to claim part of the cost. Bring your card and we\'ll check what you\'re covered for.'],['What happens after treatment?','You\'ll wear a retainer to hold your teeth in their new position. Your dentist explains how often and for how long.']],
-      more:[['Braces','Fixed braces for bigger moves'],['Crowns + veneers','Reshape or cover teeth'],['Bleaching','Whiten your natural teeth']]
-    },
-    emergency: {
-      group:'Fix a problem', title:'Emergency treatment', urgent:true,
-      lede:'Toothache, a broken tooth or a knocked-out tooth. Call us first, and tell us what happened.',
-      cta:'Call ' + PHONE,
-      glance:[['Phone', PHONE],['Hours','Weekdays from 8:30am<br>Thursdays until 7:45pm'],['After hours','Leave a message. We call back when we open'],['Pay over time','Zip Pay · DentiCare']],
-      fit:['A toothache that is getting worse','A broken, chipped or knocked-out tooth','Swelling in your gums or face'],
-      fitNote:'For bleeding that will not stop, swelling that affects your breathing or swallowing, or a serious injury to your face, call 000 or go straight to the emergency department at Ballarat Base Hospital.',
-      steps:[['Call when we open','Ring ' + PHONE + ' and say it is urgent.'],['Tell us what happened','The team asks a few questions to understand how urgent it is.'],['We fit you in','We find the soonest time we can see you.'],['Treatment, then next steps','Your dentist treats the problem and explains anything that should follow.']],
-      price:'Quoted before treatment starts',
-      stepsNote:'From your phone call to your next visit.',
-      faqs:[['What if it happens after hours?','Leave us a message and we\'ll call you back as soon as we open. For severe pain, swelling or bleeding, go to a hospital emergency department or call 000.'],['What should I do with a knocked-out tooth?','Hold it by the top, not the root. If it is dirty, rinse it briefly in milk. Gently push it back into place and bite on a clean cloth, or keep it in milk, then call us straight away. Do not put a baby tooth back in.'],['How much will it cost?','It depends on the treatment you need. We\'ll tell you the cost before we start.']],
-      more:[['Root canals','Treat infection inside a tooth'],['Wisdom teeth','Assessment and removal'],['Fillings','Repair decay and small breaks']]
-    }
+    "hygiene": {"group": "Keep teeth healthy", "title": "Hygiene + prevention", "tagline": "Including the GBT (Airflow) protocol.", "lede": "Gentle check-ups, Guided Biofilm Therapy (Airflow) cleans and tailored preventive care to keep your teeth and gums healthy for life.", "cta": "Book a check-up and clean", "glance": [["Check-ups", "Every 6 months"], ["Appointment length", "45–60 minutes"], ["Technology", "GBT (Airflow) protocol"], ["Health funds", "HICAPS on-the-spot claiming"]], "fit": ["You are due for your regular six-monthly check-up and clean", "Your gums bleed when brushing or flossing, or your teeth feel sensitive", "You want a gentler, warm-water clean without traditional scraping"], "steps": [["Thorough check", "Your dentist or oral health therapist examines your teeth, gums and jaw, taking low-dose digital X-rays only when needed."], ["Gentle GBT Airflow clean", "Warm water and fine erythritol powder gently remove plaque, biofilm and surface stains."], ["Tailored advice", "Practical, judgement-free tips for brushing, flossing and protecting your enamel at home."], ["Plan ahead", "We book your next six-month visit before you leave so staying on track is effortless."]], "faqs": [["What is Guided Biofilm Therapy (GBT)?", "GBT uses warm water and a gentle air-polishing spray to remove plaque and staining comfortably—ideal for sensitive teeth, implants and orthodontics."], ["Who will I see?", "Our oral health therapists (Sophie, Samantha and Gabby) and dentists all provide comprehensive preventive care."], ["Does my health fund cover check-ups and cleans?", "Most Australian extras policies cover one or two preventive check-ups and cleans per year with minimal or no gap."]], "more": [["Fillings", "Repair decay and small breaks", "fillings"], ["Kids dental", "Gentle visits for children", "kids"], ["Bleaching", "Whiten your natural teeth", "bleaching"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "fillings": {"group": "Keep teeth healthy", "title": "Fillings", "lede": "Tooth-coloured composite restorations that repair decay, small chips and worn edges while blending seamlessly with your natural smile.", "cta": "Book an appointment", "glance": [["Visits", "Usually 1 appointment"], ["Material", "Tooth-coloured composite"], ["Comfort", "Local anaesthetic or sleep dentistry"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["A tooth feels sensitive to cold, sweet foods or biting pressure", "You have noticed a dark spot, rough edge or small chip in a tooth", "An old metal or worn filling needs replacing"], "steps": [["Check and explain", "Your dentist shows you what is happening using digital photos or X-rays and explains your options."], ["Keep you comfortable", "The tooth is gently numbed so you won't feel pain during treatment."], ["Repair and shape", "Decay is carefully removed and layers of shade-matched composite resin are bonded and sculpted to your bite."], ["Polish and check", "We smooth the surface and check your bite so the tooth feels completely natural."]], "faqs": [["How long do white fillings last?", "With good brushing, flossing and regular check-ups, modern composite fillings typically last many years."], ["Can I eat straight after a filling?", "Composite fillings set immediately under a curing light, though we recommend waiting until the numbness wears off so you don't accidentally bite your lip or tongue."], ["How much does a filling cost?", "Cost depends on the size and number of surfaces involved. You will always receive a clear quote before we begin."]], "more": [["Root canals", "Treat infection and save a tooth", "root-canals"], ["Crowns + veneers", "Strengthen or reshape teeth", "crowns-veneers"], ["Bonding", "Repair chips in one visit", "bonding"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "kids": {"group": "Keep teeth healthy", "title": "Kids dental", "tagline": "Featuring Kai and Coco.", "kai": true, "lede": "Calm, positive check-ups and preventive care designed to help Ballarat children grow up feeling comfortable at the dentist.", "cta": "Book a kids check-up", "howLink": "Meet Kai and Coco", "howTo": "kai-h", "glance": [["Recommended start", "From age 1 or first tooth"], ["Funding", "Child Dental Benefits Schedule (CDBS)"], ["Hours", "After-school & Thursday evenings"], ["Mascots", "Kai & Coco"]], "fit": ["Your child is ready for their first gentle ride in the chair", "You want to check whether you can use the $1,158 Medicare Child Dental Benefits Schedule", "Your child has a chipped baby tooth, toothache or needs a custom sports mouthguard"], "steps": [["Warm welcome", "Kids meet our friendly team (and our mascots Kai and Coco) at a relaxed, unhurried pace."], ["Gentle look and count", "We count teeth, check growth and alignment, and make every step fun and predictable."], ["Clean and protect", "Gentle polishing, fluoride protection or fissure sealants if needed to prevent cavities."], ["Easy habits", "Simple brushing tips for kids and parents—no lectures, just practical encouragement."]], "faqs": [["Am I eligible for the Child Dental Benefits Schedule (CDBS)?", "Eligible children aged 0–17 can access up to $1,158 over two calendar years for check-ups, cleans, X-rays and fillings. Call us with your Medicare card number and we can check your balance before you book."], ["When should my child first visit?", "Around their first birthday, or when their first teeth appear—early 'happy visits' prevent fear later on."], ["Do you offer after-school appointments?", "Yes, we reserve afternoon slots Monday to Friday and stay open until 7:45pm on Thursdays."]], "more": [["Hygiene + prevention", "Check-ups and GBT cleans", "hygiene"], ["Fillings", "Repair decay and small breaks", "fillings"], ["Braces", "Early orthodontic checks", "braces"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "emergency": {"group": "Fix a problem", "title": "Emergency treatment", "urgent": true, "urgentNote": "Same-day appointments guaranteed if you call before 12:30pm.", "lede": "Toothache, a broken tooth or a knocked-out tooth. Call us first, and tell us what happened.", "cta": "Call (03) 5331 1959", "glance": [["Phone", "(03) 5331 1959"], ["Hours", "Weekdays from 8:30am<br>Thursdays until 7:45pm"], ["After hours", "Leave a message. We call back when we open"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["A toothache that is getting worse", "A broken, chipped or knocked-out tooth", "Swelling in your gums or face"], "fitNote": "For bleeding that will not stop, swelling that affects your breathing or swallowing, or a serious injury to your face, call 000 or go straight to the emergency department at Ballarat Base Hospital.", "stepsNote": "From your phone call to your next visit.", "steps": [["Call when we open", "Ring (03) 5331 1959 and say it is urgent."], ["Tell us what happened", "The team asks a few questions to understand how urgent it is."], ["We fit you in (same day if you call before 12:30pm)", ""], ["Treatment, then next steps", "Your dentist determines and treats the problem and explains anything that should follow."]], "price": "Quoted before treatment starts", "faqs": [["What if it happens after hours?", "Leave us a message and we'll call you back as soon as we open. For severe pain, swelling or bleeding, go to a hospital emergency department or call 000."], ["What should I do with a knocked-out tooth?", "Hold it by the top, not the root. If it is dirty, rinse it briefly in milk. Gently push it back into place and bite on a clean cloth, or keep it in milk, then call us straight away. Do not put a baby tooth back in."], ["How much will it cost?", "It depends on the treatment you need. We'll tell you the cost before we start."]], "more": [["Root canals", "Treat infection inside a tooth", "root-canals"], ["Wisdom teeth", "Assessment and removal", "wisdom-teeth"], ["Fillings", "Repair decay and small breaks", "fillings"]], "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "root-canals": {"group": "Fix a problem", "title": "Root canals", "lede": "Gentle, modern treatment to clear infection from inside a damaged tooth—relieving pain and saving your natural tooth.", "cta": "Book an appointment", "glance": [["Visits", "Usually 1 to 2 appointments"], ["Comfort", "Thorough local numbing"], ["Restoration", "Usually followed by a crown"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["You have a lingering toothache, throbbing pain or severe sensitivity to hot and cold", "A tooth has darkened or has a small pimple-like swelling on the gum nearby", "You want to save an infected tooth rather than having it extracted"], "steps": [["Diagnose clearly", "Digital X-rays or 3D CBCT scans confirm whether the nerve inside the tooth is inflamed or infected."], ["Numb and relieve pain", "Once the area is completely numb, your dentist removes the infected tissue—relieving the source of your toothache."], ["Clean and seal", "The tiny root canals are thoroughly disinfected, shaped and sealed to prevent bacteria returning."], ["Protect the tooth", "A filling or custom porcelain crown is placed over the tooth so you can chew normally again."]], "faqs": [["Is a root canal painful?", "Modern root canal treatment is carried out under thorough local anaesthetic and feels very similar to having a routine filling—in fact, it stops the toothache."], ["Why is a crown often recommended afterwards?", "Back teeth take heavy biting forces; a crown wraps around the tooth to stop it cracking over time."], ["Is it better to save the tooth or pull it out?", "Keeping your natural tooth preserves your natural bite and jawbone, and avoids the need for a bridge or implant."]], "more": [["Emergency treatment", "Toothache or a broken tooth", "emergency"], ["Crowns + veneers", "Protect a treated tooth", "crowns-veneers"], ["Fillings", "Repair decay and small breaks", "fillings"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "wisdom-teeth": {"group": "Fix a problem", "title": "Wisdom teeth", "lede": "Comprehensive 3D assessment and gentle management or removal of wisdom teeth right here in Ballarat.", "cta": "Book an assessment", "glance": [["Assessment", "Onsite panoramic & 3D CBCT scan"], ["Comfort", "Local anaesthetic or sleep dentistry"], ["Recovery", "Written aftercare & check-up"], ["Pay over time", "Zip Pay · DentiCare"]], "media": [["img/inside-xray.jpg", "The practice's Dentsply Sirona Axeos X-ray unit, its screen set to a panoramic scan.", "Panoramic and 3D X-rays, taken here at Ashmore House."]], "fit": ["You feel aching, pressure or swelling at the very back of your jaw", "Food keeps trapping around a partially erupted wisdom tooth", "Your dentist or orthodontist has recommended checking how your wisdom teeth are developing"], "steps": [["Onsite 3D scan", "We take a panoramic or 3D CBCT X-ray right here at Ashmore House to see exact root positions."], ["Honest advice", "Not all wisdom teeth need removing—we explain whether monitoring or removal is best for you."], ["Comfortable removal", "Choose local anaesthetic or specialist-monitored sleep dentistry so you feel relaxed throughout."], ["Supported recovery", "You leave with clear written aftercare instructions, pain-relief guidance and our direct phone number."]], "faqs": [["Do all four wisdom teeth have to come out at once?", "Not necessarily. Your dentist will advise which teeth are causing—or likely to cause—issues, and give you a clear quote for each option."], ["Can I be asleep for wisdom teeth removal?", "Yes. We offer sleep dentistry monitored 100% by a Medical Specialist Anaesthetist right here at the practice."], ["How many days off work or study will I need?", "Most people rest for 2 to 3 days before returning to normal light routines."]], "more": [["Emergency treatment", "Toothache or swelling", "emergency"], ["Implants", "Replace a missing tooth", "implants"], ["Root canals", "Treat infection and save a tooth", "root-canals"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "implants": {"group": "Fix a problem", "title": "Implants", "tagline": "Let's talk about the gap.", "lede": "Missing one tooth, several teeth, or looking for a more secure alternative to dentures? Let's explore what is possible.", "cta": "Book an implant consultation", "howLink": "How implants work", "glance": [["Implant consultation", "A thorough 30-minute consultation with your dental surgeon, including examination, CBCT imaging, photographs and digital scans as required, to assess your teeth, gums, bone and bite and determine your suitability."], ["Treatment time", "Depends on your clinical situation and the surgical approach. Sometimes the implant can be placed straight away; in other cases we wait 3–4 months between placing the implant and fitting the crown. Your dentist will explain your timeline."], ["Cost", "$149 implant consultation, including 3D imaging and scans. If you go ahead with implant treatment, the $149 is credited towards your treatment."], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["A tooth is missing, or needs to come out", "You would rather not wear a removable denture", "A gap is making it harder to chew or smile"], "fitNote": "Dental implants may be suitable if you are missing one or more teeth, want a fixed replacement, or find a removable denture uncomfortable. Healthy gums and sufficient bone are important. We'll assess your suitability and explain alternatives if an implant isn't right for you.", "media": [["img/inside-xray.jpg", "The practice's Dentsply Sirona Axeos X-ray unit, its screen set to a panoramic scan.", "Planned with panoramic and 3D X-rays, taken on site."], ["img/inside-surgery.jpg", "A dentist wearing magnifying loupes and a dental assistant, both in sterile blue gowns, treating a patient under a surgical light.", "Placed in a fully sterile room."]], "stepsNote": "Four steps. A clear plan. No surprises.", "steps": [["Let's talk", "Tell us what's missing, what concerns you and what you'd like to achieve. We'll assess your situation and discuss your options."], ["Plan your treatment", "Photographs, digital scans and 3D imaging where indicated help us assess your bone, teeth and suitability. We'll explain the treatment plan, timeline and costs before you proceed."], ["Place your implant", "If implant treatment is suitable, we'll carefully plan your procedure and guide you through each stage, including healing."], ["Complete your smile", "Once it has healed, a crown is made to match your other teeth and fitted on top."]], "who": ["aba", "george"], "whoNote": "Dr Aba and Dr George have both completed two-year postgraduate diplomas in dental implantology, alongside ongoing professional development in implant treatment.", "moneyLead": "The cost of a completed single implant and crown generally ranges from $5,000–$6,750, depending on complexity. Your personalised written quote will confirm the costs before treatment begins.", "price": "$5,000–$6,750 for a single implant and crown", "pay": [["Zip Pay", "Ask us about Zip Pay and how it may be used for your treatment."], ["DentiCare", "Payment plans arranged around your treatment, before you begin."], ["Health funds", "Health fund rebates may apply depending on your policy and eligibility. Bring your card or check with your fund before treatment."]], "faqs": [["Can you put in an implant on the day you take the tooth out?", "Approximately 20% of our implants are \"immediate placement\". Suitability depends on the tooth, surrounding bone and gums, and your overall treatment plan. We'll assess whether immediate placement is appropriate or whether healing first is recommended."], ["Does it hurt?", "The procedure is performed with local anaesthetic to numb the area. Some tenderness, swelling or discomfort can occur during recovery. We'll explain what to expect and how to manage it. If you're nervous, let us know so we can discuss ways to make your visit more comfortable, including sleep dentistry."], ["How long does it take?", "Treatment time varies. Some implants can be placed at the time of tooth removal (immediate implants), while others require 3–4 months of healing first. Your dentist will explain your individual timeline."], ["How do I look after it?", "Dental implants need ongoing care. Brush, clean between teeth, maintain regular professional care and attend routine check-ups to help keep the implant and surrounding gums healthy."], ["Can I claim on my health fund?", "Absolutely. Most extras policies cover part of the cost. Bring your card and our reception team can check what you're covered for."], ["What if I need bone or gum grafting?", "Some patients require additional procedures to rebuild or improve bone or gum before or during implant treatment. If this is needed, we'll explain why, what it involves and any additional costs."]], "final": {"h": "You don't have to live with the gap if you don't want to.", "p": "Let's take a look at what's possible. Start with a conversation and we'll help you understand your options.", "detail": "$149 implant consultation. Includes examination and imaging as planned. Fee credited towards treatment if you proceed.", "btn": "Book your implant consultation"}, "more": [["Dentures", "Full, partial and implant-retained", "dentures"], ["Crowns + veneers", "Strengthen or reshape teeth", "crowns-veneers"], ["Wisdom teeth", "Assessment and removal", "wisdom-teeth"]]},
+    "dentures": {"group": "Fix a problem", "title": "Dentures", "lede": "Comfortable, well-fitting full and partial dentures designed to restore confident chewing, clear speech and a natural smile.", "cta": "Book a consultation", "glance": [["Options", "Full, partial & implant-retained dentures"], ["Visits", "Usually 3 to 4 short fittings"], ["Adjustments", "Follow-up comfort checks included"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["You are missing several teeth or all teeth on your upper or lower jaw", "An existing denture feels loose, rubs sore spots or looks worn down", "You want a reliable, non-surgical way to replace missing teeth—or want to stabilise a denture with implants"], "steps": [["Assessment and precision moulds", "We examine your gums and remaining teeth and take accurate impressions."], ["Bite and tooth selection", "You choose natural tooth shapes and shades with your dentist so your smile looks like you."], ["Wax try-in", "You test how the teeth look, feel and sound before the final denture is processed."], ["Fit and fine-tuning", "We fit your finished denture and schedule follow-up checks to ease any tender spots as you adjust."]], "faqs": [["How long does it take to get used to new dentures?", "Most people adjust over 2 to 4 weeks; reading aloud at home and starting with softer foods helps speed up the transition."], ["Can dentures be secured with dental implants?", "Yes—implant-retained overdentures clip onto two or more implants to stop movement completely, especially for lower dentures."], ["Do you repair or reline existing dentures?", "Yes, we assess loose or damaged dentures and arrange relines or repairs."]], "more": [["Implants", "A fixed alternative", "implants"], ["Crowns + veneers", "Strengthen or reshape teeth", "crowns-veneers"], ["Root canals", "Save a damaged tooth", "root-canals"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "invisalign": {"group": "Change your smile", "title": "Invisalign™", "lede": "A straighter smile, without traditional braces. Invisalign™ uses a series of clear, custom-made aligners to gradually move your teeth into position. They're discreet, removable and designed around your smile.", "cta": "Book your smile consultation", "howLink": "How Invisalign™ works", "glance": [["Check-ins", "Approximately every 6–10 weeks"], ["Treatment time", "Typically 6–18 months, depending on your treatment needs and aligner wear"], ["Cost", "Lite $6,500 · Moderate $7,000 · Complex $8,900 (subject to suitability and confirmed treatment plan)"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["Your teeth are crowded, gapped or crooked", "You would rather not have metal braces", "You want to take them out to eat and brush"], "fitNote": "Invisalign™ may suit people with crowded, spaced or uneven teeth who prefer a removable alternative to fixed braces. We'll assess your teeth and bite and let you know if clear aligners or another treatment is more appropriate.", "media": [["img/tx-scan.jpg", "A dentist in Ashmore scrubs taking a digital scan of a patient's teeth with a handheld wand, the 3D image building on the screen beside them.", "Your teeth are scanned in 3D with a small handheld wand."], ["img/tx-scan-review.jpg", "A dentist pointing to a 3D model of a patient's teeth on a screen while the patient looks on and smiles.", "Your digital treatment preview helps you see the planned movement before you begin."]], "stepsNote": "Four steps to your new smile.", "steps": [["Let's talk", "Tell us what you'd like to change. We'll discuss your smile, your concerns and what you hope to achieve."], ["See your smile", "We'll take digital scans, photographs and any necessary records to plan your treatment. You'll be able to view a digital preview of the planned tooth movement."], ["Start transforming", "Your custom aligners are made for your treatment plan. Wear them as instructed and move to each new set as your teeth gradually shift. We use Dental Monitoring™ to closely monitor your progress weekly."], ["Love your new smile", "Once treatment is complete, we'll help you maintain your new smile with retainers and ongoing care."]], "packages": {"title": "Invisalign™ packages.", "lede": "We package our aligner treatment into Lite, Moderate or Complex, so there are never any surprises.", "cols": [{"name": "Lite", "sub": "For selected, less complex orthodontic cases", "price": "$6,500"}, {"name": "Moderate", "sub": "For cases needing a greater degree of tooth movement", "price": "$7,000", "featured": true}, {"name": "Complex", "sub": "For more complex orthodontic treatment", "price": "$8,900"}], "rows": [["Invisalign™ aligners", [true, true, true]], ["All in-person aligner appointments", [true, true, true]], ["Dental Monitoring™, at no additional fee", [true, true, true]], ["Take-home Zoom™ whitening (three tubes)", [true, true, true]], ["Retainers at completion", "1 set", "1 set", "1 set"]], "foot": "Your treatment is tailored to your smile. Once we've assessed your teeth and planned your movements, we'll confirm which package is appropriate and give you a clear written quote. Prices are subject to suitability and your confirmed treatment plan.", "cta": "Book your smile consultation"}, "who": ["george", "aba", "sam"], "whoHead": "Your smile. Our experience.", "whoNote": "Invisalign™ treatment is about more than straight teeth. It's about understanding what you'd like to change and creating a treatment plan that works for you. Our clinicians are highly sought-after educators who regularly teach other dentists about clear aligners. Together they bring more than 25 years of Invisalign™ experience, digital technology and a personalised approach to help you feel confident throughout your smile journey.", "whoMore": "Meet our team", "moneyLead": "Your treatment is tailored to your smile. Once we've assessed your teeth and planned your movements, we'll confirm which treatment option is appropriate and provide a clear quote.", "price": "Lite $6,500 · Moderate $7,000 · Complex $8,900", "pay": [["Zip Pay", "Ask us about Zip Pay and available payment options."], ["DentiCare", "Payment plans can be arranged before treatment begins."], ["Health funds", "Health fund rebates may be available depending on your policy. Ask us for item numbers so you can check your cover."]], "faqs": [["How long does Invisalign™ take?", "Treatment typically takes 6–18 months, depending on the movement required and how consistently you wear your aligners. Your individual timeline will be discussed before you begin."], ["How many hours a day do I wear my aligners?", "Aligners are generally worn for 20–22 hours per day, removing them to eat, drink anything other than water, and brush and floss. Consistent wear is important and is something we take seriously."], ["Is Invisalign™ painful?", "You may feel pressure or tenderness when starting a new set of aligners. This is generally temporary and part of teeth moving. Most people adjust to wearing their aligners quickly."], ["Can I eat with Invisalign™?", "Remove your aligners to eat and drink anything other than water. Brush your teeth before putting them back in, where possible."], ["Will people notice I'm wearing Invisalign™?", "The aligners are made from clear material and designed to be discreet. They may be noticeable up close, but are generally less conspicuous than traditional braces."], ["Do I need anything else?", "When we assess your smile, we break it down into tooth alignment, tooth shape and tooth colour. Your Invisalign™ treatment will fix the alignment and your included Zoom™ whitening will help whiten the colour.<br><br>A number of adult patients who have had crooked teeth for a while also have chipped or unevenly worn teeth. Once the teeth are nice and straight, we often do shape changes by polishing edges, composite bonding or, in some cases, porcelain veneers.<br><br>The best thing about planning your case digitally is that we know if any tooth shape changes are needed at the very start, before we begin Invisalign™ treatment, and we discuss this with you then."], ["Am I too old for Invisalign™?", "There is no upper age limit to improving your smile. Your teeth, gums and overall suitability will be assessed before treatment."], ["I think my case is very complex. What should I do?", "We will always be open and honest with you about your suitability for Invisalign™ at Ashmore Dentistry.<br><br>Some cases are better managed with other treatments such as fixed braces. Some cases are better off not having orthodontics at all, and we can improve your smile with veneers or bonding. And some cases are better treated by a specialist orthodontist instead.<br><br>Where it becomes complicated is that some people come in thinking their case is very complex and it is actually suitable for aligner treatment, and vice versa. So we always recommend you come in for a thorough consultation, which will allow us to determine your individual suitability depending on your desired results."], ["Can Invisalign™ fix my bite?", "Clear aligners can address a range of alignment and bite concerns. Your case complexity determines whether Invisalign™ is suitable or another treatment is recommended."], ["I want to whiten my teeth.", "We always include Zoom™ whitening in all our aligner treatment at no additional cost."], ["Will I need retainers afterwards?", "Yes. Retainers help maintain your result. Teeth can naturally move over time, so be ready to wear retainers for a long time after treatment. The good news is, your retainers are worn overnight.<br><br>We are known for saying, \"You only have to wear retainers for as long as you want to keep your teeth straight.\"<br><br>Your retainers have three important functions: they keep your smile in position, protect your teeth from uneven wear and chipping, and act as your home whitening trays."]], "final": {"h": "Ready to change your smile?", "p": "It starts with a conversation. Tell us what you'd like to change, and we'll help you explore what's possible.", "btn": "Book your Invisalign™ consultation", "note": "Not ready to book? Call (03) 5331 1959 and talk through your questions first."}, "more": [["Clear aligners", "Invisalign™ or Angel Align™, compared", "clear-aligners"], ["Braces", "Fixed braces for bigger moves", "braces"], ["Bonding", "Reshape edges after straightening", "bonding"]]},
+    "clear-aligners": {"group": "Change your smile", "title": "Clear aligners", "lede": "A straighter smile, without traditional braces. Clear aligners (Invisalign™ or Angel Align™) use a series of clear, custom-made aligners to gradually move your teeth into position. They're discreet, removable and designed around your smile.", "cta": "Book your smile consultation", "howLink": "How clear aligners work", "glance": [["Check-ins", "Approximately every 6–10 weeks"], ["Treatment time", "Typically 6–18 months, depending on your treatment needs and aligner wear"], ["Cost", "Invisalign™ from $6,500 · Angel Align™ from $6,000 (subject to suitability and confirmed treatment plan)"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["Your teeth are crowded, gapped or crooked", "You would rather not have metal braces", "You want to take them out to eat and brush"], "fitNote": "Clear aligners (Invisalign™ or Angel Align™) may suit people with crowded, spaced or uneven teeth who prefer a removable alternative to fixed braces. We'll assess your teeth and bite and let you know if clear aligners or another treatment is more appropriate.", "media": [["img/tx-scan.jpg", "A dentist in Ashmore scrubs taking a digital scan of a patient's teeth with a handheld wand, the 3D image building on the screen beside them.", "Your teeth are scanned in 3D with a small handheld wand."], ["img/tx-scan-review.jpg", "A dentist pointing to a 3D model of a patient's teeth on a screen while the patient looks on and smiles.", "Your digital treatment preview helps you see the planned movement before you begin."]], "stepsNote": "Four steps to your new smile.", "steps": [["Let's talk", "Tell us what you'd like to change. We'll discuss your smile, your concerns and what you hope to achieve."], ["See your smile", "We'll take digital scans, photographs and any necessary records to plan your treatment. You'll be able to view a digital preview of the planned tooth movement."], ["Start transforming", "Your custom aligners are made for your treatment plan. Wear them as instructed and move to each new set as your teeth gradually shift. We use Dental Monitoring™ to closely monitor your progress weekly."], ["Love your new smile", "Once treatment is complete, we'll help you maintain your new smile with retainers and ongoing care."]], "packages": {"title": "Invisalign™ or Angel Align™?", "lede": "Both come in the same three packages, and most of what you get is the same. The differences are the price and the number of retainer sets.", "cols": [{"name": "Lite", "sub": "For selected, less complex orthodontic cases", "price": "From $6,000"}, {"name": "Moderate", "sub": "For cases needing a greater degree of tooth movement", "price": "From $6,500", "featured": true}, {"name": "Complex", "sub": "For more complex orthodontic treatment", "price": "From $8,500"}], "rows": [["Invisalign™ price", "$6,500", "$7,000", "$8,900"], ["Angel Align™ price", "$6,000", "$6,500", "$8,500"], ["Retainer sets at completion", "Invisalign™ 1 set<br>Angel Align™ 3 sets", "Invisalign™ 1 set<br>Angel Align™ 3 sets", "Invisalign™ 1 set<br>Angel Align™ 3 sets"], ["Custom clear aligners", [true, true, true]], ["All in-person aligner appointments", [true, true, true]], ["Dental Monitoring™, at no additional fee", [true, true, true]], ["Take-home Zoom™ whitening (three tubes)", [true, true, true]], ["Digital preview of your planned movement", [true, true, true]], ["Typical treatment time", "6–18 months", "6–18 months", "6–18 months"]], "foot": "Your treatment is tailored to your smile. Once we've assessed your teeth and planned your movements, we'll confirm which package and aligner brand suit you, and give you a clear written quote. Prices are subject to suitability and your confirmed treatment plan.", "cta": "Book your smile consultation"}, "who": ["george", "aba", "sam"], "whoHead": "Your smile. Our experience.", "whoNote": "Clear aligner treatment is about more than straight teeth. It's about understanding what you'd like to change and creating a treatment plan that works for you. Our clinicians are highly sought-after educators who regularly teach other dentists about clear aligners. Together they bring more than 25 years of Invisalign™ experience, digital technology and a personalised approach to help you feel confident throughout your smile journey.", "whoMore": "Meet our team", "moneyLead": "Your treatment is tailored to your smile. Once we've assessed your teeth and planned your movements, we'll confirm which treatment option is appropriate and provide a clear quote.", "price": "Invisalign™ from $6,500 · Angel Align™ from $6,000", "pay": [["Zip Pay", "Ask us about Zip Pay and available payment options."], ["DentiCare", "Payment plans can be arranged before treatment begins."], ["Health funds", "Health fund rebates may be available depending on your policy. Ask us for item numbers so you can check your cover."]], "faqs": [["How long does clear aligner treatment take?", "Treatment typically takes 6–18 months, depending on the movement required and how consistently you wear your aligners. Your individual timeline will be discussed before you begin."], ["How many hours a day do I wear my aligners?", "Aligners are generally worn for 20–22 hours per day, removing them to eat, drink anything other than water, and brush and floss. Consistent wear is important and is something we take seriously."], ["Are clear aligners painful?", "You may feel pressure or tenderness when starting a new set of aligners. This is generally temporary and part of teeth moving. Most people adjust to wearing their aligners quickly."], ["Can I eat with clear aligners?", "Remove your aligners to eat and drink anything other than water. Brush your teeth before putting them back in, where possible."], ["Will people notice I'm wearing aligners?", "The aligners are made from clear material and designed to be discreet. They may be noticeable up close, but are generally less conspicuous than traditional braces."], ["Do I need anything else?", "When we assess your smile, we break it down into tooth alignment, tooth shape and tooth colour. Your aligner treatment will fix the alignment and your included Zoom™ whitening will help whiten the colour.<br><br>A number of adult patients who have had crooked teeth for a while also have chipped or unevenly worn teeth. Once the teeth are nice and straight, we often do shape changes by polishing edges, composite bonding or, in some cases, porcelain veneers.<br><br>The best thing about planning your case digitally is that we know if any tooth shape changes are needed at the very start, before we begin your aligner treatment, and we discuss this with you then."], ["Am I too old for clear aligners?", "There is no upper age limit to improving your smile. Your teeth, gums and overall suitability will be assessed before treatment."], ["I think my case is very complex. What should I do?", "We will always be open and honest with you about your suitability for clear aligners at Ashmore Dentistry.<br><br>Some cases are better managed with other treatments such as fixed braces. Some cases are better off not having orthodontics at all, and we can improve your smile with veneers or bonding. And some cases are better treated by a specialist orthodontist instead.<br><br>Where it becomes complicated is that some people come in thinking their case is very complex and it is actually suitable for aligner treatment, and vice versa. So we always recommend you come in for a thorough consultation, which will allow us to determine your individual suitability depending on your desired results."], ["Can clear aligners fix my bite?", "Clear aligners can address a range of alignment and bite concerns. Your case complexity determines whether clear aligners are suitable or another treatment is recommended."], ["I want to whiten my teeth.", "We always include Zoom™ whitening in all our aligner treatment at no additional cost."], ["Will I need retainers afterwards?", "Yes. Retainers help maintain your result. Teeth can naturally move over time, so be ready to wear retainers for a long time after treatment. The good news is, your retainers are worn overnight.<br><br>We are known for saying, \"You only have to wear retainers for as long as you want to keep your teeth straight.\"<br><br>Your retainers have three important functions: they keep your smile in position, protect your teeth from uneven wear and chipping, and act as your home whitening trays."]], "final": {"h": "Ready to change your smile?", "p": "It starts with a conversation. Tell us what you'd like to change, and we'll help you explore what's possible.", "btn": "Book your clear aligner consultation", "note": "Not ready to book? Call (03) 5331 1959 and talk through your questions first."}, "more": [["Invisalign™", "The Invisalign™ packages", "invisalign"], ["Braces", "Fixed braces for bigger moves", "braces"], ["Bonding", "Reshape edges after straightening", "bonding"]], "tagline": "Invisalign™ or Angel Align™."},
+    "braces": {"group": "Change your smile", "title": "Braces", "lede": "Reliable fixed orthodontic braces for children, teenagers and adults—guided by dentists with dedicated postgraduate orthodontic training.", "cta": "Book an orthodontic consultation", "glance": [["Check-ins", "Every 6 to 8 weeks"], ["Treatment time", "Typically 12 to 24 months"], ["Clinician", "Dr Aba Saeed & orthodontic team"], ["Pay over time", "Flexible payment plans"]], "fit": ["You or your teenager have crowded, rotated or misaligned teeth or bite issues", "You want a fixed option that works continuously without needing to remember aligners", "You are exploring early orthodontic assessment for a growing child"], "steps": [["Orthodontic consultation", "Dr Aba Saeed assesses your teeth, bite and jaw growth with digital scans and photos."], ["Tailored plan and quote", "You receive a clear timeline, treatment plan and interest-free payment plan breakdown."], ["Fitting your braces", "Brackets and gentle archwires are placed comfortably, with full coaching on brushing and food tips."], ["Regular adjustments and retainers", "Short visits every 6–8 weeks guide your teeth into place, followed by custom retainers."]], "who": ["aba"], "whoNote": "Dr Aba Saeed has a strong interest in early orthodontics, braces and aligners, with postgraduate training in these areas.", "faqs": [["What age should kids have an orthodontic check?", "Around age 7–8 is ideal for checking how adult teeth and jaws are developing, even if treatment isn't needed until later."], ["Braces vs Invisalign—how do I choose?", "Both achieve great results; Dr Aba will compare both options for your specific bite so you can choose what fits your lifestyle."], ["Can we pay off braces over time?", "Yes, we offer structured payment plans through DentiCare and Zip Pay arranged before treatment starts."]], "more": [["Invisalign™", "Clear, removable aligners", "invisalign"], ["Clear aligners", "Invisalign™ or Angel Align™, compared", "clear-aligners"], ["Kids dental", "Early orthodontic checks", "kids"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "crowns-veneers": {"group": "Change your smile", "title": "Crowns + veneers", "lede": "Custom-crafted porcelain crowns and veneers to strengthen weakened teeth or transform the shape, colour and symmetry of your smile.", "cta": "Book a smile consultation", "glance": [["Visits", "Usually 2 appointments"], ["Material", "High-strength aesthetic porcelain"], ["Planning", "Digital 3D scan (no messy putty)"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["A heavily filled, cracked or root-canal-treated tooth needs long-term strength", "You want to improve stained, worn, gapped or uneven front teeth", "You want a durable, natural-looking result matched to your surrounding teeth"], "steps": [["Smile and bite assessment", "We discuss your goals, assess tooth strength and take digital 3D scans and shade photos."], ["Gentle preparation", "Your tooth is carefully shaped under local anaesthetic, with a comfortable temporary restoration placed while your custom porcelain is crafted."], ["Precision lab crafting", "Trusted Australian dental technicians hand-craft your crown or veneers to match your natural enamel."], ["Final bonding", "We check fit, comfort and appearance with you before permanently bonding your new restoration in place."]], "faqs": [["What is the difference between a crown and a veneer?", "A veneer covers the front surface of a tooth primarily to enhance appearance, while a crown covers the entire tooth to restore both strength and aesthetics."], ["Do you take messy impressions?", "No—we use a digital 3D intraoral scanner for fast, accurate, gag-free models."], ["How long do porcelain crowns and veneers last?", "With good care and a nightguard if you grind your teeth, porcelain restorations regularly last 10 to 15+ years."]], "more": [["Bonding", "A no-drill alternative for small changes", "bonding"], ["Bleaching", "Whiten your natural teeth", "bleaching"], ["Implants", "Replace a missing tooth", "implants"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "bleaching": {"group": "Change your smile", "title": "Bleaching", "tagline": "Teeth whitening, with Zoom™.", "lede": "We use Zoom™ Whitening. Safe, dentist-supervised teeth whitening to lift everyday coffee, tea and wine stains for a noticeably brighter, natural-looking smile.", "cta": "Book a whitening consultation", "glance": [["Options", "Take-home custom trays or in-chair whitening"], ["Supervision", "Dentist & OHT checked"], ["Sensitivity care", "Desensitising formulas included"], ["Pay over time", "Zip Pay"]], "fit": ["Your teeth have dulled or yellowed over time from coffee, tea, red wine or ageing", "You have a wedding, milestone event or photo shoot coming up", "You want predictable whitening that won't harm your enamel or gums"], "steps": [["Shade and health check", "We check that your teeth and gums are healthy and record your starting tooth shade."], ["Custom trays or in-chair session", "We take a quick 3D scan for snug custom whitening trays (or prepare you for an in-chair boost)."], ["Brighten safely", "Professional-strength whitening gel lifts deep staining evenly while protecting sensitive areas."], ["Easy top-ups", "Keep your custom trays to refresh your shade whenever you like with single refill syringes."]], "faqs": [["Why is dentist whitening better than online kits?", "Custom-fitted trays keep the gel on your teeth and off your gums, delivering stronger, even results without chemical gum irritation."], ["Will whitening make my teeth sensitive?", "Temporary sensitivity can happen for 24 hours; we provide soothing desensitising gel and tailor gel strength to your teeth."], ["Do crowns or fillings whiten?", "Whitening gels only lighten natural tooth enamel—if you have front fillings or crowns, we'll plan the best order so everything matches."]], "more": [["Bonding", "Repair chips and reshape edges", "bonding"], ["Crowns + veneers", "Change shape and colour", "crowns-veneers"], ["Invisalign™", "Zoom™ whitening included", "invisalign"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]},
+    "bonding": {"group": "Change your smile", "title": "Bonding", "tagline": "Composite edge bonding.", "lede": "Conservative, single-visit cosmetic bonding to repair small chips, close tiny gaps and smooth uneven tooth edges without drilling healthy enamel.", "cta": "Book a smile consultation", "glance": [["Visits", "Usually 1 appointment"], ["Drilling required", "Minimal to none"], ["Material", "Sculpted aesthetic composite"], ["Pay over time", "Zip Pay · DentiCare"]], "fit": ["You have a small chip on a front tooth or worn, uneven biting edges", "You want to close a small gap without braces or porcelain veneers", "You are looking for an affordable, reversible smile refresh in a single visit"], "steps": [["Shade match and design", "We match composite resin shades to your natural enamel and map out subtle edge refinements."], ["Gentle surface prep", "Little or no drilling is needed—we lightly condition the enamel so the resin bonds securely."], ["Artistic sculpting", "Your dentist layers and shapes the composite directly onto the tooth, curing it with a specialised light."], ["High-gloss polish", "The bonded edge is polished to a natural lustre that blends invisibly with your smile."]], "faqs": [["How long does composite bonding take?", "Most bonding treatments are completed in a single 45- to 90-minute visit, often without even needing an injection."], ["How long does bonding last?", "Composite bonding typically lasts 5 to 7 years and can be easily polished or touched up if chipped."], ["Should I whiten my teeth before bonding?", "Yes—if you're considering whitening, doing it first allows us to match the bonding resin to your brighter shade."]], "more": [["Bleaching", "Whiten before you bond", "bleaching"], ["Crowns + veneers", "For bigger changes", "crowns-veneers"], ["Invisalign™", "Straighten first, then refine", "invisalign"]], "stepsNote": "Four steps. A clear plan. No surprises.", "price": "Written quote before treatment starts", "moneyLead": "You will know the cost before treatment starts. Ask us for a written quote.", "pay": [["Zip Pay", "Pay for treatment in instalments. Ask us how it works."], ["DentiCare", "Payment plans tailored to your treatment, arranged before you start."], ["Health funds", "HICAPS on-the-spot health fund claiming. Bring your card and we'll help you claim."]]}
   };
-  var SLUG = {'Implants':'implants','Invisalign':'invisalign','Emergency treatment':'emergency'};
   var txMain = document.getElementById('view-tx');
   /* Package table: a comparison table on wide screens, one card per package on phones */
+  var tm = function(x){ return x.replace(/™/g, '<span class="tm">™</span>'); };
   function packTable(pk){
     var tick = '<svg class="pk-yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span>';
     var dash = '<span class="pk-no" aria-hidden="true">–</span><span class="sr">Not included</span>';
     var rows = pk.rows.map(function(r){ return { label:r[0], vals: Array.isArray(r[1]) ? r[1] : r.slice(1) }; });
     var val = function(v){ return v === true ? tick : v === false ? dash : '<span class="pk-txt">' + v + '</span>'; };
     var table = '<div class="pk-wrap"><table class="pk-table"><caption class="sr">' + pk.title + '</caption><thead><tr><td class="pk-corner"></td>' +
-      pk.cols.map(function(c){ return '<th scope="col"' + (c.featured ? ' class="pk-feat"' : '') + '><span class="pk-name">' + c.name + '</span><span class="pk-sub">' + c.sub + '</span><span class="pk-price">' + c.price + '</span></th>'; }).join('') +
+      pk.cols.map(function(c){ return '<th scope="col"' + (c.featured ? ' class="pk-feat"' : '') + '><span class="pk-name">' + c.name + '</span><span class="pk-sub">' + c.sub + '</span>' + (c.price ? '<span class="pk-price">' + c.price + '</span>' : '') + '</th>'; }).join('') +
       '</tr></thead><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r.label + '</th>' + r.vals.map(function(v,i){ return '<td' + (pk.cols[i].featured ? ' class="pk-feat"' : '') + '>' + val(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     var cards = '<ul class="pk-cards">' + pk.cols.map(function(c,i){ return '<li class="pk-card' + (c.featured ? ' pk-feat' : '') + '"><p class="pk-name">' + c.name + '</p><p class="pk-sub">' + c.sub + '</p><p class="pk-price">' + c.price + '</p><ul>' +
       rows.map(function(r){ var v = r.vals[i]; return v === false ? '' : '<li>' + (v === true ? tick + '<span>' + r.label + '</span>' : tick + '<span>' + r.label + ': ' + v + '</span>') + '</li>'; }).join('') + '</ul></li>'; }).join('') + '</ul>';
-    return '<section class="section pk" aria-labelledby="pk-h"><div class="wrap"><div class="steps-head"><h2 class="sec-title" id="pk-h">' + pk.title + '</h2><p>' + pk.lede + '</p></div>' + table + cards +
-      '<p class="pk-foot">' + pk.foot + (pk.example ? ' <span class="pk-example">Example layout: your own packages and prices will go here.</span>' : '') + '</p><div class="pk-cta"><a class="btn btn-light" href="#book">Book a consultation</a><span class="phone" style="color:var(--mute)">or call ' + PHONE + '</span></div></div></section>';
+    return '<section class="section pk" aria-labelledby="pk-h"><div class="wrap"><div class="steps-head"><h2 class="sec-title" id="pk-h">' + tm(pk.title) + '</h2><p>' + pk.lede + '</p></div>' + table + cards +
+      '<p class="pk-foot">' + pk.foot + (pk.example ? ' <span class="pk-example">Example layout: your own packages and prices will go here.</span>' : '') + '</p><div class="pk-cta"><a class="btn btn-light" href="#book">' + (pk.cta || 'Book a consultation') + '</a><span class="phone" style="color:var(--mute)">or call ' + PHONE + '</span></div></div></section>';
   }
   function renderTx(key){
-    var t = TX[key], tel = 'tel:+61353311959', w = t.who ? BY[t.who] : null;
+    var t = TX[key], tel = 'tel:+61353311959', ws = (t.who || []).map(function(s){ return BY[s]; });
     var book = t.urgent ? tel : '#book';
+    var more = function(m){ return '<a href="#' + m[2] + '"><b>' + m[0] + '</b><span>' + m[1] + ' →</span></a>'; };
+    var whoCard = function(w){ return '<div class="who-card">' + (w.img ? '<div class="pic"><img src="' + w.img + '" alt="' + w.name + '"></div>' : '') + '<div><p class="label" style="margin-bottom:.4rem">' + w.role + '</p><h3>' + w.name + '</h3><div class="acts"><a class="btn btn-light" href="#book">Book with ' + w.first + '</a><a class="tlink" href="#team-' + w.slug + '">Read profile</a></div></div></div>'; };
+    var f = t.final || {};
     txMain.innerHTML =
-      (t.urgent ? '<section class="urgent" aria-label="Urgent"><div class="wrap"><p>In pain now? Call us<b>' + PHONE + '</b></p><span class="status" id="txOpen"><i aria-hidden="true"></i><span>Mon–Fri from 8:30am</span></span></div></section>' : '') +
+      (t.urgent ? '<section class="urgent" aria-label="Urgent"><div class="wrap"><p>In pain now? Call us<b>' + PHONE + '</b>' + (t.urgentNote ? '<span class="u-note">' + t.urgentNote + '</span>' : '') + '</p><span class="status" id="txOpen"><i aria-hidden="true"></i><span>Mon–Fri from 8:30am</span></span></div></section>' : '') +
       '<section class="tx-hero" aria-labelledby="tx-h"><div class="wrap"><div class="tx-copy">' +
         '<p class="crumb"><a href="#home">Home</a> / <a href="#treatments">Treatments</a> / ' + t.group + '</p>' +
-        '<p class="tx-group">' + t.group + '</p><h1 id="tx-h">' + t.title + '</h1><p class="tx-lede">' + t.lede + '</p>' +
-        '<div class="tx-cta"><a class="btn btn-light" href="' + book + '">' + t.cta + '</a>' + (t.urgent ? '' : '<span class="phone" style="color:var(--mute)">or call ' + PHONE + '</span>') + '</div>' +
+        '<p class="tx-group">' + t.group + '</p><h1 id="tx-h">' + tm(t.title) + '</h1>' + (t.tagline ? '<p class="tx-tag">' + t.tagline + '</p>' : '') + '<p class="tx-lede">' + t.lede + '</p>' +
+        '<div class="tx-cta"><a class="btn btn-light" href="' + book + '">' + t.cta + '</a>' + (t.howLink ? '<a class="tlink" href="#' + key + '" data-jump="' + (t.howTo || 'st-h') + '">' + t.howLink + '</a>' : '') + (t.urgent ? '' : '<span class="phone" style="color:var(--mute)">or call ' + PHONE + '</span>') + '</div>' +
       '</div><aside class="glance" aria-labelledby="gl-h"><h2 id="gl-h">At a glance</h2><dl>' +
         t.glance.map(function(g){ return '<div class="g-row"><dt>' + g[0] + '</dt><dd>' + g[1] + '</dd></div>'; }).join('') +
       '</dl></aside></div></section>' +
       '<section class="section fit" style="padding-top:clamp(2rem,4vw,3rem)" aria-labelledby="fit-h"><div class="wrap"><h2 id="fit-h">' + (t.urgent ? 'Call straight away for' : 'You might ask about this if') + '</h2><div><ul>' +
-        t.fit.map(function(f){ return '<li>' + f + '</li>'; }).join('') + '</ul><p class="fit-note">' + t.fitNote + '</p></div></div></section>' +
+        t.fit.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' + (t.fitNote ? '<p class="fit-note">' + t.fitNote + '</p>' : '') + '</div></div></section>' +
       (t.media ? '<section class="tx-media" style="padding-bottom:clamp(4rem,9vw,8rem)" aria-label="Photos"><div class="wrap">' + t.media.map(function(m){ return '<figure><div class="pic"><img src="' + m[0] + '" alt="' + m[1] + '"></div><figcaption>' + m[2] + '</figcaption></figure>'; }).join('') + '</div></section>' : '') +
       '<section class="section steps-wrap" aria-labelledby="st-h"><div class="wrap"><div class="steps-head"><h2 class="sec-title" id="st-h">What happens.</h2><p>' + t.stepsNote + '</p></div><ol class="steps">' +
-        t.steps.map(function(s){ return '<li><b>' + s[0] + '</b><p>' + s[1] + '</p></li>'; }).join('') + '</ol></div></section>' +
+        t.steps.map(function(x){ return '<li><b>' + x[0] + '</b>' + (x[1] ? '<p>' + x[1] + '</p>' : '') + '</li>'; }).join('') + '</ol></div></section>' +
+      (t.kai ? '<section class="section kai" aria-labelledby="kai-h"><div class="wrap"><div><p class="label">Our mascots</p><h2 id="kai-h">Meet Kai and Coco.</h2><p>Committed to making kids\' visits fun. Kai and Coco help little ones feel at home in the chair, from the very first visit.</p></div><ul class="kai-pics"><li><div class="kai-pic"><div><b>Kai</b><span>Photo or illustration to come</span></div></div></li><li><div class="kai-pic"><div><b>Coco</b><span>Photo or illustration to come</span></div></div></li></ul></div></section>' : '') +
       (t.packages ? packTable(t.packages) : '') +
-      (w ? '<section class="section who" aria-labelledby="who-h"><div class="wrap"><h2 id="who-h">Who you can see.</h2><div class="who-card"><div class="pic"><img src="' + w.img + '" alt="' + w.name + '"></div><div><p class="label" style="margin-bottom:.4rem">' + w.role + '</p><h3>' + w.name + '</h3><p>' + t.whoNote + '</p><div class="acts"><a class="btn btn-light" href="#book">Book with ' + w.first + '</a><a class="tlink" href="#team-' + w.slug + '">Read profile</a></div></div></div></div></section>' : '') +
-      '<section class="section money" style="border-top:1px solid var(--hair)" aria-labelledby="mo-h"><div class="wrap"><div><h2 id="mo-h">What it costs.</h2><p class="lead">You will know the cost before treatment starts. Ask us for a written quote.</p><div class="price"><span>Cost</span><b>' + t.price + '</b></div></div>' +
-        '<div class="pay2"><div><b>Zip Pay</b><p>Pay for treatment in instalments. Ask us how it works.</p></div><div><b>DentiCare</b><p>Payment plans tailored to your treatment, arranged before you start.</p></div><div><b>Health funds</b><p>Bring your health fund card and we\'ll help you claim.</p></div></div></div></section>' +
+      (ws.length ? '<section class="section who" aria-labelledby="who-h"><div class="wrap"><div class="who-intro"><h2 id="who-h">' + (t.whoHead || 'Who you can see.') + '</h2><p>' + t.whoNote + '</p>' + (t.whoMore ? '<a class="tlink" href="#team">' + t.whoMore + '</a>' : '') + '</div><div class="who-list' + (ws.length > 1 ? ' many' : '') + '">' + ws.map(whoCard).join('') + '</div></div></section>' : '') +
+      '<section class="section money" style="border-top:1px solid var(--hair)" aria-labelledby="mo-h"><div class="wrap"><div><h2 id="mo-h">What it costs.</h2><p class="lead">' + t.moneyLead + '</p><div class="price"><span>Cost</span><b>' + t.price + '</b></div></div>' +
+        '<div class="pay2">' + t.pay.map(function(p){ return '<div><b>' + p[0] + '</b><p>' + p[1] + '</p></div>'; }).join('') + '</div></div></section>' +
       '<section class="section faq" style="background:var(--bg-2)" aria-labelledby="fq-h"><div class="wrap"><h2 id="fq-h">Questions people ask.</h2><div class="qs">' +
         t.faqs.map(function(q,i){ return '<details' + (i===0?' open':'') + '><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('') + '</div></div></section>' +
       '<section class="calm calm-sm" aria-labelledby="cs-h"><div class="lace" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#lace-coral)" opacity=".45"/></svg></div><div class="wrap"><h2 id="cs-h">Nervous about this? <em>Say so</em> when you book.</h2><a class="btn btn-dark" href="#anxious-patients">Plan a calmer visit</a></div></section>' +
       '<section class="section" aria-labelledby="mr-h"><div class="wrap"><div class="more-head"><h2 id="mr-h">More in <em style="color:var(--coral)">' + t.group + '</em></h2><a class="tlink" href="#treatments">All treatments</a></div><div class="more-list">' +
-        t.more.map(function(m){ return '<a href="#' + (SLUG[m[0]] || 'treatments') + '"><b>' + m[0] + '</b><span>' + m[1] + ' →</span></a>'; }).join('') + '</div></div></section>' +
-      '<section class="tx-book" style="border-top:1px solid var(--hair)" aria-labelledby="bk-h"><div class="wrap"><h2 id="bk-h">' + (t.urgent ? 'Call first. We will take it from there.' : 'Start with a conversation.') + '</h2><div class="side">' + (t.urgent ? '' : '<a class="btn btn-light" href="#book">Book online</a>') + '<a class="num" href="' + tel + '">' + PHONE + '</a><p>Monday to Friday from 8:30am. Thursdays until 7:45pm.</p><p>11 Drummond Street South, Ballarat</p></div></div></section>';
+        t.more.map(more).join('') + '</div></div></section>' +
+      '<section class="tx-book" style="border-top:1px solid var(--hair)" aria-labelledby="bk-h"><div class="wrap"><div><h2 id="bk-h">' + (f.h || (t.urgent ? 'Call first. We will take it from there.' : 'Start with a conversation.')) + '</h2>' + (f.p ? '<p class="lead" style="color:var(--mute);font-size:var(--s-md);max-width:44ch;margin-top:1rem">' + f.p + '</p>' : '') + '</div><div class="side">' +
+        (f.detail ? '<p class="detail">' + f.detail + '</p>' : '') + (t.urgent ? '' : '<a class="btn btn-light" href="#book">' + (f.btn || 'Book online') + '</a>') + '<a class="num" href="' + tel + '">' + PHONE + '</a>' + (f.note ? '<p>' + f.note + '</p>' : '') + '<p>Monday to Friday from 8:30am. Thursdays until 7:45pm.</p><p>11 Drummond Street South, Ballarat</p></div></div></section>';
     var el = document.getElementById('txOpen'), src = document.getElementById('openNow');
     if (el && src){ el.querySelector('span').textContent = src.querySelector('span').textContent; if (src.classList.contains('is-open')) el.classList.add('is-open'); }
+    txMain.querySelectorAll('[data-jump]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var x = document.getElementById(a.getAttribute('data-jump')); if (x) x.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }); });
   }
 
   /* ---------- Views, one file ---------- */
