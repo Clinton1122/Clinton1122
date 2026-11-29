@@ -28,3 +28,20 @@ Source of truth: the call transcript (Gemini notes, 29 Nov 2026). Items 1 and 2 
 ## Files
 
 `gen_v3.py` → `v3.html` (new screens, rendered with the plan folder's `build4.js v3`); `screens/` holds the PNGs. The updated Today, Bookings, booking page and cancel form come from `../partner-dashboard/gen_dash.py`.
+
+## Partner booking page, rebuilt (30 Nov, Akila's notes)
+
+Akila asked for the booking summary at the top of the partner's booking page to be useful to service providers, using what travellers enter at checkout (pickup, notes for the host). The page now uses his earnings layout.
+
+- **Trip details:** when (date, start time, length, sunrise, add to calendar), pickup (time and place, open in Maps), guests by name, and contact (phone or WhatsApp, country, language, message).
+- **Pickup change alert** when the traveller has asked for a different pickup.
+- **From the traveller, at checkout:** the "Anything the host should know?" note.
+- **Booking:** reference, booked date and time, how they paid, add-ons.
+- **Your team:** assigned guide and vehicle (changeable) and private notes.
+- **Earnings (his layout):** every line in LKR first, with USD and the traveller's currency (EUR) underneath. Lines: price, VAT, gross, commission, VAT handling fee, you receive. The service fee is mentioned underneath; it isn't taken from earnings.
+- **You'll receive:** LKR, with USD and EUR, plus expected payout (Tuesday or Friday after the trip starts), payment status and invoice download.
+- **How we convert your payout:** the traveller's currency converts straight to LKR; the LKR figure is an estimate until the payout is released.
+
+Akila's answers recorded: payouts go out on Tuesday and Friday for bookings that have started; partners are paid from each currency wallet but receive LKR; LKR is the main currency in the partner dashboard. Pay later shows only the exact charge date (no "5 days before").
+
+Files: `gen_bk.py` → `bk.html`; `screens/booking-page-*.png`. In Figma: Partner dashboard, section 2.
