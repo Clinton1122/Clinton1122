@@ -1,6 +1,8 @@
 # Generates dash.html: the rest of the partner dashboard (Today, Bookings, booking details + hard-to-reach cancel, Listings, Messages, Money, Account).
 import os
 ON=' class="on"'
+def LK(usd):
+    v=round(float(usd.replace(',',''))*301.25+1e-9,2);return f'LKR {v:,.0f}'
 D=os.path.dirname(os.path.abspath(__file__))
 TABS=[('today','Today',''),('cal','Bookings',''),('back','Refunds','2'),('chat','Messages','1'),('compass','Listings',''),('wallet','Money',''),('user','Account','')]
 def hd(on,time='10:20 AM'):
@@ -230,7 +232,7 @@ F.append(frame('z1','Partner · Today · desktop 1440',hd('Today')+'''
    <div class="zh2">Needs you</div>
    <div class="zneed hot"><div><span class="k2"><svg class="i s"><use href="#back"/></svg>Refund request</span><h3>Daniel Okafor asked for a refund</h3><p>Pidurangala sunset hike · Wed 23 Sep, 4:00 PM · 2 adults</p><q>I've come down with a fever and the doctor says I should rest for three days.</q></div>
     <div class="clk"><b>9 h 45 m</b><small>to reply, by 8:05 PM today</small><span class="btn p">Reply to Daniel</span></div></div>
-   <div class="zneed"><div><span class="k2" style="color:var(--ink)"><svg class="i s"><use href="#cal"/></svg>New booking request</span><h3>Laura Gomez wants to book</h3><p>Kandy temple and tea country · Fri 2 Oct, 6:30 PM · 1 adult · you'd receive USD 150.09</p><p style="font-size:13px;color:var(--mut)">Laura isn't charged until you accept. Declining now doesn't affect your ranking.</p></div>
+   <div class="zneed"><div><span class="k2" style="color:var(--ink)"><svg class="i s"><use href="#cal"/></svg>New booking request</span><h3>Laura Gomez wants to book</h3><p>Kandy temple and tea country · Fri 2 Oct, 6:30 PM · 1 adult · you'd receive about LKR 45,215</p><p style="font-size:13px;color:var(--mut)">Laura isn't charged until you accept. Declining now doesn't affect your ranking.</p></div>
     <div class="clk"><b style="color:var(--ink)">10 h 45 m</b><small>to accept, by 9:05 PM today</small><span class="btn d">Accept or decline</span></div></div>
    <div class="zneed"><div><span class="k2"><svg class="i s"><use href="#back"/></svg>Refund request</span><h3>Aisha Khan asked for a refund</h3><p>Kandy temple and tea country · Wed 23 Sep, 6:30 PM · 2 adults</p><q>Our train from Ella was cancelled and we can't reach Kandy until Thursday.</q></div>
     <div class="clk"><b style="color:var(--ink)">11 h 20 m</b><small>to reply, by 9:40 PM today</small><span class="btn">Reply to Aisha</span></div></div>
@@ -245,7 +247,7 @@ F.append(frame('z1','Partner · Today · desktop 1440',hd('Today')+'''
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--body)"><span>Tomorrow: <b style="color:var(--ink)">3 bookings, 7 guests</b>. First at 5:30 AM.</span><span class="link">All bookings</span></div>
   </div>
   <div class="zside">
-   <div class="zbox"><h3>Next payout</h3><div class="big2 n">LKR 143,714</div><p>Thu 24 Sep, to Commercial Bank ending 3307. 3 bookings, after two refunds.</p><div style="margin-top:12px"><span class="link" style="font-size:14px">See the payout</span></div></div>
+   <div class="zbox"><h3>Next payout</h3><div class="big2 n">LKR 373,012</div><p>Fri 25 Sep, to Commercial Bank ending 3307. 5 bookings and 1 refund, paid in 4 currencies. An estimate until it's released.</p><div style="margin-top:12px"><span class="link" style="font-size:14px">See the payout</span></div></div>
    <div class="zbox zwx"><h3><svg class="i s"><use href="#alert"/></svg>Rain likely Thu 24 Sep</h3><p style="color:var(--info)">Heavy rain in Sigiriya after 2 PM. You have 2 afternoon bookings. If you can't run them safely, cancel the day and everyone gets a full refund.</p><div style="margin-top:12px"><span class="btn sm">Look at Thu 24 Sep</span></div></div>
    <div class="zbox"><h3>This week</h3><div class="kv"><span>Bookings</span><b class="n">9</b></div><div class="kv"><span>Guests</span><b class="n">21</b></div><div class="kv"><span>Reply time, last 30 days</span><b>48 min</b></div><div class="kv"><span>Rating</span><b>4.9 · 86 reviews</b></div></div>
   </div>
@@ -253,16 +255,16 @@ F.append(frame('z1','Partner · Today · desktop 1440',hd('Today')+'''
 </div>'''))
 # ---------- Z2 BOOKINGS LIST ----------
 def br(t,img,title,who,st,amt,sub=''):
-    return f'<div class="zbr"><div class="tm">{t}</div><img src="@img:{img}:120" alt=""><div><b>{title}</b><small>{who}</small></div><div><small style="margin:0">{sub}</small></div><div>{st}</div><div class="amt n">USD {amt}<small>you receive</small></div></div>'
+    return f'<div class="zbr"><div class="tm">{t}</div><img src="@img:{img}:120" alt=""><div><b>{title}</b><small>{who}</small></div><div><small style="margin:0">{sub}</small></div><div>{st}</div><div class="amt n">{LK(amt)}<small>≈ · US${amt}</small></div></div>'
 F.append(frame('z2','Partner · Bookings · Upcoming · desktop 1440',hd('Bookings')+'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
  <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Bookings</h1><p><b>2 new requests</b> to accept. <b>14 upcoming</b> in the next 7 days, 33 guests.</p></div><div class="seg"><span class="on">List</span><span>Calendar</span></div></div>
  <div class="zfil"><span class="zchip on">Upcoming 14</span><span class="zchip">Requests 2</span><span class="zchip">Today 3</span><span class="zchip">Past</span><span class="zchip">Cancelled</span><span class="zchip"><svg class="i s"><use href="#filter"/></svg>All listings</span><span class="zsearch"><svg class="i s"><use href="#search"/></svg>Name or booking reference</span></div>
- <div class="zreq"><div class="zreqh"><b>New booking requests</b><span>Accept or decline within 24 hours. Travellers aren't charged until you accept. Declining doesn't affect your ranking; cancelling after you accept does.</span></div>
- <div class="zrq"><img src="@img:kandy-temple:120" alt=""><div><b>Laura Gomez</b><small>Kandy temple and tea country · <b style="display:inline;font-size:13px">Fri 2 Oct, 6:30 PM</b> · 1 adult</small></div><div class="amt n">USD 150.09<small>you'd receive</small></div><div class="zct"><b>10 h 45 m</b><small>by 9:05 PM today</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div>
- <div class="zrq"><img src="@img:sigiriya:120" alt=""><div><b>Kenji Watanabe</b><small>Sigiriya sunrise climb · <b style="display:inline;font-size:13px">Sat 3 Oct, 5:30 AM</b> · 2 adults</small></div><div class="amt n">USD 300.17<small>you'd receive</small></div><div class="zct"><b style="color:var(--ink)">20 h</b><small>by 6:20 AM tomorrow</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div></div>
+ <div class="zreq"><div class="zreqh"><b>New booking requests</b><span>Accept or decline within 24 hours. Payment is on hold: travellers aren't charged until you accept. Declining doesn't affect your ranking; cancelling after you accept does.</span></div>
+ <div class="zrq"><img src="@img:kandy-temple:120" alt=""><div><b>Laura Gomez</b><small>Kandy temple and tea country · <b style="display:inline;font-size:13px">Fri 2 Oct, 6:30 PM</b> · 1 adult</small></div><div class="amt n">LKR 45,215<small>≈ · US$150.09</small></div><div class="zct"><b>10 h 45 m</b><small>by 9:05 PM today</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div>
+ <div class="zrq"><img src="@img:sigiriya:120" alt=""><div><b>Kenji Watanabe</b><small>Sigiriya sunrise climb · <b style="display:inline;font-size:13px">Sat 3 Oct, 5:30 AM</b> · 2 adults</small></div><div class="amt n">LKR 90,426<small>≈ · US$300.17</small></div><div class="zct"><b style="color:var(--ink)">20 h</b><small>by 6:20 AM tomorrow</small></div><div class="zacts"><span class="btn sm">Decline</span><span class="btn sm d">Accept</span></div></div></div>
  <div class="zday"><b>Today, Tue 22 Sep</b><span>2 more today</span></div>
- '''+br('4:00 PM','pidurangala','Lena Fischer + 3','Pidurangala sunset hike · 4 adults',pill('Booked','neu'),'214.40','Pickup Habarana 3:15 PM')+br('6:30 PM','kandy-temple','Ravi Menon','Kandy temple and tea country · 1 adult',pill('Booked','neu'),'150.09','Meets at the Temple gate')+'''
+ '''+br('4:00 PM','pidurangala','Lena Fischer + 3','Pidurangala sunset hike · 4 adults',pill('Booked','neu'),'214.41','Pickup Habarana 3:15 PM')+br('6:30 PM','kandy-temple','Ravi Menon','Kandy temple and tea country · 1 adult',pill('Booked','neu'),'150.09','Meets at the Temple gate')+'''
  <div class="zday"><b>Tomorrow, Wed 23 Sep</b><span>3 bookings, 7 guests</span></div>
  '''+br('5:30 AM','sigiriya','Hiro Sato','Sigiriya sunrise climb · 2 adults',pill('Booked','neu'),'300.17','Pickup Dambulla 4:45 AM')+br('4:00 PM','pidurangala','Daniel Okafor','Pidurangala sunset hike · 2 adults',pill('Refund asked, reply by 8:05 PM','act'),'107.20','Pickup Habarana 3:15 PM')+br('6:30 PM','kandy-temple','Aisha Khan','Kandy temple and tea country · 2 adults',pill('Booked','neu'),'300.17','')+'''
  <div class="zday"><b>Thu 24 Sep</b><span>2 bookings · rain likely after 2 PM</span></div>
@@ -395,13 +397,13 @@ F.append(frame('z10','Partner · Money · Statements · desktop 1440',hd('Money'
  <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px"><div><h1>Money</h1><p>Monthly statements for your records and your accountant.</p></div><div class="seg"><span>Payouts</span><span class="on">Statements</span><span>Bank details</span></div></div>
  <div class="zst">
   <div>
-   <div class="zsm" style="background:transparent;border:0;padding:0 20px;margin-top:0;font-size:12.5px;font-weight:700;color:var(--mut)"><span>Month</span><span>Bookings</span><span style="text-align:right">Refunds, USD</span><span style="text-align:right">Paid to you, LKR</span><span></span></div>
-   '''+sm('September 2026','so far, final on 1 Oct','26 bookings · 61 guests','−530.65','250,500.14','<span class="zp neu">Not final yet</span>')+sm('August 2026','ST-2608-00418','31 bookings · 70 guests','−107.20','1,021,446.80','<span class="link">PDF</span>')+sm('July 2026','ST-2607-00418','28 bookings · 66 guests','0.00','944,102.37','<span class="link">PDF</span>')+sm('June 2026','ST-2606-00418','19 bookings · 41 guests','−53.60','601,880.12','<span class="link">PDF</span>')+sm('May 2026','ST-2605-00418','12 bookings · 25 guests','0.00','352,410.66','<span class="link">PDF</span>')+'''
+   <div class="zsm" style="background:transparent;border:0;padding:0 20px;margin-top:0;font-size:12.5px;font-weight:700;color:var(--mut)"><span>Month</span><span>Bookings</span><span style="text-align:right">Refunds, LKR</span><span style="text-align:right">Paid to you, LKR</span><span></span></div>
+   '''+sm('September 2026','so far, final on 1 Oct','26 bookings · 61 guests','−159,858','250,500.14','<span class="zp neu">Not final yet</span>')+sm('August 2026','ST-2608-00418','31 bookings · 70 guests','−32,294','1,021,446.80','<span class="link">PDF</span>')+sm('July 2026','ST-2607-00418','28 bookings · 66 guests','0.00','944,102.37','<span class="link">PDF</span>')+sm('June 2026','ST-2606-00418','19 bookings · 41 guests','−16,147','601,880.12','<span class="link">PDF</span>')+sm('May 2026','ST-2605-00418','12 bookings · 25 guests','0.00','352,410.66','<span class="link">PDF</span>')+'''
    <div style="margin-top:14px;font-size:13.5px;color:var(--mut)">You joined in May 2026, so these are all your statements.</div>
   </div>
   <div class="zside">
    <div class="zbox"><h3>2026 so far</h3><div class="big2 n">LKR 3,170,340</div><p>Paid to your bank from 1 January to today.</p>
-    <div class="kv" style="margin-top:10px"><span>VAT collected for you</span><b class="n">USD 1,804.32</b></div><div class="kv"><span>Commission</span><b class="n">USD 1,002.40</b></div><div class="kv"><span>VAT handling fee</span><b class="n">USD 79.75</b></div>
+    <div class="kv" style="margin-top:10px"><span>VAT collected for you</span><b class="n">LKR 543,551</b></div><div class="kv"><span>Commission</span><b class="n">LKR 301,973</b></div><div class="kv"><span>VAT handling fee</span><b class="n">LKR 24,025</b></div>
     <div style="margin-top:12px"><span class="btn sm" style="width:100%"><svg class="i s"><use href="#dl"/></svg>Download the year as CSV</span></div></div>
    <div class="info n"><svg class="i s" style="margin-top:2px"><use href="#info"/></svg><span>Statements aren't tax invoices. Ceylon Nooks sends a separate monthly invoice for commission and the VAT handling fee.</span></div>
   </div>
@@ -410,15 +412,15 @@ F.append(frame('z10','Partner · Money · Statements · desktop 1440',hd('Money'
 # ---------- Z11 BANK DETAILS ----------
 F.append(frame('z11','Partner · Money · Bank details · desktop 1440',hd('Money')+'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
- <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px"><div><h1>Money</h1><p>Where your payouts go, every Monday and Thursday.</p></div><div class="seg"><span>Payouts</span><span>Statements</span><span class="on">Bank details</span></div></div>
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px"><div><h1>Money</h1><p>Where your payouts go, every Tuesday and Friday.</p></div><div class="seg"><span>Payouts</span><span>Statements</span><span class="on">Bank details</span></div></div>
  <div class="zst">
   <div>
    <div class="zsec"><div class="zbank"><span class="bi"><svg class="i"><use href="#bank"/></svg></span><div><b style="font-size:17px">Commercial Bank, ending 3307</b><div style="font-size:13.5px;color:var(--mut);margin-top:3px">LKR account · Arkam Sahdi Tours (Pvt) Ltd · Dambulla branch</div></div>'''+pill('Checked','ok')+'''</div>
     <div class="zfg"><div><label>Account name</label><div class="v2 ro">Arkam Sahdi Tours (Pvt) Ltd</div></div><div><label>Account number</label><div class="v2 ro">•••• •••• 3307</div></div><div><label>Bank</label><div class="v2 ro">Commercial Bank of Ceylon</div></div><div><label>Branch</label><div class="v2 ro">Dambulla</div></div></div>
     <div class="zbar" style="margin-top:22px;padding-top:18px"><span class="btn">Change bank account</span><span style="font-size:13px;color:var(--mut)">Used for all payouts. One account per currency.</span></div></div>
-   <div class="zsec"><h2>Payout schedule</h2><p class="lead">Bookings that ended are paid on the next Monday or Thursday, in LKR. The exchange rate is fixed when the payout runs.</p>
-    <div class="kv" style="display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line);margin-top:10px;color:var(--body)"><span>Next payout</span><b style="color:var(--ink)">Thu 24 Sep · about LKR 143,714</b></div>
-    <div style="display:flex;justify-content:space-between;font-size:14px;padding:12px 0;color:var(--body)"><span>After that</span><b style="color:var(--ink)">Mon 28 Sep</b></div></div>
+   <div class="zsec"><h2>Payout schedule</h2><p class="lead">Bookings are paid on the first Tuesday or Friday after the trip starts. Travellers pay in their own currency; each currency is sent to you as LKR in its own transfer, with its own reference on your bank statement.</p>
+    <div class="kv" style="display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line);margin-top:10px;color:var(--body)"><span>Next payout</span><b style="color:var(--ink)">Fri 25 Sep · about LKR 373,012</b></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;padding:12px 0;color:var(--body)"><span>After that</span><b style="color:var(--ink)">Tue 29 Sep</b></div></div>
   </div>
   <div class="zside"><div class="zbox"><h3>Changing your bank account</h3><p>For your safety, our team checks a new account before it's used. Payouts keep going to the old one until then, usually within 1 working day.</p><p>We'll email and WhatsApp you when the change is made, and if you didn't make it, call us straight away.</p></div></div>
  </div>
