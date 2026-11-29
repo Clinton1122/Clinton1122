@@ -19,3 +19,17 @@ Numbers follow Akila's pricing model (26 Nov): the traveller pays the partner's 
 Files: `Ceylon-Partner-Cancellation.html` (all screens, standalone), `screens/*.png`, `screens/source.html` and `screens/build.js` (build with the plan's `v2.html` styles).
 
 Partner side of cancellations is complete. Payout files: `Ceylon-Partner-Payouts.html`, `screens/y1-y4.png`, `screens/source-money.html`.
+
+## 0 · All refund requests (added 29 Nov)
+
+Akila asked where the request page is reached from. Section **0 · All refund requests (start here)** on the Partner cancellation page holds the Refunds tab, desktop and phone (`screens/refunds-list-*.png`, source `gen_refunds.py`):
+
+- **Waiting for your reply:** one full-size card per request, most urgent first, with the traveller's words, the policy as dates, the money, the countdown and a "Reply to …" button. The most urgent one has the orange border.
+- **Waiting on someone else:** date offers the traveller is deciding on, and requests with our team.
+- **September so far:** what refunds took from the partner's payouts.
+
+A partner reaches a request from: the Refunds tab (its badge counts requests waiting for a reply), the first card under "Needs you" on Today, the WhatsApp or email link, or the "Refund asked" pill on a booking row. Opening one goes to the request page (section 1 on desktop, section 2 on phone).
+
+## Interaction states (added 29 Nov)
+
+On the **Dashboard components (dev-ready)** page: Button now has a State property (Default, Hover, Pressed, Focus, Disabled) for every tone and size. Nav tab and Reply option have Hover and Focus (Reply option also Disabled). New components with all their states: Link, Text field (Default, Hover, Focus, Filled, Error, Disabled), Checkbox, Toggle and Filter chip. The state colours are variables (`color/action/*-hover`, `*-pressed`, `color/bg/hover`, `color/border/hover`, `color/text/disabled`, `color/bg/disabled`, `color/focus/ring`), and a "Read me · Interaction states" card gives the rules.
