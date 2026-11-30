@@ -1,8 +1,21 @@
 # Where everything is in Figma (from 30 Nov)
 
-All Milestone 3 screens are on one page: **Milestone 3 · All designs (start here)**. Components, colour variables (Light and Dark) and text styles are on the next page: **Milestone 3 · Components and tokens (dev-ready)**.
+Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. That includes screens, notes, components, planning boards and the archive. The page is split into eight grouped sections, top to bottom:
 
-The old pages (Cancellation flow, Partner cancellation, Partner dashboard, Admin cancellation, Traveller cancellation) were merged into the new page and removed. Older notes in this repo that mention "section 6" and so on refer to those old pages; use the codes below instead.
+| Group | Contains |
+|---|---|
+| 0 · Start here | 00 (flow and notes) |
+| 1 · Traveller | T1–T5 |
+| 2 · Partner dashboard | P1–P9 |
+| 3 · Admin dashboard | A1–A7 |
+| 4 · Dark mode | D |
+| 5 · Components and tokens | C1 |
+| 6 · Planning boards | B1–B3 |
+| 7 · Archive: superseded, do not build | X1–X2 |
+
+Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
+
+The old pages (Cancellation flow, Partner cancellation, Partner dashboard, Admin cancellation, Traveller cancellation, Dashboard components, Dashboard system plan) were merged into the new page and removed. Older notes in this repo that mention "section 6" and so on refer to those old pages; use the codes below instead.
 
 Every frame name starts with a code: section, then number. Names read: code · screen · state · device. "P4.1" on a call means the same frame for everyone. The clickable prototype uses the same codes.
 
@@ -31,5 +44,8 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A6 | Admin · payouts and wallets |
 | A7 | Admin · on a phone |
 | D | Dark mode examples |
+| C1 | Components with every state, and the developer read-me boards |
+| B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
+| X1–X2 | Early boards and plan v1, superseded |
 
 Removed: a duplicate copy of P8.1 that had been left on the old Partner cancellation page.
