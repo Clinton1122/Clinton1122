@@ -1,0 +1,158 @@
+# Item 8 (29 Nov call): clickable prototype. Builds ceylon-milestone-3/prototype/ from the same HTML the Figma frames come from.
+import os,re,json,shutil
+D=os.path.dirname(os.path.abspath(__file__))
+OUT='/home/user/Clinton1122/ceylon-milestone-3/prototype'
+exec(open(os.path.join(D,'gen_states.py')).read().split('allcss=')[0])   # DARK, LIGHT, darkify
+shutil.rmtree(OUT+'/screens',ignore_errors=True);os.makedirs(OUT+'/screens');os.makedirs(OUT+'/assets',exist_ok=True)
+SRC={'dash':'dash-built.html','bk':'bk-built.html','nav':'nav-built.html','v3':'v3-built.html','pc':'partner-built.html','m2':'money2-built.html','st':'states-built.html','ad':'adminx-built.html'}
+cache={}
+def load(src):
+    if src in cache: return cache[src]
+    s=open(os.path.join(D,SRC[src])).read();head,rest=s.split('<body>',1);body=rest.rsplit('</body>',1)[0]
+    parts=re.split(r'(?=<div class="fig-frame)',body);pre=parts[0]
+    fr={re.match(r'<div class="fig-frame[^"]*" id="([^"]+)"',p).group(1):p for p in parts[1:]}
+    fonts=re.findall(r'@font-face\s*\{[^}]*\}',head)
+    for f in fonts: head=head.replace(f,'')
+    css=''.join(re.findall(r'<style>([\s\S]*?)</style>',head))
+    cache[src]=(head,pre,fr,fonts,css);return cache[src]
+FONTS=load('dash')[3]
+open(OUT+'/assets/fonts.css','w').write('\n'.join(FONTS))
+open(OUT+'/assets/dark-tokens.css','w').write(':root[data-theme="dark"],.dk{'+DARK+'}\n.dk{color:var(--ink)}\n')
+SCREEN_JS=open(os.path.join(D,'proto_screen.js')).read()
+# key, src, frame id, user, area, title, note
+S=[
+ # partner
+ ('p-today','dash','z1','Partner','Today','Today','Everything that needs the partner, soonest deadline first. Time left is the headline; colour only on the one that is due next. Click "Reply to Daniel" or the tabs.'),
+ ('p-today-ph','dash','z13','Partner','Today','Today · phone','Same order as desktop. Bottom tabs on phone in both navigation options.'),
+ ('p-today-load','st','e1','Partner','Today','Today · loading','Skeleton shapes match the real cards so nothing jumps. Shown only if data takes longer than 300 ms.'),
+ ('p-today-empty','st','e2','Partner','Today','Today · nothing needs you','Empty states say what will appear and give one next step. Count badges disappear.'),
+ ('p-states-ph','st','e6','Partner','Today','Today · phone loading and empty',''),
+ ('p-side','nav','s1','Partner','Navigation','Option B · sidebar','Same Today page inside the sidebar shell, to compare with the top tabs. Content is identical; only navigation moves.'),
+ ('p-bookings','dash','z2','Partner','Bookings','Bookings','New booking requests sit on top with a 24 h countdown. The traveller\'s payment is on hold until the partner accepts. Declining does not affect ranking.'),
+ ('p-bookings-empty','st','e3','Partner','Bookings','Bookings · no bookings yet',''),
+ ('p-decline','v3','b2','Partner','Bookings','Decline a booking request','A reason is required; suggesting another date is the default.'),
+ ('p-request-ph','v3','b5','Partner','Bookings','Booking request · phone',''),
+ ('p-booking','bk','k1','Partner','Bookings','Booking details','Trip facts first (when, pickup, guests, contact), then the policy, then earnings in LKR with USD and the traveller\'s currency underneath (Akila\'s layout). Cancelling is a small link at the bottom of Booking actions.'),
+ ('p-booking-ph','bk','k2','Partner','Bookings','Booking details · phone',''),
+ ('p-booking-actions-ph','dash','z14','Partner','Bookings','Booking actions · phone',''),
+ ('p-help','dash','z4','Partner','Bookings','Get help with a booking','The hard-to-reach cancel: alternatives come first (offer dates, change guide, message). Cancelling is the last option.'),
+ ('p-cancel','dash','z5','Partner','Bookings','Cancel a booking','Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. Penalty still to confirm with Akila.'),
+ ('p-cancel-48','dash','z6','Partner','Bookings','Cancel · trip within 48 hours','Too close to cancel online: call us.'),
+ ('p-cancel-sent','dash','z7','Partner','Bookings','Cancel · sent',''),
+ ('p-cancel-day','pc','c1','Partner','Bookings','Cancel a whole day (weather)','Earlier design; receipts still in USD.'),
+ ('p-refunds','v3','r2','Partner','Refunds','Refunds · needs your reply','All refund requests in one list, with tabs: Needs your reply, In progress, Closed.'),
+ ('p-refunds-ph','v3','r5','Partner','Refunds','Refunds · phone',''),
+ ('p-refunds-prog','v3','r3','Partner','Refunds','Refunds · in progress',''),
+ ('p-refunds-closed','v3','r4','Partner','Refunds','Refunds · closed (history)','Refunds are shown in LKR and the payout they were taken from.'),
+ ('p-refunds-closed-ph','v3','r6','Partner','Refunds','Refunds · closed · phone',''),
+ ('p-refunds-empty','st','e4','Partner','Refunds','Refunds · no requests',''),
+ ('p-talk','v3','r7','Partner','Refunds','Reply · talk to the traveller first','After the call: chat first, before offering a date or a refund. Avoids chargebacks.'),
+ ('p-reply','pc','r1','Partner','Refunds','Reply · agree a refund','Earlier design; receipt still in USD (to update to LKR).'),
+ ('p-reply-date','pc','r2a','Partner','Refunds','Reply · offer another date',''),
+ ('p-reply-sent','pc','r2d','Partner','Refunds','Reply · sent, with our team','Admin confirms any agreement.'),
+ ('p-reply-ph','pc','m1','Partner','Refunds','Reply · phone',''),
+ ('p-reply-sent-ph','pc','m3','Partner','Refunds','Reply sent · phone',''),
+ ('p-messages','dash','z9','Partner','Messages','Messages',''),
+ ('p-listings','dash','z8','Partner','Listings','Listings',''),
+ ('p-policy','pc','p1','Partner','Listings','Listing · custom cancellation policy','Custom policies go to admin for approval.'),
+ ('p-money','m2','m1','Partner','Money','Money · payouts and earnings','Payouts every Tuesday and Friday for trips that have started. LKR is the headline (an estimate until released). One transfer per currency, each with its own bank reference.'),
+ ('p-money-ph','m2','m2','Partner','Money','Money · phone',''),
+ ('p-statements','dash','z10','Partner','Money','Statements',''),
+ ('p-bank','dash','z11','Partner','Money','Bank details',''),
+ ('p-account','dash','z12','Partner','Account','Account',''),
+ # admin
+ ('a-overview','nav','s2','Admin','Overview','Overview · KPIs','KPIs Akila asked for: refunds, partner cancellations after accepting, declines, decision time, and partners to watch. Sample numbers.'),
+ ('a-overview-load','st','e5','Admin','Overview','Overview · loading, one card failed',''),
+ ('a-refunds','ad','a1','Admin','Refunds','Refunds · to decide',''),
+ ('a-decide','ad','a2a','Admin','Refunds','Decide · partner agreed','Admin confirms the agreement; both sides are told.'),
+ ('a-decide-side','ad','a2b','Admin','Refunds','Decide · partner\'s side',''),
+ ('a-waiting','ad','a3','Admin','Refunds','Refunds · waiting on partners',''),
+ ('a-bulk','ad','a4','Admin','Refunds','Refunds · apply 2 together',''),
+ ('a-auto','ad','a6','Admin','Refunds','Automatic refund checks',''),
+ ('a-refunds-ph','ad','a7','Admin','Refunds','Refunds queue · phone',''),
+ ('a-decide-ph','ad','a8','Admin','Refunds','Decide · phone',''),
+ ('a-policy','ad','a5','Admin','Policies','Custom policy approval',''),
+ ('a-payouts','nav','s3','Admin','Payouts','Payouts · review and release','Review, release, scheduled for Tue/Fri, sent. Wallets show what is held per currency and what is owed. The full ledger is not designed yet.'),
+ # traveller
+ ('t-refund','v3','t1','Traveller','Cancel','Request a refund','Asks the traveller to request here, not through their bank (chargebacks).'),
+ ('t-checkout','v3','t2','Traveller','Book','Checkout · request to book','Card charged only when the host accepts. Pay later shows the exact charge date.'),
+]
+LIVE=[('t-listing','Traveller','Book','Listing (working prototype)','../../ceylon-milestone-2/Ceylon-Listing.html','The real traveller prototype from Milestone 2 with the cancellation policy shown as dates.'),
+      ('t-checkout-live','Traveller','Book','Checkout (working prototype)','../../ceylon-milestone-2/Ceylon-Checkout.html','Pay later shows the exact charge date.'),
+      ('t-confirm','Traveller','Book','Confirmation (working prototype)','../../ceylon-milestone-2/Ceylon-Confirmation.html',''),
+      ('t-dash','Traveller','Cancel','Traveller dashboard (working prototype)','../../ceylon-traveller-dashboard/Ceylon-Traveller-Dashboard.html','Cancel, request a refund and track it.')]
+PT={'Today':'p-today','Bookings':'p-bookings','Refunds':'p-refunds','Messages':'p-messages','Listings':'p-listings','Money':'p-money','Account':'p-account','Earnings and payouts':'p-money'}
+AT={'Overview':'a-overview','Refunds and cancellations':'a-refunds','Payouts':'a-payouts','Policies':'a-policy'}
+R={
+ 'p-today':{'Reply to Daniel':'p-talk','Reply to Aisha':'p-refunds','Accept or decline':'p-bookings','Reply':'p-messages','See the payout':'p-money','All bookings':'p-bookings','Look at Thu 24 Sep':'p-cancel-day'},
+ 'p-today-ph':{'Reply':'p-refunds-ph'},
+ 'p-today-empty':{"See tomorrow's trip":'p-booking','All bookings':'p-bookings'},
+ 'p-side':{'Reply to Daniel':'p-talk','Accept or decline':'p-bookings','Reply to Aisha':'p-refunds','Reply to Emma':'p-messages'},
+ 'p-bookings':{'Decline':'p-decline','Accept':'p-booking','Emma Walsh':'p-booking'},
+ 'p-decline':{'Back':'p-bookings','Decline and suggest Sat 3 Oct':'p-bookings'},
+ 'p-request-ph':{'Decline':'p-decline','Accept booking':'p-booking-ph'},
+ 'p-booking':{"Can't run this booking?":'p-help','Cancel booking':'p-help','Message Emma':'p-messages','Offer Emma another date':'p-help','Change pickup, guide or vehicle':'p-help'},
+ 'p-booking-ph':{'Message Emma':'p-messages'},
+ 'p-booking-actions-ph':{"Can't run this booking?":'p-help','Message Emma':'p-messages'},
+ 'p-help':{'Cancel a day':'p-cancel-day','Contact us':'p-cancel','Message':'p-messages','Offer dates':'p-booking'},
+ 'p-cancel':{'Send to our team to cancel':'p-cancel-sent','Keep the booking':'p-booking'},
+ 'p-cancel-48':{'Back to the booking':'p-booking'},
+ 'p-cancel-sent':{'Back to bookings':'p-bookings','Withdraw my request':'p-booking'},
+ 'p-cancel-day':{'Keep the trips':'p-help'},
+ 'p-refunds':{'Reply to Daniel':'p-talk','Reply to Aisha':'p-reply','Open and reply':'p-reply','In progress':'p-refunds-prog','Closed':'p-refunds-closed'},
+ 'p-refunds-prog':{'Needs your reply':'p-refunds','Closed':'p-refunds-closed'},
+ 'p-refunds-closed':{'Needs your reply':'p-refunds','In progress':'p-refunds-prog','See statement':'p-statements'},
+ 'p-refunds-ph':{'Reply to Daniel':'p-reply-ph','Reply to Aisha':'p-reply-ph'},
+ 'p-refunds-empty':{'See history':'p-refunds-closed'},
+ 'p-talk':{'Message Daniel':'p-messages'},
+ 'p-reply':{'Send reply to our team':'p-reply-sent'},
+ 'p-reply-date':{'Offer Sat 26 Sep to Daniel':'p-reply-sent'},
+ 'p-reply-ph':{'Send reply':'p-reply-sent-ph'},
+ 'p-messages':{'Open booking':'p-booking'},
+ 'p-money':{},
+ 'a-overview':{'Payouts':'a-payouts','All 7':'a-refunds','Open':'a-refunds','Sofia Ricci':'a-waiting','Emma Walsh':'a-decide'},
+ 'a-refunds':{'Decline':'a-decide-side','Refund USD 192.00 and tell both':'a-overview','Review 2':'a-bulk'},
+ 'a-decide':{'Refund USD 170.24 and tell both':'a-refunds'},
+ 'a-refunds-ph':{'Review':'a-decide-ph'},
+ 'a-decide-ph':{'Refund USD 192.00':'a-refunds-ph'},
+ 'a-payouts':{'Overview':'a-overview'},
+ 't-refund':{'Message the host first':'t-dash','Continue':'t-dash'},
+}
+for k,src,fid,user,*_ in S:
+    r=R.setdefault(k,{})
+    if user=='Partner' and src not in('nav',) and not k.endswith('-ph'):
+        for a,b in PT.items(): r.setdefault(a,b)
+    if src=='nav' and user=='Partner':
+        for a,b in PT.items(): r.setdefault(a,b)
+    if user=='Admin' and src in('nav','st'):
+        for a,b in AT.items(): r.setdefault(a,b)
+    if k.endswith('-ph') and user=='Partner':
+        for a,b in {'Today':'p-today-ph','Refunds':'p-refunds-ph','Bookings':'p-request-ph','Messages':'p-messages'}.items(): r.setdefault(a,b)
+# write screens
+tot=0
+for k,src,fid,user,area,title,note in S:
+    head,pre,fr,fonts,css=load(src)
+    dk='<style>'+darkify(css)+'''
+.dk .btn.d{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--on-ink)!important}.dk .btn.p{color:#fff}
+.phone.dk{background:var(--page)!important}.phone.dk .phd,.phone.dk .tb,.phone.dk .pgh{background:var(--sf)!important;border-color:var(--line)}.phone.dk .sb{color:var(--ink);background:var(--page)}
+.dk .me{background:var(--tray);color:var(--ink)}.dk img{filter:brightness(.92)}
+</style>'''
+    h=head.replace('<head>','<head><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/dark-tokens.css">',1)
+    page=h+dk+'<style>html,body{margin:0!important;padding:0!important;background:transparent!important;min-width:0!important;width:auto!important}body{display:block}.fig-frame{margin:0!important}.proto-hot{outline:2px solid #F15623!important;outline-offset:2px;border-radius:6px;cursor:pointer}</style></head><body>'+pre+fr[fid]+'<script>'+SCREEN_JS+'</script></body></html>'
+    open(f'{OUT}/screens/{k}.html','w').write(page);tot+=len(page)
+data=[dict(key=k,user=u,area=a,title=t,note=n,src=f'screens/{k}.html',phone=k.endswith('-ph') or fid in('z13','z14','r5','r6','b5','k2','m2','e6','a7','a8','m1','m3','c2') and src in('dash','v3','bk','m2','st','ad','pc') and (fid not in('m1','m3') or src=='pc') and (fid!='m1' or src=='pc'),routes=R.get(k,{})) for k,src,fid,u,a,t,n in S]
+for d,(k,src,fid,*_) in zip(data,S):
+    d['phone']=k.endswith('-ph') or k in('p-states-ph',)
+for k,u,a,t,src,n in LIVE: data.append(dict(key=k,user=u,area=a,title=t,note=n,src=src,live=True,phone=False,routes={}))
+FLOWS=[
+ ('Partner · refund request',['p-today','p-talk','p-messages','p-refunds','p-reply','p-reply-sent','p-refunds-closed']),
+ ('Partner · new booking request',['p-today','p-bookings','p-decline','p-booking']),
+ ('Partner · cancel an accepted booking (hard to reach)',['p-booking','p-help','p-cancel','p-cancel-sent']),
+ ('Partner · money',['p-today','p-money','p-statements','p-bank']),
+ ('Admin · decide a refund',['a-overview','a-refunds','a-decide','a-waiting']),
+ ('Admin · payouts',['a-overview','a-payouts']),
+ ('Traveller · book and pay later',['t-listing','t-checkout-live','t-checkout','t-confirm']),
+ ('Traveller · cancel or ask for a refund',['t-dash','t-refund']),
+]
+open(OUT+'/assets/screens.js','w').write('window.SCREENS='+json.dumps(data,ensure_ascii=False,indent=0)+';\nwindow.FLOWS='+json.dumps(FLOWS,ensure_ascii=False)+';\n')
+print('screens',len(S),'MB',round(tot/1e6,1))

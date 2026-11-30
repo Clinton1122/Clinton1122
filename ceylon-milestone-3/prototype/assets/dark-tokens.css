@@ -1,0 +1,2 @@
+:root[data-theme="dark"],.dk{--pri:#F26A3D;--pri-t:#FF9C76;--tint:#3A2418;--deep:#0F0A07;--ink:#F4F0EA;--body:#D3CBC0;--mut:#A79E92;--line:#37322C;--inp:#4A443D;--page:#141210;--tray:#25211D;--sf:#1D1A17;--ok:#7FD4A3;--ok-bg:#16301F;--warn:#F0C46A;--warn-bg:#33290F;--bad:#FF8A7E;--bad-bg:#3A1714;--info:#93B8E8;--info-bg:#172638;--neu:#D3CBC0;--neu-bg:#2A2622;--on-ink:#141210}
+.dk{color:var(--ink)}

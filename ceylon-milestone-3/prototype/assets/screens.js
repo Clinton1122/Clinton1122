@@ -1,0 +1,958 @@
+window.SCREENS=[
+{
+"key": "p-today",
+"user": "Partner",
+"area": "Today",
+"title": "Today",
+"note": "Everything that needs the partner, soonest deadline first. Time left is the headline; colour only on the one that is due next. Click \"Reply to Daniel\" or the tabs.",
+"src": "screens/p-today.html",
+"phone": false,
+"routes": {
+"Reply to Daniel": "p-talk",
+"Reply to Aisha": "p-refunds",
+"Accept or decline": "p-bookings",
+"Reply": "p-messages",
+"See the payout": "p-money",
+"All bookings": "p-bookings",
+"Look at Thu 24 Sep": "p-cancel-day",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-today-ph",
+"user": "Partner",
+"area": "Today",
+"title": "Today · phone",
+"note": "Same order as desktop. Bottom tabs on phone in both navigation options.",
+"src": "screens/p-today-ph.html",
+"phone": true,
+"routes": {
+"Reply": "p-refunds-ph",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-today-load",
+"user": "Partner",
+"area": "Today",
+"title": "Today · loading",
+"note": "Skeleton shapes match the real cards so nothing jumps. Shown only if data takes longer than 300 ms.",
+"src": "screens/p-today-load.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-today-empty",
+"user": "Partner",
+"area": "Today",
+"title": "Today · nothing needs you",
+"note": "Empty states say what will appear and give one next step. Count badges disappear.",
+"src": "screens/p-today-empty.html",
+"phone": false,
+"routes": {
+"See tomorrow's trip": "p-booking",
+"All bookings": "p-bookings",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-states-ph",
+"user": "Partner",
+"area": "Today",
+"title": "Today · phone loading and empty",
+"note": "",
+"src": "screens/p-states-ph.html",
+"phone": true,
+"routes": {
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-side",
+"user": "Partner",
+"area": "Navigation",
+"title": "Option B · sidebar",
+"note": "Same Today page inside the sidebar shell, to compare with the top tabs. Content is identical; only navigation moves.",
+"src": "screens/p-side.html",
+"phone": false,
+"routes": {
+"Reply to Daniel": "p-talk",
+"Accept or decline": "p-bookings",
+"Reply to Aisha": "p-refunds",
+"Reply to Emma": "p-messages",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-bookings",
+"user": "Partner",
+"area": "Bookings",
+"title": "Bookings",
+"note": "New booking requests sit on top with a 24 h countdown. The traveller's payment is on hold until the partner accepts. Declining does not affect ranking.",
+"src": "screens/p-bookings.html",
+"phone": false,
+"routes": {
+"Decline": "p-decline",
+"Accept": "p-booking",
+"Emma Walsh": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-bookings-empty",
+"user": "Partner",
+"area": "Bookings",
+"title": "Bookings · no bookings yet",
+"note": "",
+"src": "screens/p-bookings-empty.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-decline",
+"user": "Partner",
+"area": "Bookings",
+"title": "Decline a booking request",
+"note": "A reason is required; suggesting another date is the default.",
+"src": "screens/p-decline.html",
+"phone": false,
+"routes": {
+"Back": "p-bookings",
+"Decline and suggest Sat 3 Oct": "p-bookings",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-request-ph",
+"user": "Partner",
+"area": "Bookings",
+"title": "Booking request · phone",
+"note": "",
+"src": "screens/p-request-ph.html",
+"phone": true,
+"routes": {
+"Decline": "p-decline",
+"Accept booking": "p-booking-ph",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-booking",
+"user": "Partner",
+"area": "Bookings",
+"title": "Booking details",
+"note": "Trip facts first (when, pickup, guests, contact), then the policy, then earnings in LKR with USD and the traveller's currency underneath (Akila's layout). Cancelling is a small link at the bottom of Booking actions.",
+"src": "screens/p-booking.html",
+"phone": false,
+"routes": {
+"Can't run this booking?": "p-help",
+"Cancel booking": "p-help",
+"Message Emma": "p-messages",
+"Offer Emma another date": "p-help",
+"Change pickup, guide or vehicle": "p-help",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-booking-ph",
+"user": "Partner",
+"area": "Bookings",
+"title": "Booking details · phone",
+"note": "",
+"src": "screens/p-booking-ph.html",
+"phone": true,
+"routes": {
+"Message Emma": "p-messages",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-booking-actions-ph",
+"user": "Partner",
+"area": "Bookings",
+"title": "Booking actions · phone",
+"note": "",
+"src": "screens/p-booking-actions-ph.html",
+"phone": true,
+"routes": {
+"Can't run this booking?": "p-help",
+"Message Emma": "p-messages",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-help",
+"user": "Partner",
+"area": "Bookings",
+"title": "Get help with a booking",
+"note": "The hard-to-reach cancel: alternatives come first (offer dates, change guide, message). Cancelling is the last option.",
+"src": "screens/p-help.html",
+"phone": false,
+"routes": {
+"Cancel a day": "p-cancel-day",
+"Contact us": "p-cancel",
+"Message": "p-messages",
+"Offer dates": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-cancel",
+"user": "Partner",
+"area": "Bookings",
+"title": "Cancel a booking",
+"note": "Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. Penalty still to confirm with Akila.",
+"src": "screens/p-cancel.html",
+"phone": false,
+"routes": {
+"Send to our team to cancel": "p-cancel-sent",
+"Keep the booking": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-cancel-48",
+"user": "Partner",
+"area": "Bookings",
+"title": "Cancel · trip within 48 hours",
+"note": "Too close to cancel online: call us.",
+"src": "screens/p-cancel-48.html",
+"phone": false,
+"routes": {
+"Back to the booking": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-cancel-sent",
+"user": "Partner",
+"area": "Bookings",
+"title": "Cancel · sent",
+"note": "",
+"src": "screens/p-cancel-sent.html",
+"phone": false,
+"routes": {
+"Back to bookings": "p-bookings",
+"Withdraw my request": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-cancel-day",
+"user": "Partner",
+"area": "Bookings",
+"title": "Cancel a whole day (weather)",
+"note": "Earlier design; receipts still in USD.",
+"src": "screens/p-cancel-day.html",
+"phone": false,
+"routes": {
+"Keep the trips": "p-help",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-refunds",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · needs your reply",
+"note": "All refund requests in one list, with tabs: Needs your reply, In progress, Closed.",
+"src": "screens/p-refunds.html",
+"phone": false,
+"routes": {
+"Reply to Daniel": "p-talk",
+"Reply to Aisha": "p-reply",
+"Open and reply": "p-reply",
+"In progress": "p-refunds-prog",
+"Closed": "p-refunds-closed",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-refunds-ph",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · phone",
+"note": "",
+"src": "screens/p-refunds-ph.html",
+"phone": true,
+"routes": {
+"Reply to Daniel": "p-reply-ph",
+"Reply to Aisha": "p-reply-ph",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-refunds-prog",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · in progress",
+"note": "",
+"src": "screens/p-refunds-prog.html",
+"phone": false,
+"routes": {
+"Needs your reply": "p-refunds",
+"Closed": "p-refunds-closed",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-refunds-closed",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · closed (history)",
+"note": "Refunds are shown in LKR and the payout they were taken from.",
+"src": "screens/p-refunds-closed.html",
+"phone": false,
+"routes": {
+"Needs your reply": "p-refunds",
+"In progress": "p-refunds-prog",
+"See statement": "p-statements",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-refunds-closed-ph",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · closed · phone",
+"note": "",
+"src": "screens/p-refunds-closed-ph.html",
+"phone": true,
+"routes": {
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-refunds-empty",
+"user": "Partner",
+"area": "Refunds",
+"title": "Refunds · no requests",
+"note": "",
+"src": "screens/p-refunds-empty.html",
+"phone": false,
+"routes": {
+"See history": "p-refunds-closed",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-talk",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply · talk to the traveller first",
+"note": "After the call: chat first, before offering a date or a refund. Avoids chargebacks.",
+"src": "screens/p-talk.html",
+"phone": false,
+"routes": {
+"Message Daniel": "p-messages",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-reply",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply · agree a refund",
+"note": "Earlier design; receipt still in USD (to update to LKR).",
+"src": "screens/p-reply.html",
+"phone": false,
+"routes": {
+"Send reply to our team": "p-reply-sent",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-reply-date",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply · offer another date",
+"note": "",
+"src": "screens/p-reply-date.html",
+"phone": false,
+"routes": {
+"Offer Sat 26 Sep to Daniel": "p-reply-sent",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-reply-sent",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply · sent, with our team",
+"note": "Admin confirms any agreement.",
+"src": "screens/p-reply-sent.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-reply-ph",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply · phone",
+"note": "",
+"src": "screens/p-reply-ph.html",
+"phone": true,
+"routes": {
+"Send reply": "p-reply-sent-ph",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-reply-sent-ph",
+"user": "Partner",
+"area": "Refunds",
+"title": "Reply sent · phone",
+"note": "",
+"src": "screens/p-reply-sent-ph.html",
+"phone": true,
+"routes": {
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-messages",
+"user": "Partner",
+"area": "Messages",
+"title": "Messages",
+"note": "",
+"src": "screens/p-messages.html",
+"phone": false,
+"routes": {
+"Open booking": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-listings",
+"user": "Partner",
+"area": "Listings",
+"title": "Listings",
+"note": "",
+"src": "screens/p-listings.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-policy",
+"user": "Partner",
+"area": "Listings",
+"title": "Listing · custom cancellation policy",
+"note": "Custom policies go to admin for approval.",
+"src": "screens/p-policy.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-money",
+"user": "Partner",
+"area": "Money",
+"title": "Money · payouts and earnings",
+"note": "Payouts every Tuesday and Friday for trips that have started. LKR is the headline (an estimate until released). One transfer per currency, each with its own bank reference.",
+"src": "screens/p-money.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-money-ph",
+"user": "Partner",
+"area": "Money",
+"title": "Money · phone",
+"note": "",
+"src": "screens/p-money-ph.html",
+"phone": true,
+"routes": {
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-request-ph",
+"Messages": "p-messages"
+}
+},
+{
+"key": "p-statements",
+"user": "Partner",
+"area": "Money",
+"title": "Statements",
+"note": "",
+"src": "screens/p-statements.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-bank",
+"user": "Partner",
+"area": "Money",
+"title": "Bank details",
+"note": "",
+"src": "screens/p-bank.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-account",
+"user": "Partner",
+"area": "Account",
+"title": "Account",
+"note": "",
+"src": "screens/p-account.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "a-overview",
+"user": "Admin",
+"area": "Overview",
+"title": "Overview · KPIs",
+"note": "KPIs Akila asked for: refunds, partner cancellations after accepting, declines, decision time, and partners to watch. Sample numbers.",
+"src": "screens/a-overview.html",
+"phone": false,
+"routes": {
+"Payouts": "a-payouts",
+"All 7": "a-refunds",
+"Open": "a-refunds",
+"Sofia Ricci": "a-waiting",
+"Emma Walsh": "a-decide",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Policies": "a-policy"
+}
+},
+{
+"key": "a-overview-load",
+"user": "Admin",
+"area": "Overview",
+"title": "Overview · loading, one card failed",
+"note": "",
+"src": "screens/a-overview-load.html",
+"phone": false,
+"routes": {
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
+},
+{
+"key": "a-refunds",
+"user": "Admin",
+"area": "Refunds",
+"title": "Refunds · to decide",
+"note": "",
+"src": "screens/a-refunds.html",
+"phone": false,
+"routes": {
+"Decline": "a-decide-side",
+"Refund USD 192.00 and tell both": "a-overview",
+"Review 2": "a-bulk"
+}
+},
+{
+"key": "a-decide",
+"user": "Admin",
+"area": "Refunds",
+"title": "Decide · partner agreed",
+"note": "Admin confirms the agreement; both sides are told.",
+"src": "screens/a-decide.html",
+"phone": false,
+"routes": {
+"Refund USD 170.24 and tell both": "a-refunds"
+}
+},
+{
+"key": "a-decide-side",
+"user": "Admin",
+"area": "Refunds",
+"title": "Decide · partner's side",
+"note": "",
+"src": "screens/a-decide-side.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "a-waiting",
+"user": "Admin",
+"area": "Refunds",
+"title": "Refunds · waiting on partners",
+"note": "",
+"src": "screens/a-waiting.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "a-bulk",
+"user": "Admin",
+"area": "Refunds",
+"title": "Refunds · apply 2 together",
+"note": "",
+"src": "screens/a-bulk.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "a-auto",
+"user": "Admin",
+"area": "Refunds",
+"title": "Automatic refund checks",
+"note": "",
+"src": "screens/a-auto.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "a-refunds-ph",
+"user": "Admin",
+"area": "Refunds",
+"title": "Refunds queue · phone",
+"note": "",
+"src": "screens/a-refunds-ph.html",
+"phone": true,
+"routes": {
+"Review": "a-decide-ph"
+}
+},
+{
+"key": "a-decide-ph",
+"user": "Admin",
+"area": "Refunds",
+"title": "Decide · phone",
+"note": "",
+"src": "screens/a-decide-ph.html",
+"phone": true,
+"routes": {
+"Refund USD 192.00": "a-refunds-ph"
+}
+},
+{
+"key": "a-policy",
+"user": "Admin",
+"area": "Policies",
+"title": "Custom policy approval",
+"note": "",
+"src": "screens/a-policy.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "a-payouts",
+"user": "Admin",
+"area": "Payouts",
+"title": "Payouts · review and release",
+"note": "Review, release, scheduled for Tue/Fri, sent. Wallets show what is held per currency and what is owed. The full ledger is not designed yet.",
+"src": "screens/a-payouts.html",
+"phone": false,
+"routes": {
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
+},
+{
+"key": "t-refund",
+"user": "Traveller",
+"area": "Cancel",
+"title": "Request a refund",
+"note": "Asks the traveller to request here, not through their bank (chargebacks).",
+"src": "screens/t-refund.html",
+"phone": false,
+"routes": {
+"Message the host first": "t-dash",
+"Continue": "t-dash"
+}
+},
+{
+"key": "t-checkout",
+"user": "Traveller",
+"area": "Book",
+"title": "Checkout · request to book",
+"note": "Card charged only when the host accepts. Pay later shows the exact charge date.",
+"src": "screens/t-checkout.html",
+"phone": false,
+"routes": {}
+},
+{
+"key": "t-listing",
+"user": "Traveller",
+"area": "Book",
+"title": "Listing (working prototype)",
+"note": "The real traveller prototype from Milestone 2 with the cancellation policy shown as dates.",
+"src": "../../ceylon-milestone-2/Ceylon-Listing.html",
+"live": true,
+"phone": false,
+"routes": {}
+},
+{
+"key": "t-checkout-live",
+"user": "Traveller",
+"area": "Book",
+"title": "Checkout (working prototype)",
+"note": "Pay later shows the exact charge date.",
+"src": "../../ceylon-milestone-2/Ceylon-Checkout.html",
+"live": true,
+"phone": false,
+"routes": {}
+},
+{
+"key": "t-confirm",
+"user": "Traveller",
+"area": "Book",
+"title": "Confirmation (working prototype)",
+"note": "",
+"src": "../../ceylon-milestone-2/Ceylon-Confirmation.html",
+"live": true,
+"phone": false,
+"routes": {}
+},
+{
+"key": "t-dash",
+"user": "Traveller",
+"area": "Cancel",
+"title": "Traveller dashboard (working prototype)",
+"note": "Cancel, request a refund and track it.",
+"src": "../../ceylon-traveller-dashboard/Ceylon-Traveller-Dashboard.html",
+"live": true,
+"phone": false,
+"routes": {}
+}
+];
+window.FLOWS=[["Partner · refund request", ["p-today", "p-talk", "p-messages", "p-refunds", "p-reply", "p-reply-sent", "p-refunds-closed"]], ["Partner · new booking request", ["p-today", "p-bookings", "p-decline", "p-booking"]], ["Partner · cancel an accepted booking (hard to reach)", ["p-booking", "p-help", "p-cancel", "p-cancel-sent"]], ["Partner · money", ["p-today", "p-money", "p-statements", "p-bank"]], ["Admin · decide a refund", ["a-overview", "a-refunds", "a-decide", "a-waiting"]], ["Admin · payouts", ["a-overview", "a-payouts"]], ["Traveller · book and pay later", ["t-listing", "t-checkout-live", "t-checkout", "t-confirm"]], ["Traveller · cancel or ask for a refund", ["t-dash", "t-refund"]]];

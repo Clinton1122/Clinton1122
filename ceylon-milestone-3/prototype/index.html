@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceylon Nooks prototype</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--pri:#F15623;--pri-t:#C43D12;--ink:#1C1A17;--body:#4A443D;--mut:#6B645C;--line:#E7E2DB;--page:#EDE9E3;--sf:#FFFFFF;--tray:#F0EDE8;--tint:#FDF1EA;--h:'Bricolage Grotesque',Georgia,serif;--t:Manrope,system-ui,sans-serif}
+:root[data-theme="dark"]{--pri:#F26A3D;--pri-t:#FF9C76;--ink:#F4F0EA;--body:#D3CBC0;--mut:#A79E92;--line:#37322C;--page:#0E0C0B;--sf:#1D1A17;--tray:#25211D;--tint:#3A2418}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--t);background:var(--page);color:var(--ink);display:grid;grid-template-columns:280px 1fr 320px;grid-template-rows:56px 1fr;height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--sf);border-bottom:1px solid var(--line)}
+.top h1{font-family:var(--h);font-size:18px;margin-right:12px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--body)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sf)}
+.sp{flex:1}
+.tg{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:700}
+.tg[aria-pressed="true"]{border-color:var(--pri);color:var(--pri-t);background:var(--tint)}
+aside{background:var(--sf);border-right:1px solid var(--line);overflow:auto;padding:12px 10px 40px}
+aside h3{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);padding:14px 10px 6px}
+aside button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--body)}
+aside button:hover{background:var(--tray)}
+aside button[aria-current="true"]{background:var(--tint);color:var(--ink);font-weight:800}
+aside button small{display:block;font-size:11.5px;color:var(--mut)}
+main{overflow:auto;position:relative}
+.stage{padding:24px;display:flex;justify-content:center}
+.fw{position:relative;transform-origin:top left;box-shadow:0 10px 40px rgba(0,0,0,.12);border-radius:6px;overflow:hidden;background:var(--sf)}
+.fw iframe{border:0;display:block;transform-origin:top left;background:transparent}
+.live{width:100%;height:calc(100vh - 56px - 48px);border:0;border-radius:6px;background:#fff}
+.notes{background:var(--sf);border-left:1px solid var(--line);overflow:auto;padding:20px}
+.notes .k{font-size:12px;font-weight:800;color:var(--pri-t)}
+.notes h2{font-family:var(--h);font-size:22px;margin:6px 0 10px;line-height:1.2}
+.notes p{font-size:14px;line-height:1.55;color:var(--body)}
+.notes h4{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:22px 0 8px}
+.notes li{list-style:none;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.notes li button{color:var(--pri-t);font-weight:700;text-decoration:underline;text-align:right}
+.nav2{display:flex;gap:8px;margin-top:20px}
+.nav2 button{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--sf);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.map{padding:28px 32px 60px;max-width:1200px;margin:0 auto}
+.map h2{font-family:var(--h);font-size:28px}
+.map>p{color:var(--body);margin:8px 0 24px}
+.flow{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.flow b{display:block;margin-bottom:10px}
+.flow .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .row button{padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:700;background:var(--tray)}
+.flow .row button:hover{border-color:var(--pri)}
+.flow .row i{font-style:normal;color:var(--mut)}
+@media (max-width:1100px){body{grid-template-columns:220px 1fr}.notes{display:none}}
+@media (max-width:720px){body{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}aside{max-height:30vh;border-right:0;border-bottom:1px solid var(--line)}.top{flex-wrap:wrap;padding:8px 16px;height:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Ceylon Nooks · prototype</h1>
+  <div class="seg" id="users"></div>
+  <div class="seg" id="device"><button data-d="desktop" aria-pressed="true">Desktop</button><button data-d="phone" aria-pressed="false">Phone</button></div>
+  <span class="sp"></span>
+  <button class="tg" id="hot" aria-pressed="false">Show clickable areas</button>
+  <button class="tg" id="theme" aria-pressed="false">Dark mode</button>
+  <button class="tg" id="mapb" aria-pressed="false">Flow map</button>
+</div>
+<aside id="list"></aside>
+<main id="main"><div class="stage" id="stage"></div></main>
+<div class="notes" id="notes"></div>
+<div class="toast" id="toast"></div>
+<script src="assets/screens.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const st={user:'Partner',device:'desktop',key:null,dark:false,hot:false,map:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('cn-proto')||'{}'));}catch(e){}
+const byKey=Object.fromEntries(SCREENS.map(s=>[s.key,s]));
+let frame=null,size=[1440,900];
+function save(){try{localStorage.setItem('cn-proto',JSON.stringify({user:st.user,device:st.device,key:st.key,dark:st.dark}))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+function visible(){return SCREENS.filter(s=>s.user===st.user&&(s.live||(st.device==='phone')===!!s.phone))}
+function renderUsers(){$('#users').innerHTML=['Partner','Admin','Traveller'].map(u=>`<button aria-pressed="${u===st.user}">${u}</button>`).join('');
+ $('#users').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.user=b.textContent;st.key=null;st.map=false;render()});}
+function renderList(){const groups={};visible().forEach(s=>(groups[s.area]=groups[s.area]||[]).push(s));
+ $('#list').innerHTML=Object.entries(groups).map(([a,l])=>`<h3>${a}</h3>`+l.map(s=>`<button data-k="${s.key}" aria-current="${s.key===st.key&&!st.map}">${s.title}${s.live?'<small>Opens the working prototype</small>':''}</button>`).join('')).join('')||'<p style="padding:10px;color:var(--mut);font-size:13px">No phone screens for this user yet.</p>';
+ $('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.k));}
+function fit(){if(!frame)return;const w=$('#main').clientWidth-48;const sc=Math.min(1,w/size[0]);const fw=$('.fw');
+ frame.style.width=size[0]+'px';frame.style.height=size[1]+'px';frame.style.transform=`scale(${sc})`;fw.style.width=size[0]*sc+'px';fw.style.height=size[1]*sc+'px';}
+function send(){if(frame&&frame.contentWindow){const s=byKey[st.key];frame.contentWindow.postMessage({routes:s.routes||{},dark:st.dark,hot:st.hot},'*')}}
+function renderStage(){const s=byKey[st.key];
+ if(st.map){$('#stage').innerHTML=`<div class="map"><h2>Flow map</h2><p>The main journeys. Click any step to open it; inside a screen, click buttons and links to move through the flow.</p>${FLOWS.map(([n,ks])=>`<div class="flow"><b>${n}</b><div class="row">${ks.map(k=>`<button data-k="${k}">${byKey[k]?byKey[k].title:k}</button>`).join('<i>→</i>')}</div></div>`).join('')}</div>`;
+  $('#stage').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.k));frame=null;return;}
+ if(s.live){$('#stage').innerHTML=`<iframe class="live" src="${s.src}" title="${s.title}"></iframe>`;frame=null;return;}
+ $('#stage').innerHTML=`<div class="fw"><iframe src="${s.src}" title="${s.title}" scrolling="no"></iframe></div>`;frame=$('.fw iframe');size=s.phone?[390,844]:[1440,900];fit();}
+function renderNotes(){const s=byKey[st.key];if(st.map||!s){$('#notes').innerHTML='<div class="k">How to use</div><h2>Flow map</h2><p>Pick a journey on the left of each row. Use Desktop or Phone, Dark mode and Show clickable areas at the top. Your last screen and settings are remembered in this browser.</p>';return;}
+ const r=Object.entries(s.routes||{}).filter(([t,k])=>byKey[k]&&k!==s.key);const v=visible();const i=v.findIndex(x=>x.key===s.key);
+ $('#notes').innerHTML=`<div class="k">${s.user} · ${s.area}</div><h2>${s.title}</h2><p>${s.note||'See the Figma frame with the same name for the details.'}</p>${s.live?'<p style="margin-top:10px">This is the working traveller prototype. Dark mode is not built for traveller pages.</p>':''}
+ ${r.length?`<h4>Clickable on this screen</h4><ul>${r.map(([t,k])=>`<li><span>${t}</span><button data-k="${k}">${byKey[k].title}</button></li>`).join('')}</ul>`:''}
+ <div class="nav2"><button id="prev">← Previous</button><button id="next">Next →</button></div>`;
+ $('#notes').querySelectorAll('li button').forEach(b=>b.onclick=()=>go(b.dataset.k));
+ $('#prev').onclick=()=>v[i-1]&&go(v[i-1].key);$('#next').onclick=()=>v[i+1]&&go(v[i+1].key);}
+function go(k){const s=byKey[k];if(!s)return;st.key=k;st.user=s.user;if(!s.live)st.device=s.phone?'phone':'desktop';st.map=false;render();$('#main').scrollTop=0;}
+function render(){const v=visible();if(!st.key||!byKey[st.key]||byKey[st.key].user!==st.user)st.key=v[0]&&v[0].key;
+ renderUsers();$('#device').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.device));
+ $('#theme').setAttribute('aria-pressed',st.dark);$('#hot').setAttribute('aria-pressed',st.hot);$('#mapb').setAttribute('aria-pressed',st.map);
+ document.documentElement.dataset.theme=st.dark?'dark':'light';renderList();renderStage();renderNotes();save();}
+window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow)return;const d=e.data||{};
+ if(d.ready)send();if(d.size){size=d.size;fit();}if(d.go){byKey[d.go]?go(d.go):toast('Not linked yet')}if(d.miss&&st.hot===false)toast('Tip: turn on "Show clickable areas"');});
+$('#device').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.device=b.dataset.d;st.key=null;st.map=false;render()});
+$('#theme').onclick=()=>{st.dark=!st.dark;render()};
+$('#hot').onclick=()=>{st.hot=!st.hot;$('#hot').setAttribute('aria-pressed',st.hot);send()};
+$('#mapb').onclick=()=>{st.map=!st.map;render()};
+window.addEventListener('resize',fit);
+render();
+</script>
+</body>
+</html>
