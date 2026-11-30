@@ -1,6 +1,10 @@
 # Clickable prototype (item 8 from the 29 Nov call)
 
-Open `index.html` in a browser, straight from the folder; no server is needed.
+Two ways to click through the same flows:
+
+- **Online:** https://claude.ai/artifact/BixLJ4R1MHb7ngj4tzjgJU (private; share it from the page's Share menu).
+- **Locally:** open `index.html` in a browser, straight from this folder. No server is needed.
+- **In Figma:** open the page "Milestone 3 · All designs (start here)" and press Present. It has five starting points: Partner desktop, Partner phone, Admin, Admin phone and Traveller request a refund. 249 buttons, links and tabs are linked.
 
 ## What's in it
 
