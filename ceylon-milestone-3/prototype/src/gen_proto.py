@@ -36,7 +36,7 @@ S=[
  ('p-booking-ph','bk','k2','Partner','Bookings','Booking details · phone',''),
  ('p-booking-actions-ph','dash','z14','Partner','Bookings','Booking actions · phone',''),
  ('p-help','dash','z4','Partner','Bookings','Get help with a booking','The hard-to-reach cancel: alternatives come first (offer dates, change guide, message). Cancelling is the last option.'),
- ('p-cancel','dash','z5','Partner','Bookings','Cancel a booking','Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. Penalty still to confirm with Akila.'),
+ ('p-cancel','dash','z5','Partner','Bookings','Cancel a booking','Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. No penalty fee for now (Akila, 2 Dec); more than 3% cancelled lowers ranking in relevant searches.'),
  ('p-cancel-48','dash','z6','Partner','Bookings','Cancel · trip within 48 hours','Too close to cancel online: call us.'),
  ('p-cancel-sent','dash','z7','Partner','Bookings','Cancel · sent',''),
  ('p-cancel-day','pc','c1','Partner','Bookings','Cancel a whole day (weather)','Earlier design; receipts still in USD.'),

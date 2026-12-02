@@ -82,8 +82,11 @@ G.append(fr('s1','Navigation option B · Partner with a sidebar · Today · desk
   <div class="zside"><div class="zbox"><h3>Next payout</h3><div class="big2 n">LKR 373,012</div><p>Fri 25 Sep · 4 currencies · estimate until released.</p></div><div class="zbox"><h3>This week</h3><div class="kv"><span>Bookings</span><b>9</b></div><div class="kv"><span>Guests</span><b>21</b></div><div class="kv"><span>Rating</span><b>4.9 · 86 reviews</b></div></div></div>
  </div></div>'''))
 # S2 admin overview KPIs
-rows=[('Lanka Wild Safaris','Yala, 41 bookings','3','2','5','1 h 40 m','hot'),('Arkam Sahdi Tours','Sigiriya, 26 bookings','1','4','2','48 min',''),('Hill Country Rides','Ella, 33 bookings','2','1','9','3 h 05 m',''),('Old Town Walks','Galle, 18 bookings','0','3','1','35 min',''),('Trinco Dive Centre','Trincomalee, 22 bookings','0','2','0','1 h 10 m','')]
-tr=''.join(f'<tr><td><b>{a}</b><small>{b}</small></td><td class="{h}">{c}</td><td>{d}</td><td>{e}</td><td>{f}</td><td><span class="link">Open</span></td></tr>' for a,b,c,d,e,f,h in rows)
+rows=[('Lanka Wild Safaris','Yala, 41 bookings','3','2','5','1 h 40 m',''),('Arkam Sahdi Tours','Sigiriya, 38 bookings','1','4','2','48 min',''),('Hill Country Rides','Ella, 33 bookings','2','1','9','3 h 05 m',''),('Old Town Walks','Galle, 18 bookings','0','3','1','35 min',''),('Trinco Dive Centre','Trincomalee, 22 bookings','0','2','0','1 h 10 m','')]
+def RT(b,c):
+    n=int(re.search(r'(\d+) bookings',b).group(1));r=int(c)/n*100;return f'{c} · {r:.1f}%',('hot' if r>3 else '')
+import re
+tr=''.join(f'<tr><td><b>{a}</b><small>{b}</small></td><td class="{RT(b,c)[1]}">{RT(b,c)[0]}</td><td>{d}</td><td>{e}</td><td>{f}</td><td><span class="link">Open</span></td></tr>' for a,b,c,d,e,f,h in rows)
 G.append(fr('s2','Admin · Overview with KPIs · sidebar · desktop 1440',nav(AN,'Overview','Admin',('AL','Akila Liyanage'),'Admin'),topb.format(t='12:10 PM')+'''<div class="pg">
  <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Overview</h1><p><b>7 refund requests</b> are open; 2 partners haven't replied in time. <b>4 payouts</b> are waiting for review before Fri 25 Sep.</p></div><div class="seg"><span>This week</span><span class="on">September</span><span>Last 90 days</span></div></div>
  <div class="kpis">
@@ -97,9 +100,9 @@ G.append(fr('s2','Admin · Overview with KPIs · sidebar · desktop 1440',nav(AN
   <div class="kpi"><small>Owed to partners</small><b>LKR 18.4m</b><span>Estimate, across 4 wallets · <span class="link">Payouts</span></span></div>
  </div>
  <div class="g2">
-  <div class="tbl"><div class="th3"><b>Partners to watch</b><span>Last 90 days · sorted by cancellations after accepting</span></div>
+  <div class="tbl"><div class="th3"><b>Partners to watch</b><span>Last 90 days · cancelled after accepting, and the rate</span></div>
    <table class="at"><tr><th>Partner</th><th>Cancelled after accepting</th><th>Refunds agreed</th><th>Declined in 24 h</th><th>Reply time</th><th></th></tr>'''+tr+'''</table>
-   <div style="padding:12px 20px;font-size:13px;color:var(--mut)">Partners who cancel after accepting show lower in search. A limit (for example one free cancellation per five bookings) is still to be decided.</div></div>
+   <div style="padding:12px 20px;font-size:13px;color:var(--mut)">Red means more than 3% of accepted bookings cancelled: those partners show lower in relevant searches. No penalty fee for now; policies may follow if it becomes a habit.</div></div>
   <div style="display:flex;flex-direction:column;gap:16px">
    <div class="tbl"><div class="th3"><b>Needs a decision</b><span class="link">All 7</span></div><div class="queue">
     <div><b>Sofia Ricci · partner didn't reply</b><span class="t" style="color:var(--bad)">Trip in 45 h</span><small>Blue whale watching · Mirissa Ocean Co.</small><small></small></div>

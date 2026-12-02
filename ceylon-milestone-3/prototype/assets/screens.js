@@ -283,7 +283,7 @@ window.SCREENS=[
 "user": "Partner",
 "area": "Bookings",
 "title": "P3.2 · Cancel a booking",
-"note": "Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. Penalty still to confirm with Akila.",
+"note": "Warns that cancelling after accepting affects ranking. Goes to our team, not straight to the traveller. No penalty fee for now (Akila, 2 Dec); more than 3% cancelled lowers ranking in relevant searches.",
 "src": "screens/p-cancel.html",
 "phone": false,
 "routes": {
