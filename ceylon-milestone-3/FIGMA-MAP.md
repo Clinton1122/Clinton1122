@@ -22,6 +22,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | Code | Section |
 |---|---|
 | 00 | Start here: the whole cancellation flow and every notes board |
+| T0 | Traveller · booking box with platform fee & VAT inside the total, tap to see the breakdown, exact pay-later date (3 Dec). The same change is on every listing frame on the Milestone 2 page. |
 | T1 | Traveller · listing, the policy as dates |
 | T2 | Traveller · checkout and confirmation (T2.3 charged once the host accepts) |
 | T3 | Traveller · cancel inside a refund period |
