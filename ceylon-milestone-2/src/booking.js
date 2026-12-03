@@ -26,15 +26,29 @@ const startAt=()=>S.date?new Date(`${S.date}T${S.time}:00+05:30`):null;
 const r2=n=>Math.round(n*100)/100;
 const lines=()=>{const a=S.adults*RATE.adult,c=S.children*RATE.child;return {a,c,sub:a+c,fee:r2((a+c)*SERVICE),vat:L.vat?r2((a+c)*VAT):0}};
 const total=()=>{const l=lines();return r2(l.sub+l.fee+l.vat-(S.disc||0))};
-/* Fees: one line on the listing ("Service fee & VAT" or "Service fee") with the breakdown in a tooltip;
-   two separate lines on checkout, confirmation and every booking detail page after payment. */
+/* Fees (Akila, 3 Dec): on the listing the platform fee and VAT are folded into the total, with a
+   "Includes platform fee & VAT" button that opens the breakdown on tap (no hover: phones can't hover).
+   Checkout, confirmation and every booking detail page after payment show them as two lines. */
 const FEE_TIP='This helps us operate our platform and offer 24/7 customer support for your orders.';
 const VAT_TIP='Your host is VAT registered. We collect this on their behalf and pass it on in full.';
-const tip=(label,body,aria)=>`<span class="tip">${label}<button type="button" aria-label="${aria||'More about '+label}"><svg class="i"><use href="#i-info"/></svg></button><span class="bub" role="tooltip">${body}</span></span>`;
+const tip=(label,body,aria)=>`<span class="tip">${label}<button type="button" aria-expanded="false" aria-label="${aria||'More about '+label}"><svg class="i"><use href="#i-info"/></svg></button><span class="bub" role="tooltip">${body}</span></span>`;
 function feeRows(l,split,row){
-  if(!split){const lab=l.vat?'Service fee &amp; VAT':'Service fee';
-    return row(tip(lab,l.vat?`<span class="brk"><span>Service fee</span><span>${fmt(l.fee)}</span></span><span class="brk"><span>VAT (18%), collected for the host</span><span>${fmt(l.vat)}</span></span>`:FEE_TIP,'What is included?'),fmt(r2(l.fee+l.vat)))}
-  return row(tip('Service fee',FEE_TIP,'What is the service fee?'),fmt(l.fee))+(l.vat?row(tip('VAT (18%), collected for the host',VAT_TIP,'About VAT'),fmt(l.vat)):'')}
+  if(!split)return '';
+  return row(tip('Platform fee',FEE_TIP,'What is the platform fee?'),fmt(l.fee))+(l.vat?row(tip('VAT (18%), collected for the host',VAT_TIP,'About VAT'),fmt(l.vat)):'')}
+/* listing: total with the fees folded in, breakdown on tap */
+function totalWithFees(l,t,open){
+  const lab=l.vat?'platform fee &amp; VAT':'platform fee';
+  return `<div class="tot"><span>Total price</span><span>${fmt(t)}</span></div>
+  <button type="button" class="feetog" data-feetog aria-expanded="${open}" aria-controls="feebrk">Includes ${lab}<svg class="i"><use href="#i-chev"/></svg></button>
+  <div class="feebrk" id="feebrk" ${open?'':'hidden'}>
+    <div><span class="k">Platform fee</span><span>${fmt(l.fee)}</span></div>
+    ${l.vat?`<div><span class="k">VAT (18%), collected for the host</span><span>${fmt(l.vat)}</span></div>`:''}
+    <p>${FEE_TIP}${l.vat?' '+VAT_TIP:''}</p>
+  </div>`}
+/* tooltips open on tap as well as hover and keyboard focus */
+document.addEventListener('click',e=>{const b=e.target.closest('.tip>button');
+  document.querySelectorAll('.tip.on').forEach(t=>{if(!b||t!==b.parentElement){t.classList.remove('on');t.querySelector('button').setAttribute('aria-expanded','false')}});
+  if(b){const t=b.parentElement;const on=t.classList.toggle('on');b.setAttribute('aria-expanded',on)}});
 let POPSTYLE='brand';   // popup 4 state A colour: 'brand' (orange tint) or 'positive' (soft green), for review
 const gw=t=>Math.max(FEE_MIN,Math.round(t*FEE*100)/100);
 

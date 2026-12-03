@@ -474,6 +474,13 @@ body{background:var(--dk-paper,#fff)}
 .bill .k{color:var(--cn-body)}
 .bill .k u{text-decoration-color:var(--cn-input);text-underline-offset:3px;cursor:help}
 .bill .tot{margin-top:6px;padding-top:10px;border-top:1px solid var(--cn-border);font-weight:700;color:var(--cn-ink);font-size:16px}
+.bill .feetog{display:inline-flex;align-items:center;gap:4px;margin-top:-2px;padding:4px 0;border:0;background:none;font:inherit;font-size:13.5px;color:var(--cn-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.bill .feetog .i{width:14px;height:14px;transform:rotate(90deg);transition:transform .15s}
+.bill .feetog[aria-expanded="true"] .i{transform:rotate(-90deg)}
+.bill .feebrk{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--cn-surface-2,#F6F3EF);font-size:13.5px}
+.bill .feebrk[hidden]{display:none}
+.bill .feebrk p{margin:2px 0 0;font-size:12.5px;color:var(--cn-muted);line-height:1.45}
+@media (prefers-reduced-motion:reduce){.bill .feetog .i{transition:none}}
 .reserve{width:100%;min-height:50px;margin-top:14px;font-size:16px}
 .nocharge{text-align:center;font-size:13px;color:var(--cn-muted);margin-top:8px}
 
@@ -503,7 +510,8 @@ body{background:var(--dk-paper,#fff)}
 .tip>button{border:0;background:none;padding:0;color:var(--cn-muted);cursor:help;display:inline-grid}
 .tip>button .i{width:15px;height:15px}
 .tip .bub{position:absolute;left:-8px;bottom:calc(100% + 8px);width:280px;max-width:calc(100vw - 40px);padding:10px 12px;border-radius:10px;background:var(--cn-ink);color:var(--dk-on-ink,#fff);font-size:12.5px;line-height:1.45;font-weight:400;pointer-events:none;z-index:20;text-align:left;display:none}
-.tip:hover .bub,.tip:focus-within .bub{display:block}
+.tip:hover .bub,.tip:focus-within .bub,.tip.on .bub{display:block}
+.tip>button{cursor:pointer;min-width:24px;min-height:24px;place-items:center}
 .tip .brk span:last-child{white-space:nowrap}
 .tip .brk{display:flex;justify-content:space-between;gap:12px}
 .tip .brk+.brk{margin-top:4px}
@@ -1220,15 +1228,29 @@ const startAt=()=>S.date?new Date(`${S.date}T${S.time}:00+05:30`):null;
 const r2=n=>Math.round(n*100)/100;
 const lines=()=>{const a=S.adults*RATE.adult,c=S.children*RATE.child;return {a,c,sub:a+c,fee:r2((a+c)*SERVICE),vat:L.vat?r2((a+c)*VAT):0}};
 const total=()=>{const l=lines();return r2(l.sub+l.fee+l.vat-(S.disc||0))};
-/* Fees: one line on the listing ("Service fee & VAT" or "Service fee") with the breakdown in a tooltip;
-   two separate lines on checkout, confirmation and every booking detail page after payment. */
+/* Fees (Akila, 3 Dec): on the listing the platform fee and VAT are folded into the total, with a
+   "Includes platform fee & VAT" button that opens the breakdown on tap (no hover: phones can't hover).
+   Checkout, confirmation and every booking detail page after payment show them as two lines. */
 const FEE_TIP='This helps us operate our platform and offer 24/7 customer support for your orders.';
 const VAT_TIP='Your host is VAT registered. We collect this on their behalf and pass it on in full.';
-const tip=(label,body,aria)=>`<span class="tip">${label}<button type="button" aria-label="${aria||'More about '+label}"><svg class="i"><use href="#i-info"/></svg></button><span class="bub" role="tooltip">${body}</span></span>`;
+const tip=(label,body,aria)=>`<span class="tip">${label}<button type="button" aria-expanded="false" aria-label="${aria||'More about '+label}"><svg class="i"><use href="#i-info"/></svg></button><span class="bub" role="tooltip">${body}</span></span>`;
 function feeRows(l,split,row){
-  if(!split){const lab=l.vat?'Service fee &amp; VAT':'Service fee';
-    return row(tip(lab,l.vat?`<span class="brk"><span>Service fee</span><span>${fmt(l.fee)}</span></span><span class="brk"><span>VAT (18%), collected for the host</span><span>${fmt(l.vat)}</span></span>`:FEE_TIP,'What is included?'),fmt(r2(l.fee+l.vat)))}
-  return row(tip('Service fee',FEE_TIP,'What is the service fee?'),fmt(l.fee))+(l.vat?row(tip('VAT (18%), collected for the host',VAT_TIP,'About VAT'),fmt(l.vat)):'')}
+  if(!split)return '';
+  return row(tip('Platform fee',FEE_TIP,'What is the platform fee?'),fmt(l.fee))+(l.vat?row(tip('VAT (18%), collected for the host',VAT_TIP,'About VAT'),fmt(l.vat)):'')}
+/* listing: total with the fees folded in, breakdown on tap */
+function totalWithFees(l,t,open){
+  const lab=l.vat?'platform fee &amp; VAT':'platform fee';
+  return `<div class="tot"><span>Total price</span><span>${fmt(t)}</span></div>
+  <button type="button" class="feetog" data-feetog aria-expanded="${open}" aria-controls="feebrk">Includes ${lab}<svg class="i"><use href="#i-chev"/></svg></button>
+  <div class="feebrk" id="feebrk" ${open?'':'hidden'}>
+    <div><span class="k">Platform fee</span><span>${fmt(l.fee)}</span></div>
+    ${l.vat?`<div><span class="k">VAT (18%), collected for the host</span><span>${fmt(l.vat)}</span></div>`:''}
+    <p>${FEE_TIP}${l.vat?' '+VAT_TIP:''}</p>
+  </div>`}
+/* tooltips open on tap as well as hover and keyboard focus */
+document.addEventListener('click',e=>{const b=e.target.closest('.tip>button');
+  document.querySelectorAll('.tip.on').forEach(t=>{if(!b||t!==b.parentElement){t.classList.remove('on');t.querySelector('button').setAttribute('aria-expanded','false')}});
+  if(b){const t=b.parentElement;const on=t.classList.toggle('on');b.setAttribute('aria-expanded',on)}});
 let POPSTYLE='brand';   // popup 4 state A colour: 'brand' (orange tint) or 'positive' (soft green), for review
 const gw=t=>Math.max(FEE_MIN,Math.round(t*FEE*100)/100);
 
@@ -1393,6 +1415,7 @@ function closePops(){$$('.pop').forEach(p=>p.classList.remove('open'));$$('.fld'
 function togglePop(id){const p=$('#pop-'+id),o=!p.classList.contains('open');closePops();if(o){p.classList.add('open');$('#f-'+id).setAttribute('aria-expanded','true');({date:renderCal,gst:renderGst,time:renderTime})[id]()}}
 
 /* ---------- widget ---------- */
+document.addEventListener('click',e=>{if(e.target.closest('[data-feetog]')){S.feesOpen=!S.feesOpen;renderWidget();const b=document.querySelector('[data-feetog]');b&&b.focus()}});
 function renderWidget(){
   const s=startAt(),l=lines(),t=total(),sc=scenario();
   $('#v-date').textContent=s?fd(s,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Choose a date';
@@ -1400,8 +1423,7 @@ function renderWidget(){
   $('#v-time').textContent=S.time==='08:00'?'8:00 AM':'10:00 AM';
   $('#bill').innerHTML=`<div><span class="k">${S.adults} adult${S.adults>1?'s':''} × ${fmt(RATE.adult)}</span><span>${fmt(l.a)}</span></div>`+
     (S.children?`<div><span class="k">${S.children} child${S.children>1?'ren':''} × ${fmt(RATE.child)}</span><span>${fmt(l.c)}</span></div>`:'')+
-    feeRows(l,false,(k,v)=>`<div><span class="k">${k}</span><span>${v}</span></div>`)+
-    `<div class="tot"><span>Total price</span><span>${fmt(t)}</span></div>`;
+    totalWithFees(l,t,!!S.feesOpen);
   $('#reserve').textContent=s?'Reserve now':'Check availability';
   $('#nocharge').textContent=s?'':'Choose a date to see your cancellation options';$('#nocharge').hidden=!!s;
   $('#tsig').innerHTML=trustRows(sc);
@@ -1446,7 +1468,7 @@ function renderProto(){
   <h4>Cancellation policy</h4><div class="seg">${[['flexible','Flexible'],['moderate','Moderate'],['strict','Strict'],['custom','Host’s own'],['nonref','Non-refundable']].map(([k,l])=>`<button data-ppol="${k}" aria-pressed="${L.policy===k}">${l}</button>`).join('')}</div>
   <h4>Reserve now, pay later</h4><div class="seg">${[[1,'Offered'],[0,'Not offered']].map(([k,l])=>`<button data-pbnpl="${k}" aria-pressed="${+L.bnpl===k}">${l}</button>`).join('')}</div>
   <h4>Host credentials</h4><div class="seg">${[['both','Both'],['sltda','SLTDA only'],['none','None']].map(([k,l])=>`<button data-pcred="${k}" aria-pressed="${(L.creds.sltda&&L.creds.police?'both':L.creds.sltda?'sltda':'none')===k}">${l}</button>`).join('')}</div>
-  <h4>Host VAT registered</h4><div class="seg">${[[1,'Yes: Service fee & VAT'],[0,'No: Service fee']].map(([k,l])=>`<button data-pvat="${k}" aria-pressed="${+L.vat===k}">${l}</button>`).join('')}</div>
+  <h4>Host VAT registered</h4><div class="seg">${[[1,'Yes: platform fee & VAT'],[0,'No: platform fee only']].map(([k,l])=>`<button data-pvat="${k}" aria-pressed="${+L.vat===k}">${l}</button>`).join('')}</div>
   <h4>Account</h4><div class="seg">${[[1,'Signed in'],[0,'Signed out']].map(([k,l])=>`<button data-pauth="${k}" aria-pressed="${+SIGNED===k}">${l}</button>`).join('')}</div>
   <p>Showing scenario ${sc} of the trust-link spec. Prototype clock: Tue 13 Oct 2026, 10:00 AM in Colombo.</p>`;
 }

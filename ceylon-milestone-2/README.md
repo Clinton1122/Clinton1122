@@ -304,3 +304,10 @@ The other photos are credited in the dashboard README.
 - Pay later: charged on the earlier of 5 days before the start or 2 days before the full refund ends, offered only when there's time to remind 3 days before; never on non-refundable listings.
 - Processing fee: 5% of the amount refunded (min USD 1), none if the host cancels.
 - Homepage and category cards and FAQs no longer say "Free cancellation up to 48 hours".
+
+## Round 9, fees folded into the total (Akila, 3 Dec 2026)
+
+- Listing booking box: the "Service fee & VAT" line is gone. The total shows "Includes platform fee & VAT", which opens the breakdown on tap: platform fee, VAT (18%) collected for the host, and a short explanation. Hover isn't used, because phones can't hover. All info tooltips now open on tap as well as on hover and keyboard focus.
+- "Service fee" is now called "Platform fee" everywhere travellers see it: listing, checkout, confirmation and the homepage price example. Checkout and confirmation still show the platform fee and VAT as two lines.
+- Pay later only ever shows the exact charge date ("Charged automatically on Fri, 23 Oct"), never "5 days before". This keeps it flexible for the developers, because the date depends on the policy.
+- Figma, Milestone 2 page: the same changes are made on every listing, booking widget, popup, mobile and dark frame. L 02f is now "Booking widget — fees opened on tap".

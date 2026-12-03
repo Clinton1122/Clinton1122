@@ -215,6 +215,13 @@ body{background:var(--dk-paper,#fff)}
 .bill .k{color:var(--cn-body)}
 .bill .k u{text-decoration-color:var(--cn-input);text-underline-offset:3px;cursor:help}
 .bill .tot{margin-top:6px;padding-top:10px;border-top:1px solid var(--cn-border);font-weight:700;color:var(--cn-ink);font-size:16px}
+.bill .feetog{display:inline-flex;align-items:center;gap:4px;margin-top:-2px;padding:4px 0;border:0;background:none;font:inherit;font-size:13.5px;color:var(--cn-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.bill .feetog .i{width:14px;height:14px;transform:rotate(90deg);transition:transform .15s}
+.bill .feetog[aria-expanded="true"] .i{transform:rotate(-90deg)}
+.bill .feebrk{display:grid;gap:6px;padding:10px 12px;border-radius:10px;background:var(--cn-surface-2,#F6F3EF);font-size:13.5px}
+.bill .feebrk[hidden]{display:none}
+.bill .feebrk p{margin:2px 0 0;font-size:12.5px;color:var(--cn-muted);line-height:1.45}
+@media (prefers-reduced-motion:reduce){.bill .feetog .i{transition:none}}
 .reserve{width:100%;min-height:50px;margin-top:14px;font-size:16px}
 .nocharge{text-align:center;font-size:13px;color:var(--cn-muted);margin-top:8px}
 
@@ -554,6 +561,7 @@ function closePops(){$$('.pop').forEach(p=>p.classList.remove('open'));$$('.fld'
 function togglePop(id){const p=$('#pop-'+id),o=!p.classList.contains('open');closePops();if(o){p.classList.add('open');$('#f-'+id).setAttribute('aria-expanded','true');({date:renderCal,gst:renderGst,time:renderTime})[id]()}}
 
 /* ---------- widget ---------- */
+document.addEventListener('click',e=>{if(e.target.closest('[data-feetog]')){S.feesOpen=!S.feesOpen;renderWidget();const b=document.querySelector('[data-feetog]');b&&b.focus()}});
 function renderWidget(){
   const s=startAt(),l=lines(),t=total(),sc=scenario();
   $('#v-date').textContent=s?fd(s,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Choose a date';
@@ -561,8 +569,7 @@ function renderWidget(){
   $('#v-time').textContent=S.time==='08:00'?'8:00 AM':'10:00 AM';
   $('#bill').innerHTML=`<div><span class="k">${S.adults} adult${S.adults>1?'s':''} × ${fmt(RATE.adult)}</span><span>${fmt(l.a)}</span></div>`+
     (S.children?`<div><span class="k">${S.children} child${S.children>1?'ren':''} × ${fmt(RATE.child)}</span><span>${fmt(l.c)}</span></div>`:'')+
-    feeRows(l,false,(k,v)=>`<div><span class="k">${k}</span><span>${v}</span></div>`)+
-    `<div class="tot"><span>Total price</span><span>${fmt(t)}</span></div>`;
+    totalWithFees(l,t,!!S.feesOpen);
   $('#reserve').textContent=s?'Reserve now':'Check availability';
   $('#nocharge').textContent=s?'':'Choose a date to see your cancellation options';$('#nocharge').hidden=!!s;
   $('#tsig').innerHTML=trustRows(sc);
@@ -607,7 +614,7 @@ function renderProto(){
   <h4>Cancellation policy</h4><div class="seg">${[['flexible','Flexible'],['moderate','Moderate'],['strict','Strict'],['custom','Host’s own'],['nonref','Non-refundable']].map(([k,l])=>`<button data-ppol="${k}" aria-pressed="${L.policy===k}">${l}</button>`).join('')}</div>
   <h4>Reserve now, pay later</h4><div class="seg">${[[1,'Offered'],[0,'Not offered']].map(([k,l])=>`<button data-pbnpl="${k}" aria-pressed="${+L.bnpl===k}">${l}</button>`).join('')}</div>
   <h4>Host credentials</h4><div class="seg">${[['both','Both'],['sltda','SLTDA only'],['none','None']].map(([k,l])=>`<button data-pcred="${k}" aria-pressed="${(L.creds.sltda&&L.creds.police?'both':L.creds.sltda?'sltda':'none')===k}">${l}</button>`).join('')}</div>
-  <h4>Host VAT registered</h4><div class="seg">${[[1,'Yes: Service fee & VAT'],[0,'No: Service fee']].map(([k,l])=>`<button data-pvat="${k}" aria-pressed="${+L.vat===k}">${l}</button>`).join('')}</div>
+  <h4>Host VAT registered</h4><div class="seg">${[[1,'Yes: platform fee & VAT'],[0,'No: platform fee only']].map(([k,l])=>`<button data-pvat="${k}" aria-pressed="${+L.vat===k}">${l}</button>`).join('')}</div>
   <h4>Account</h4><div class="seg">${[[1,'Signed in'],[0,'Signed out']].map(([k,l])=>`<button data-pauth="${k}" aria-pressed="${+SIGNED===k}">${l}</button>`).join('')}</div>
   <p>Showing scenario ${sc} of the trust-link spec. Prototype clock: Tue 13 Oct 2026, 10:00 AM in Colombo.</p>`;
 }

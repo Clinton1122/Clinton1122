@@ -21,7 +21,8 @@
 .tip>button{border:0;background:none;padding:0;color:var(--cn-muted);cursor:help;display:inline-grid}
 .tip>button .i{width:15px;height:15px}
 .tip .bub{position:absolute;left:-8px;bottom:calc(100% + 8px);width:280px;max-width:calc(100vw - 40px);padding:10px 12px;border-radius:10px;background:var(--cn-ink);color:var(--dk-on-ink,#fff);font-size:12.5px;line-height:1.45;font-weight:400;pointer-events:none;z-index:20;text-align:left;display:none}
-.tip:hover .bub,.tip:focus-within .bub{display:block}
+.tip:hover .bub,.tip:focus-within .bub,.tip.on .bub{display:block}
+.tip>button{cursor:pointer;min-width:24px;min-height:24px;place-items:center}
 .tip .brk span:last-child{white-space:nowrap}
 .tip .brk{display:flex;justify-content:space-between;gap:12px}
 .tip .brk+.brk{margin-top:4px}
