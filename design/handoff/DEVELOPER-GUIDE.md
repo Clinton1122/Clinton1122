@@ -16,7 +16,7 @@ Read this with `BRAND-GUIDE.md`. Design source: https://www.figma.com/design/lyq
 | 02 | What is a PowerBox | `/powerbox` | 02 What is a PowerBox |
 | 03 | Store | `/store` | 03 Store |
 | 03b | Store category (template) | `/store/portable`, `/store/heavy-duty`, `/store/solar-panels`, `/store/accessories` | 03b Store / Portable PowerBoxes |
-| 04 | Product page (one per model) | `/powerbox/600`, `/1500`, `/1900`, `/2600`, `/3100`, `/4000`, `/8000`, `/8000-plus` | 04 Product (PowerBox …) |
+| 04 | Product page (one per model) | `/powerbox/600`, `/1500`, `/1900`, `/2600`, `/3100`, `/4000`, `/4000-plus`, `/8000-plus` | 04 Product (PowerBox …) |
 | 05 | Solar calculator | `/calculator` | 05 Solar calculator |
 | 06 | Checkout | `/checkout` | 06 Checkout |
 | 07 | Order received | `/checkout/received` | 07 Order received |
@@ -28,7 +28,7 @@ Read this with `BRAND-GUIDE.md`. Design source: https://www.figma.com/design/lyq
 | — | Verify a PowerBox | `/verify` | Verify section (home, store locator) |
 | — | Commercial quote | `/commercial` | Commercial band (store) |
 
-Main menu: Choose PowerBox, Store, Solar calculator, Verify, Impact, Partners, Projects, Blog, plus Contact, Cart and Shop now.
+Main menu: Choose PowerBox, Store, Solar calculator, Projects, and an "About us" dropdown (Social impact, Partners and affiliates, Blog, Verify a PowerBox, Store locator), plus Contact, Cart and Shop now.
 Mobile menu: the full-screen sheet shown in "00 Menu open".
 
 ---
@@ -70,19 +70,48 @@ Mobile menu: the full-screen sheet shown in "00 Menu open".
 
 ## 4. Product data (drives the product template)
 
-| Model | Series | Inverter | Battery | Price | With panels | Use | Runs (show these tiles only) |
-|---|---|---|---|---|---|---|---|
-| 600 | Portable | 400W | 600Wh lithium | ₦260,000 | ₦320,000 | Plug and play or house wiring | TV & decoder, fans & lights, laptop & Wi-Fi |
-| 1500 | Portable | 1kW | 1,500Wh lithium | ₦380,000 | ₦500,000 | Plug and play or house wiring | TV & decoder, fans & lights, laptop & Wi-Fi |
-| 1900 | Portable | 1kW | 1,900Wh lithium | ₦440,000 | ₦590,000 | Plug and play or house wiring | TV & decoder, fans & lights, laptop & Wi-Fi |
-| 2600 | Portable | 2.5kVA | 2,600Wh lithium | ₦700,000 | ₦1,000,000 | Plug and play or house wiring | + fridge/freezer, microwave, washing machine |
-| 3100 | Portable | 2.5kVA | 3,100Wh lithium | ₦800,000 | ₦1,100,000 | Plug and play or house wiring | same as 2600 |
-| 4000 | Heavy duty | 5kVA | 4kWh LiFePO4 | ₦1,550,000 | ₦2,150,000 | House wiring only | everything, incl. air conditioner and pumping machine |
-| 8000 | Heavy duty | 5kVA | 8kWh LiFePO4 | ₦2,000,000 | ₦2,600,000 | House wiring only | everything |
-| 8000 Plus | Heavy duty | 10kVA | 8kWh LiFePO4 | ₦2,300,000 | ₦3,200,000 | House wiring only | everything |
+Source: **Lumey Product Pricing Guide, November 2026** (from the CEO). Each product page shows the "What it powers", "Not for this model" and "Use guide tips" for its model.
 
-Lifespan: 5+ years on portable models, up to 10 years on heavy duty. Warranty: 12 months.
-**The "what it runs" lists are design assumptions. Confirm them with Lumey engineering before launch.** Store this in a CMS or JSON file, not hard-coded in the pages.
+| Model | Series | Inverter | Battery | Recommended panels | Box only | Box + panels |
+|---|---|---|---|---|---|---|
+| PowerBox 600 | Portable | 400W output | 600Wh lithium | 1 × 200W (max PV 200W) | ₦260,000 | ₦320,000 |
+| PowerBox 1500 | Portable | 1kW output | 1,500Wh lithium | 1 × 400W (max PV 650W) | ₦380,000 | ₦500,000 |
+| PowerBox 1900 | Portable | 1kW output | 1,900Wh lithium | 1 × 600W (max PV 650W) | ₦440,000 | ₦590,000 |
+| PowerBox 2600 | Portable | 2kW (2.5kVA) | 2,600Wh lithium | 2 × 600W (max PV 1,300W) | ₦700,000 | ₦1,000,000 |
+| PowerBox 3100 | Portable | 2kW | 3,100Wh lithium | 2 × 600W (max PV 1,300W) | ₦800,000 | ₦1,100,000 |
+| PowerBox 4000 | Heavy duty | 4kW (5kVA) | 4kWh lithium | 4 × 600W (max PV 3,900W) | ₦1,350,000 | ₦1,950,000 |
+| PowerBox 4000 Plus | Heavy duty | 4kW (5kVA) | 8kWh lithium | 4 × 600W (max PV 3,900W) | ₦1,750,000 | ₦2,350,000 |
+| PowerBox 8000 Plus | Heavy duty | 8kW (10kVA) | 8kWh lithium | 6 × 600W (max PV 6,500W) | ₦2,000,000 | ₦2,900,000 |
+
+There is **no plain "8000"**. The heavy-duty range is 4000, 4000 Plus and 8000 Plus.
+
+**What each model powers (appliance tiles shown):**
+- **600:** bulbs, 1 standing fan, laptop, 32" LED TV, decoder, MP3. Not for: fridge or any high load. Tips: day ≤ 300W continuous (with panel), night ≤ 150W.
+- **1500 / 1900:** the above plus a table-top / energy-saving fridge (120L max), washing machine (max 10kg), blender and inverter iron (max 500W).
+  - Not for: big freezers / double-door fridges (above 120W), microwave, air-fryer, electric kettle, dry or steam iron, AC, inductive loads.
+  - Tips: day ≤ 800W. Night: 300–400W on the 1500, 400–500W on the 1900.
+- **2600 / 3100:** everything the 1500 powers, plus an energy-saving fridge/freezer, washing machine, blender and induction cooker (max 1,000W).
+  - Not for: AC or pumping machine.
+  - Tips: day ≤ 1,500W. Night: 600–700W on the 2600, 700–800W on the 3100.
+- **4000:** everything above, plus freezer, microwave, pumping machine and 1 inverter AC (max 1.5HP).
+  - Tips: day ≤ 2,500W, night 1,000–1,200W.
+  - AC: an inverter AC only, one unit, with up to 6 × 650W panels, used in the day.
+- **4000 Plus:** everything the 4000 powers, with 8kWh backup.
+  - Not for: AC.
+  - Tips: day ≤ 3,000W, night ≤ 2,000W, ideally one fridge at night. If an AC is a must: one inverter AC with 6 × 650W panels, mainly in the day.
+- **8000 Plus:** everything above, plus AC (max 1.5HP), up to 2 inverter ACs or 1 non-inverter AC.
+  - Tips: day ≤ 5,000W, night 2,000–2,500W.
+  - Panels: up to 10 × 650W (6,500W). With fewer than 10 panels, run only 1 AC.
+  - Two ACs only in the day.
+
+**Notes:**
+- Prices exclude installation kits and workmanship.
+- All inverters are hybrid pure sine wave, with a 12-month warranty.
+- Heavy-duty batteries carry a 5-year warranty.
+- Complementary products: inverter iron (300W) ₦20,000; induction cooker (200–1,800W) ₦50,000; solar fan ₦60,000.
+- Custom or larger systems: WhatsApp or call 0706 287 8273.
+
+Store this in a CMS or JSON file, not hard-coded in the pages.
 
 ---
 
