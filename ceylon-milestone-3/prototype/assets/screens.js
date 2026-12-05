@@ -108,7 +108,7 @@ window.SCREENS=[
 "phone": true,
 "routes": {
 "Listings": "p-listings",
-"Money": "p-money",
+"Money": "p-money-home-ph",
 "Account and bank": "p-account",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
@@ -155,6 +155,25 @@ window.SCREENS=[
 "Bookings": "p-bookings-ph",
 "Messages": "p-messages",
 "More": "p-more-ph"
+}
+},
+{
+"key": "p-referral",
+"user": "Partner",
+"area": "Bookings",
+"title": "P2.10 · Booking details · referral booking",
+"note": "Akila, 3 Dec: when a traveller books with the partner's referral code, commission drops and the partner gets half of the remaining platform fee. Amounts only, no percentages.",
+"src": "screens/p-referral.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
 }
 },
 {
@@ -769,6 +788,23 @@ window.SCREENS=[
 "Money": "p-money",
 "Account": "p-account",
 "Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-money-home-ph",
+"user": "Partner",
+"area": "Money",
+"title": "P8.8 · Money · payouts overview · phone",
+"note": "Akila, 4 Dec: the Money page on a phone. Month chips, the next payout, VAT to pay the IRD, then each payout as a row that opens its detail.",
+"src": "screens/p-money-home-ph.html",
+"phone": true,
+"routes": {
+"Fri 25 Sep": "p-money-ph",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {

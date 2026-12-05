@@ -30,6 +30,7 @@ S=[
  ('p-more-ph','dash','z18','Partner','Today','More menu · phone','Phones keep the bottom tab bar. More opens Listings, Money, Account, Help and Sign out.'),
  ('p-bookings','dash','z2','Partner','Bookings','Bookings','New booking requests sit on top with a 24 h countdown. The traveller\'s payment is on hold until the partner accepts. Declining does not affect ranking.'),
  ('p-bookings-ph','dash','z19','Partner','Bookings','Bookings · phone','On narrow screens each booking becomes a card: time and status, guest and experience, then pickup and price. Accept and Decline go full width. No sideways scrolling.'),
+ ('p-referral','bk','k5','Partner','Bookings','Booking details · referral booking','Akila, 3 Dec: when a traveller books with the partner\'s referral code, commission drops and the partner gets half of the remaining platform fee. Amounts only, no percentages.'),
  ('p-guest-sheet','bk','k3','Partner','Bookings','Guest sheet','One printable page for the guide: pickup, guests, dietary notes, team and the emergency line. Opened from the Guest sheet button at the top of the booking.'),
  ('p-bookings-empty','st','e3','Partner','Bookings','Bookings · no bookings yet',''),
  ('p-decline','v3','b2','Partner','Bookings','Decline a booking request','A reason is required; suggesting another date is the default.'),
@@ -61,6 +62,7 @@ S=[
  ('p-policy','pc','p1','Partner','Listings','Listing · custom cancellation policy','Custom policies go to admin for approval.'),
  ('p-upcoming','m2','m3','Partner','Money','Upcoming payouts · October','Tap a month in the chart to see the upcoming payouts in that month, each marked as an estimate.'),
  ('p-money','m2','m1','Partner','Money','Money · payouts and earnings','Payouts every Tuesday and Friday for trips that have started. LKR is the headline (an estimate until released). One transfer per currency, each with its own bank reference.'),
+ ('p-money-home-ph','m2','m4','Partner','Money','Money · payouts overview · phone','Akila, 4 Dec: the Money page on a phone. Month chips, the next payout, VAT to pay the IRD, then each payout as a row that opens its detail.'),
  ('p-money-ph','m2','m2','Partner','Money','Money · phone',''),
  ('p-statements','dash','z10','Partner','Money','Statements',''),
  ('p-bank','dash','z11','Partner','Money','Bank details',''),
@@ -84,7 +86,7 @@ S=[
  ('t-refund','v3','t1','Traveller','Cancel','Request a refund','Asks the traveller to request here, not through their bank (chargebacks).'),
  ('t-checkout','v3','t2','Traveller','Book','Checkout · request to book','Card charged only when the host accepts. Pay later shows the exact charge date.'),
 ]
-CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-bookings-ph':'P2.7','p-guest-sheet':'P2.8','p-type':'P7.3','p-menus':'P7.4','p-upcoming':'P8.7','a-wallets6':'A6.2','a-finance':'A1.3','p-more-ph':'P1.7','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
+CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-bookings-ph':'P2.7','p-guest-sheet':'P2.8','p-referral':'P2.10','p-money-home-ph':'P8.8','p-type':'P7.3','p-menus':'P7.4','p-upcoming':'P8.7','a-wallets6':'A6.2','a-finance':'A1.3','p-more-ph':'P1.7','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
 S=[(k,src,fid,u,a,(CODES[k]+' · '+t) if k in CODES else t,n) for k,src,fid,u,a,t,n in S]
 LIVE=[('t-listing','Traveller','Book','Listing (working prototype)','../../ceylon-milestone-2/Ceylon-Listing.html','The real traveller prototype from Milestone 2 with the cancellation policy shown as dates.'),
       ('t-checkout-live','Traveller','Book','Checkout (working prototype)','../../ceylon-milestone-2/Ceylon-Checkout.html','Pay later shows the exact charge date. Figma: T1 and T2.'),
@@ -122,7 +124,8 @@ R={
  'p-type':{'Start an experience':'p-policy','Cancel':'p-listings'},
  'p-money':{'Oct':'p-upcoming'},
  'p-upcoming':{'Back to recent payouts':'p-money'},
- 'p-more-ph':{'Listings':'p-listings','Money':'p-money','Account and bank':'p-account'},
+ 'p-money-home-ph':{'Fri 25 Sep':'p-money-ph'},
+ 'p-more-ph':{'Listings':'p-listings','Money':'p-money-home-ph','Account and bank':'p-account'},
  'p-bookings-ph':{'Accept':'p-booking-ph','Decline':'p-decline'},
  'a-overview':{'Owed to partners':'a-finance','Refunded to travellers':'a-finance','Payouts':'a-payouts','All 7':'a-refunds','Open':'a-refunds','Sofia Ricci':'a-waiting','Emma Walsh':'a-decide'},
  'a-refunds':{'Decline':'a-decide-side','Refund USD 192.00 and tell both':'a-overview','Review 2':'a-bulk'},

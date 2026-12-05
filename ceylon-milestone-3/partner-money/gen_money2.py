@@ -4,6 +4,18 @@ D=os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(D,'gen_dash.py')).read().split('F=[]')[0])
 from money_data import *
 CSSM='''<style>
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mcards>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.mcards small{display:block;font-size:11.5px;font-weight:700;color:var(--mut)}.mcards b{display:block;font-family:var(--h);font-size:19px;margin-top:4px}.mcards span{font-size:12px;color:var(--mut)}
+.mvat{margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A}
+.mvat b{display:block;font-size:13.5px;color:var(--ink)}.mvat span{font-size:12.5px;color:var(--body)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.mrow.sel{border:2px solid var(--ink);padding:11px 13px}
+.mrow b{display:block;font-size:14.5px}.mrow small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.mrow .r{text-align:right}
+
 .vatbox{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--warn-bg);border:1px solid #F1D79A;color:var(--warn)}
 .vatbox b{color:var(--ink)}.vatbox p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
 .bars div.on i{background:var(--pri);border-color:var(--pri)}.bars div.on strong,.bars div.on em{color:var(--pri-t);font-weight:800}
@@ -121,6 +133,20 @@ G.append(frame('m3','Partner · Money · Upcoming payouts · October selected ·
     <tr class="t"><td>Expected total</td><td></td><td></td><td>LKR 186,104</td></tr></table>
     <div class="held">Estimates change if a booking is cancelled or refunded before its trip starts. Booking requests you haven't accepted yet aren't counted.</div></div>
   </div></div></div>'''))
+
+G.append(phone('m4','Partner · Money · payouts overview · phone 390',f'''<div class="phd"><!--LOGOSM--><span class="sp" style="flex:1"></span><span class="icb" style="width:36px;height:36px"><svg class="i s"><use href="#bell"/></svg></span></div>
+<div class="zph" style="padding-bottom:20px"><div class="hi">Money</div>
+<div class="pchips" style="margin-top:10px"><span class="on">Payouts</span><span>Statements</span><span>Bank details</span></div>
+<div class="pchips" style="margin-top:8px"><span>Aug</span><span class="on">Sep</span><span>Oct · upcoming</span><span>Nov</span><span>Dec</span></div>
+<div class="mcards"><div><small>Next payout · Fri 25 Sep</small><b class="n">LKR {f(TOT,0)}</b><span>Estimate</span></div><div><small>Paid in September</small><b class="n">LKR 106,786</b><span>3 payouts</span></div></div>
+<div class="mvat"><b>VAT to pay the IRD · September</b><span>LKR 45,301 so far. It's included in your payouts.</span></div>
+<div class="zh2" style="margin-top:16px">Payouts, every Tuesday and Friday</div>
+<div class="mrow sel"><div><b>Fri 25 Sep</b><small>5 bookings · 1 refund · 4 currencies</small></div><div class="r"><b class="n">LKR {f(TOT,0)}</b><small style="color:var(--info)">Scheduled</small></div></div>
+<div class="mrow"><div><b>Tue 22 Sep</b><small>1 booking · 1 refund</small></div><div class="r"><b class="n">LKR 45,267</b><small style="color:var(--ok)">Paid</small></div></div>
+<div class="mrow"><div><b>Fri 18 Sep</b><small>No trips started</small></div><div class="r"><b class="n" style="color:var(--mut)">LKR 0</b><small>Nothing to send</small></div></div>
+<div class="mrow"><div><b>Tue 15 Sep</b><small>1 booking</small></div><div class="r"><b class="n">LKR 16,176</b><small style="color:var(--ok)">Paid</small></div></div>
+<div style="font-size:12.5px;color:var(--mut);margin-top:10px">Tap a payout to see each transfer and its bank reference.</div>
+</div>'''+tb('More')))
 G.append(phone('m2','Partner · Money · Payout detail · phone 390',f'''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Payout for Fri 25 Sep</div>
 <div class="zph"><span class="lab">Scheduled · estimate</span><div style="font-family:var(--h);font-size:32px;font-weight:700;letter-spacing:-.6px;margin-top:4px" class="n">LKR {f(TOT)}</div>
 <div style="font-size:13px;color:var(--mut);margin-top:4px">From {frm}</div>

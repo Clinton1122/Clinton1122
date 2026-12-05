@@ -71,6 +71,9 @@ CSSB='''<style>
 .ctst small.l{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
 .ctst b{display:block;font-size:16px;margin-top:6px}.ctst span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
 .ctst .t{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:10px}
+.refban{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--tint);border:1px solid #F6D9C9}
+.refban b{color:var(--pri-t);font-size:16px}.refban span{font-size:14px;color:var(--body)}
+.refpill{display:inline-flex;vertical-align:middle;margin-left:8px;height:24px;align-items:center;padding:0 10px;border-radius:999px;background:var(--tint);color:var(--pri-t);font-size:12px;font-weight:800;font-family:var(--t)}
 </style>'''
 def er(lb,cur,lkr,usd,eur,cls='',sub='',vc=''):
     return f'<div class="er {cls}"><div class="lb">{lb}{f"<small>{sub}</small>" if sub else ""}</div><div class="cur {vc}">{cur}</div><div class="v {vc}">{lkr}<small>{usd} · {eur}</small></div></div>'
@@ -85,6 +88,18 @@ earn='''<div class="earn"><div class="eh"><h3>Your earnings</h3><p>In LKR, your 
  er('You receive','LKR',L('90,426.21'),'US$300.17','€256.56',cls='tot')+'''
  <div class="erfoot">Emma also paid a €23.93 (US$28.00) platform fee to Ceylon Nooks. It isn't taken from your earnings.</div></div>
 <div class="vatbox"><svg class="i"><use href="#info"/></svg><div><b>About VAT</b><p><b>LKR 15,183.00</b> of this payout is VAT. You're responsible for paying it to the Inland Revenue Department (IRD). It's listed on your monthly statement so you can file from one number.</p></div></div>'''
+
+earnR='''<div class="refban"><b>You earned an extra LKR 6,326.25 from your referral code</b><span>Emma booked with your code. Without it, you would have received LKR 90,426.21.</span></div>
+<div class="earn"><div class="eh"><h3>Your earnings <span class="refpill">Referral booking</span></h3><p>Emma came to Ceylon Nooks through you, so we charge a lower commission and share the platform fee with you. In LKR, with your USD price and the EUR Emma paid underneath.</p></div>'''+\
+ er('Your price','LKR',L('84,350.00'),'US$280.00','€239.32',sub='Sigiriya sunrise climb, 2 adults')+\
+ er('VAT, you pay this to the IRD','LKR','+'+L('15,183.00'),'+US$50.40','+€43.08')+\
+ er('Gross','LKR',L('99,533.00'),'US$330.40','€282.40',cls='sum')+\
+ er('Commission, referral rate','LKR','−'+L('3,795.75'),'−US$12.60','−€10.77',vc='neg',sub='Normally LKR 8,435.00')+\
+ er('VAT handling fee','LKR','−'+L('671.79'),'−US$2.23','−€1.91',vc='neg')+\
+ er('Your share of the platform fee','LKR','+'+L('1,687.00'),'+US$5.60','+€4.79',vc='pos',sub='Only on referral bookings')+\
+ er('You receive','LKR',L('96,752.46'),'US$321.17','€274.51',cls='tot')+'''
+ <div class="erfoot">Emma got 5% off with your code, taken from the platform fee. It isn't taken from your earnings.</div></div>
+<div class="vatbox"><svg class="i"><use href="#info"/></svg><div><b>About VAT</b><p><b>LKR 15,183.00</b> of this payout is VAT. You're responsible for paying it to the Inland Revenue Department (IRD).</p></div></div>'''
 right='''<div class="zside">
  <div class="recv"><div class="k3">You'll receive</div><div class="big4 n">LKR 90,426<sub>.21</sub></div><div class="alt n">US$300.17 · €256.56</div>
   <div class="kv3"><span>Expected payout</span><b>Tue 29 Sep 2026</b></div><div class="kv3"><span>Emma's payment</span><b style="color:var(--ok)">Paid in full, Mon 7 Sep</b></div>
@@ -119,6 +134,12 @@ B.append(frame('k1','Partner · Booking details v2 · trip details and earnings 
  <div class="bh"><div><h1>Emma Walsh · Sat 26 Sep</h1><p>Sigiriya sunrise climb · booking <b>CNE71232877</b> · booked on Mon 7 Sep 2026, 9:14 AM</p><div class="pills">'''+pill('Confirmed','ok')+pill('Paid in full','neu')+pill('Unanswered message','info')+'''</div></div>
  <div style="display:flex;gap:10px"><span class="btn"><svg class="i s"><use href="#dl"/></svg>Guest sheet</span><span class="btn p"><svg class="i s"><use href="#chat"/></svg>Message Emma</span></div></div>
  <div class="bg2"><div>'''+trip+policy+earn+'</div>'+right+'</div></div>'))
+B.append(frame('k5','Partner · Booking details · referral booking · desktop 1440',hd('Bookings')+'''
+<div class="px-p" style="padding-top:28px;padding-bottom:56px">
+ <span class="zcrumb"><svg class="i s"><use href="#arrow"/></svg>Bookings</span>
+ <div class="bh"><div><h1>Emma Walsh · Sat 26 Sep</h1><p>Sigiriya sunrise climb · booking <b>CNE71232877</b> · booked on Mon 7 Sep 2026, 9:14 AM</p><div class="pills">'''+pill('Confirmed','ok')+pill('Paid in full','neu')+pill('Unanswered message','info')+pill('Referral','warn')+'''</div></div>
+ <div style="display:flex;gap:10px"><span class="btn"><svg class="i s"><use href="#dl"/></svg>Guest sheet</span><span class="btn p"><svg class="i s"><use href="#chat"/></svg>Message Emma</span></div></div>
+ <div class="bg2"><div>'''+trip+policy+earnR+'</div>'+right.replace('LKR 90,426<sub>.21</sub>','LKR 96,752<sub>.46</sub>').replace('US$300.17 · €256.56','US$321.17 · €274.51')+'</div></div>'))
 B.append(phone('k2','Partner · Booking details v2 · top of page · phone 390','''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Emma Walsh · Sat 26 Sep</div>
 <div class="zph" style="padding-top:12px">
 <div style="display:flex;gap:6px">'''+pill('Confirmed','ok')+pill('Paid in full','neu')+'''</div>
