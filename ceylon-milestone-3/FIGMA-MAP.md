@@ -28,21 +28,21 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | T3 | Traveller · cancel inside a refund period |
 | T4 | Traveller · request a refund (T4.3 ask here, not your bank) |
 | T5 | Traveller · request tracker, every state |
-| P1 | Partner · Today, with loading, empty and the sidebar option (P1.6) |
-| P2 | Partner · Bookings, booking requests, booking page |
+| P1 | Partner · Today, loading, empty, and the phone More sheet (P1.7). All partner desktop screens use the sidebar (decided 4 Dec). |
+| P2 | Partner · Bookings, booking requests, booking page, phone bookings (P2.7), guest sheet (P2.8), contact before/inside 24 h (P2.9) |
 | P3 | Partner · cancelling an accepted booking (hard to reach), cancel a day |
 | P4 | Partner · all refund requests |
 | P5 | Partner · replying to a refund request |
 | P6 | Partner · Messages, email and WhatsApp |
-| P7 | Partner · Listings and custom cancellation policy |
-| P8 | Partner · Money: payouts, statements, bank details |
+| P7 | Partner · Listings with type filter and ⋮ menus, listing form with booking cutoff, type picker (P7.3), actions by status (P7.4) |
+| P8 | Partner · Money: payouts, statements (VAT to pay the IRD), bank details, upcoming month (P8.7) |
 | P9 | Partner · Account |
-| A1 | Admin · Overview with KPIs |
+| A1 | Admin · Overview with KPIs (parked) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
 | A4 | Admin · custom policy approval |
 | A5 | Admin · automatic refund checks |
-| A6 | Admin · payouts and wallets |
+| A6 | Admin · payouts and wallets, six-wallet table (A6.2) |
 | A7 | Admin · on a phone |
 | D | Dark mode examples |
 | C1 | Components with every state, and the developer read-me boards |
@@ -50,3 +50,5 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | X1–X2 | Early boards and plan v1, superseded |
 
 Removed: a duplicate copy of P8.1 that had been left on the old Partner cancellation page.
+
+Akila's 5 Dec comments and what changed: `review-5-dec/README.md`.

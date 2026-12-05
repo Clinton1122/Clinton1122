@@ -131,6 +131,23 @@ G.append(fr('s3','Admin · Payouts · review and release · sidebar · desktop 1
   <table class="at"><tr><th>Partner</th><th>Currencies</th><th>Payout</th><th style="text-align:left">Check</th><th></th></tr>'''+tp+'''</table></div>
  <div style="margin-top:14px"><span class="sample">Sample numbers for the design</span></div>
 </div>'''))
+G.append(fr('s5','Admin · Payouts · six currency wallets as a table · desktop 1440',nav(AN,'Payouts','Admin',('AL','Akila Liyanage'),'Admin'),topb.format(t='12:10 PM')+'''<div class="pg">
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Payouts</h1><p><b>4 partner payouts</b> for Fri 25 Sep are waiting for review. Released payouts are sent on the payout day.</p></div><span class="btn d">Release all ready (3)</span></div>
+ <div class="tbl" style="margin-top:20px"><div class="th3"><b>Wallets · 6 currencies</b><span>Held for trips that haven't started yet</span></div>
+  <table class="at"><tr><th>Wallet</th><th>Held</th><th>Owed to partners</th><th>Ceylon Nooks share</th><th>About, in LKR</th></tr>
+  <tr><td><b>USD</b> US dollar</td><td>US$41,280</td><td>US$33,940</td><td>US$7,340</td><td>LKR 12,435,600</td></tr>
+  <tr><td><b>AUD</b> Australian dollar</td><td>A$18,950</td><td>A$15,610</td><td>A$3,340</td><td>LKR 3,767,800</td></tr>
+  <tr><td><b>GBP</b> British pound</td><td>£9,420</td><td>£7,760</td><td>£1,660</td><td>LKR 3,603,800</td></tr>
+  <tr><td><b>EUR</b> Euro</td><td>€12,730</td><td>€10,490</td><td>€2,240</td><td>LKR 4,487,000</td></tr>
+  <tr><td><b>CNY</b> Chinese yuan</td><td>¥21,600</td><td>¥17,810</td><td>¥3,790</td><td>LKR 901,200</td></tr>
+  <tr><td><b>JPY</b> Japanese yen</td><td>¥412,000</td><td>¥339,700</td><td>¥72,300</td><td>LKR 829,500</td></tr>
+  <tr style="font-weight:800"><td><b>Total</b></td><td></td><td></td><td></td><td><b>LKR 26,024,900</b></td></tr></table>
+  <div style="padding:12px 20px;font-size:13px;color:var(--mut)">Four or fewer wallets show as cards; five or more switch to this table. LKR amounts use today's rates and are final only when a payout is released.</div></div>
+ <div class="pipe"><div class="on"><b>To review</b><span>Created when trips start</span><strong>4</strong></div><div><b>Released</b><span>Approved, waiting for payout day</span><strong>9</strong></div><div><b>Scheduled</b><span>Fri 25 Sep</span><strong>9</strong></div><div><b>Sent</b><span>Tue 22 Sep</span><strong>14</strong></div></div>
+ <div class="tbl" style="margin-top:16px"><div class="th3"><b>To review · Fri 25 Sep</b><span>Each payout is one transfer per currency, sent as LKR</span></div>
+  <table class="at"><tr><th>Partner</th><th>Currencies</th><th>Payout</th><th style="text-align:left">Check</th><th></th></tr>'''+tp+'''</table></div>
+ <div style="margin-top:14px"><span class="sample">Sample numbers for the design</span></div>
+</div>'''))
 # S4 notes: compare
 G.append('''<div class="fig-frame doc" id="s4" data-name="Notes · Navigation options and the admin overview">
 <div class="k">Notes · navigation and admin · 29 Nov call</div>

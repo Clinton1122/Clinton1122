@@ -27,8 +27,10 @@ S=[
  ('p-today-load','st','e1','Partner','Today','Today · loading','Skeleton shapes match the real cards so nothing jumps. Shown only if data takes longer than 300 ms.'),
  ('p-today-empty','st','e2','Partner','Today','Today · nothing needs you','Empty states say what will appear and give one next step. Count badges disappear.'),
  ('p-states-ph','st','e6','Partner','Today','Today · phone loading and empty',''),
- ('p-side','nav','s1','Partner','Navigation','Option B · sidebar','Same Today page inside the sidebar shell, to compare with the top tabs. Content is identical; only navigation moves.'),
+ ('p-more-ph','dash','z18','Partner','Today','More menu · phone','Phones keep the bottom tab bar. More opens Listings, Money, Account, Help and Sign out.'),
  ('p-bookings','dash','z2','Partner','Bookings','Bookings','New booking requests sit on top with a 24 h countdown. The traveller\'s payment is on hold until the partner accepts. Declining does not affect ranking.'),
+ ('p-bookings-ph','dash','z19','Partner','Bookings','Bookings · phone','On narrow screens each booking becomes a card: time and status, guest and experience, then pickup and price. Accept and Decline go full width. No sideways scrolling.'),
+ ('p-guest-sheet','bk','k3','Partner','Bookings','Guest sheet','One printable page for the guide: pickup, guests, dietary notes, team and the emergency line. Opened from the Guest sheet button at the top of the booking.'),
  ('p-bookings-empty','st','e3','Partner','Bookings','Bookings · no bookings yet',''),
  ('p-decline','v3','b2','Partner','Bookings','Decline a booking request','A reason is required; suggesting another date is the default.'),
  ('p-request-ph','v3','b5','Partner','Bookings','Booking request · phone',''),
@@ -54,7 +56,10 @@ S=[
  ('p-reply-sent-ph','pc','m3','Partner','Refunds','Reply sent · phone',''),
  ('p-messages','dash','z9','Partner','Messages','Messages',''),
  ('p-listings','dash','z8','Partner','Listings','Listings',''),
+ ('p-type','dash','z16','Partner','Listings','New listing · choose a type','The first step of New listing. Experiences open now; Stays and Transport show as coming soon.'),
+ ('p-menus','dash','z17','Partner','Listings','Listing actions by status','The ⋮ menu on each listing card changes with its status, as in the live product.'),
  ('p-policy','pc','p1','Partner','Listings','Listing · custom cancellation policy','Custom policies go to admin for approval.'),
+ ('p-upcoming','m2','m3','Partner','Money','Upcoming payouts · October','Tap a month in the chart to see the upcoming payouts in that month, each marked as an estimate.'),
  ('p-money','m2','m1','Partner','Money','Money · payouts and earnings','Payouts every Tuesday and Friday for trips that have started. LKR is the headline (an estimate until released). One transfer per currency, each with its own bank reference.'),
  ('p-money-ph','m2','m2','Partner','Money','Money · phone',''),
  ('p-statements','dash','z10','Partner','Money','Statements',''),
@@ -72,12 +77,13 @@ S=[
  ('a-refunds-ph','ad','a7','Admin','Refunds','Refunds queue · phone',''),
  ('a-decide-ph','ad','a8','Admin','Refunds','Decide · phone',''),
  ('a-policy','ad','a5','Admin','Policies','Custom policy approval',''),
+ ('a-wallets6','nav','s5','Admin','Payouts','Payouts · six wallets','Four or fewer wallets show as cards; five or more switch to a table with a total in LKR.'),
  ('a-payouts','nav','s3','Admin','Payouts','Payouts · review and release','Review, release, scheduled for Tue/Fri, sent. Wallets show what is held per currency and what is owed. The full ledger is not designed yet.'),
  # traveller
  ('t-refund','v3','t1','Traveller','Cancel','Request a refund','Asks the traveller to request here, not through their bank (chargebacks).'),
  ('t-checkout','v3','t2','Traveller','Book','Checkout · request to book','Card charged only when the host accepts. Pay later shows the exact charge date.'),
 ]
-CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-side':'P1.6','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
+CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-bookings-ph':'P2.7','p-guest-sheet':'P2.8','p-type':'P7.3','p-menus':'P7.4','p-upcoming':'P8.7','a-wallets6':'A6.2','p-more-ph':'P1.7','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
 S=[(k,src,fid,u,a,(CODES[k]+' · '+t) if k in CODES else t,n) for k,src,fid,u,a,t,n in S]
 LIVE=[('t-listing','Traveller','Book','Listing (working prototype)','../../ceylon-milestone-2/Ceylon-Listing.html','The real traveller prototype from Milestone 2 with the cancellation policy shown as dates.'),
       ('t-checkout-live','Traveller','Book','Checkout (working prototype)','../../ceylon-milestone-2/Ceylon-Checkout.html','Pay later shows the exact charge date. Figma: T1 and T2.'),
@@ -93,7 +99,7 @@ R={
  'p-bookings':{'Decline':'p-decline','Accept':'p-booking','Emma Walsh':'p-booking'},
  'p-decline':{'Back':'p-bookings','Decline and suggest Sat 3 Oct':'p-bookings'},
  'p-request-ph':{'Decline':'p-decline','Accept booking':'p-booking-ph'},
- 'p-booking':{"Can't run this booking?":'p-help','Cancel booking':'p-help','Message Emma':'p-messages','Offer Emma another date':'p-help','Change pickup, guide or vehicle':'p-help'},
+ 'p-booking':{'Guest sheet':'p-guest-sheet',"Can't run this booking?":'p-help','Cancel booking':'p-help','Message Emma':'p-messages','Offer Emma another date':'p-help','Change pickup, guide or vehicle':'p-help'},
  'p-booking-ph':{'Message Emma':'p-messages'},
  'p-booking-actions-ph':{"Can't run this booking?":'p-help','Message Emma':'p-messages'},
  'p-help':{'Cancel a day':'p-cancel-day','Contact us':'p-cancel','Message':'p-messages','Offer dates':'p-booking'},
@@ -111,7 +117,12 @@ R={
  'p-reply-date':{'Offer Sat 26 Sep to Daniel':'p-reply-sent'},
  'p-reply-ph':{'Send reply':'p-reply-sent-ph'},
  'p-messages':{'Open booking':'p-booking'},
- 'p-money':{},
+ 'p-listings':{'New listing':'p-type'},
+ 'p-type':{'Start an experience':'p-policy','Cancel':'p-listings'},
+ 'p-money':{'Oct':'p-upcoming'},
+ 'p-upcoming':{'Back to recent payouts':'p-money'},
+ 'p-more-ph':{'Listings':'p-listings','Money':'p-money','Account and bank':'p-account'},
+ 'p-bookings-ph':{'Accept':'p-booking-ph','Decline':'p-decline'},
  'a-overview':{'Payouts':'a-payouts','All 7':'a-refunds','Open':'a-refunds','Sofia Ricci':'a-waiting','Emma Walsh':'a-decide'},
  'a-refunds':{'Decline':'a-decide-side','Refund USD 192.00 and tell both':'a-overview','Review 2':'a-bulk'},
  'a-decide':{'Refund USD 170.24 and tell both':'a-refunds'},
@@ -129,13 +140,13 @@ for k,src,fid,user,*_ in S:
     if user=='Admin' and src in('nav','st'):
         for a,b in AT.items(): r.setdefault(a,b)
     if k.endswith('-ph') and user=='Partner':
-        for a,b in {'Today':'p-today-ph','Refunds':'p-refunds-ph','Bookings':'p-request-ph','Messages':'p-messages'}.items(): r.setdefault(a,b)
+        for a,b in {'Today':'p-today-ph','Refunds':'p-refunds-ph','Bookings':'p-bookings-ph','Messages':'p-messages','More':'p-more-ph'}.items(): r.setdefault(a,b)
 # write screens
 tot=0
 for k,src,fid,user,area,title,note in S:
     head,pre,fr,fonts,css=load(src)
     dk='<style>'+darkify(css)+'''
-.dk .btn.d{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--on-ink)!important}.dk .btn.p{color:#fff}
+.dk .btn.d{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--on-ink)!important}.dk .btn.p{background:var(--pri)!important;border-color:var(--pri)!important;color:#fff!important}
 .phone.dk{background:var(--page)!important}.phone.dk .phd,.phone.dk .tb,.phone.dk .pgh{background:var(--sf)!important;border-color:var(--line)}.phone.dk .sb{color:var(--ink);background:var(--page)}
 .dk .me{background:var(--tray);color:var(--ink)}.dk img{filter:brightness(.92)}
 </style>'''

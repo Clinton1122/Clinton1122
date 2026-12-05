@@ -47,7 +47,7 @@ DKCSS='<style>.dk{'+DARK+';color:var(--ink);background:var(--page)!important}\n'
 .dk .logo svg path,.dk .lg2 svg path{}
 .dk .zneed.hot{background:var(--sf)}
 .dk .btn.d{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--on-ink)!important}
-.dk .btn.p{color:#fff}
+.dk .btn.p{background:var(--pri)!important;border-color:var(--pri)!important;color:#fff!important}
 .phone.dk{background:var(--page)!important;border-color:#3A352F}.phone.dk .phd,.phone.dk .tb{background:var(--sf)!important;border-color:var(--line)}.phone.dk .sb{color:var(--ink);background:var(--page)}
 .dk .me{background:var(--tray);color:var(--ink)}
 .dk .sample{background:#4A3F00;color:#FFE88A}

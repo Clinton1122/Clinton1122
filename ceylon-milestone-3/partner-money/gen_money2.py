@@ -4,6 +4,15 @@ D=os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(D,'gen_dash.py')).read().split('F=[]')[0])
 from money_data import *
 CSSM='''<style>
+.vatbox{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:16px 18px;border-radius:16px;background:var(--warn-bg);border:1px solid #F1D79A;color:var(--warn)}
+.vatbox b{color:var(--ink)}.vatbox p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
+.bars div.on i{background:var(--pri);border-color:var(--pri)}.bars div.on strong,.bars div.on em{color:var(--pri-t);font-weight:800}
+.bars div{cursor:pointer}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:8px}
+.up.sel{border:2px solid var(--ink);padding:13px 15px}
+.up b{font-size:15px}.up .a{font-weight:800;text-align:right}.up small{font-size:12.5px;color:var(--mut)}.up .s{font-size:12px;font-weight:800;color:var(--mut);text-align:right}
+.est{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);color:var(--body);font-size:11.5px;font-weight:800}
+
 .mg{display:grid;grid-template-columns:330px 1fr;gap:26px;margin-top:24px;align-items:start}
 .ov{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;margin-top:22px;overflow:hidden}
 .ov>div{padding:20px 22px;border-left:1px solid var(--line)}.ov>div:first-child{border-left:0}
@@ -58,9 +67,12 @@ for n,t,d,a,p,c,img in B:
 for n,t,d,c,u,why,img in REF:
     bk+=f'<tr><td><div class="who"><img src="@img:{img}:100" alt=""><span><b>{n}</b><small>{t} · {d}</small><small style="color:var(--warn);font-weight:700">{why}</small></span></div></td><td><span class="cpill">{c}</span></td><td></td><td></td><td><b style="color:var(--bad)">−{SYM[c]}{f(-u)}</b></td><td><b style="color:var(--bad)">−LKR {f(r2(-u*rate(c)))}</b></td></tr>'
 bk+=f'<tr class="t"><td>You receive</td><td></td><td></td><td></td><td></td><td>LKR {f(TOT)}</td></tr>'
+VATLKR=r2(sum(r2(cur(lines(p)['vat'],c)*rate(c)) for n,t,d,a,p,c,img in B))
 months=[('Oct',1184000),('Nov',942500),('Dec',610300),('Jan',305700),('Feb',120500)]
 mx=max(v for _,v in months)
-bars=''.join(f'<div><strong>{v/1000:,.0f}k</strong><i style="height:{int(60*v/mx)}px"></i><em>{m}</em></div>' for m,v in months)
+ONC=' class="on"'
+def mkbars(sel=None): return ''.join(f'<div{ONC if m==sel else ""}><strong>{v/1000:,.0f}k</strong><i style="height:{int(60*v/mx)}px"></i><em>{m}</em></div>' for m,v in months)
+bars=mkbars()
 G=[]
 G.append(frame('m1','Partner · Money · Payouts and earnings · desktop 1440',hd('Money','10:20 AM')+f'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
@@ -80,8 +92,34 @@ G.append(frame('m1','Partner · Money · Payouts and earnings · desktop 1440',h
    <div class="prog"><div class="d"><i></i><b>Trips started</b><small>Done · Tue 22 to Thu 24 Sep</small></div><div class="n"><i></i><b>Payout created</b><small>Fri 25 Sep</small></div><div><i></i><b>Sent to your bank</b><small>Fri 25 Sep</small></div><div><i></i><b>In your account</b><small>Within 1 business day</small></div></div>
    <div class="sec2"><h3>Transfers to your bank <small>one per currency your travellers paid in</small></h3><table class="tx"><tr><th>Currency</th><th>Amount</th><th>Rate, estimate</th><th>LKR</th><th>Reference on your bank statement</th></tr>{trans}</table></div>
    <div class="sec2"><h3>Bookings and refunds in this payout <small>in the currency each traveller paid</small></h3><table class="tx"><tr><th>Booking</th><th>Paid in</th><th>Booking value</th><th>Fees</th><th>You receive</th><th>LKR</th></tr>{bk}</table>
-    <div class="held"><b>3 bookings are held</b> until their refund requests are settled: Daniel Okafor, Aisha Khan and Mei Tanaka. They go in the next payout after a decision.</div></div>
+    <div class="held"><b>3 bookings are held</b> until their refund requests are settled: Daniel Okafor, Aisha Khan and Mei Tanaka. They go in the next payout after a decision.</div>
+    <div class="vatbox"><svg class="i"><use href="#info"/></svg><div><b>VAT in this payout: LKR {f(VATLKR)}</b><p>This is VAT your travellers paid on your price. You're responsible for paying it to the Inland Revenue Department (IRD). Your monthly statement adds it up so you can file from one number.</p></div></div></div>
    <div class="foot"><span>To <b>Commercial Bank, ending 3307</b> · LKR is final once the payout is released</span><span class="link">Download as CSV</span></div>
+  </div></div></div>'''))
+
+upB=[('Laura Gomez','Kandy temple and tea country','Fri 2 Oct',1,150.09,'USD','kandy'),('Kenji Watanabe','Sigiriya sunrise climb','Sat 3 Oct',2,300.17,'USD','sigiriya')]
+G.append(frame('m3','Partner · Money · Upcoming payouts · October selected · desktop 1440',hd('Money','10:20 AM')+f'''
+<div class="px-p" style="padding-top:32px;padding-bottom:64px">
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px"><div><h1>Money</h1><p>Showing <b>October</b>: payouts that will be created as these trips start. Every amount is an estimate until it's released.</p></div><div class="seg"><span class="on">Payouts</span><span>Statements</span><span>Bank details</span></div></div>
+ <div class="ov"><div><small>Paid to you in September</small><b class="n">LKR 106,786</b><span>3 payouts so far</span></div><div><small>Next payout · Fri 25 Sep</small><b class="n">LKR {f(TOT,0)}</b><span>Estimate until it's released</span></div>
+  <div><small>Coming up from confirmed bookings · tap a month</small><div class="bars">{mkbars('Oct')}</div><span>October selected. Released the first Tuesday or Friday after each trip starts.</span></div></div>
+ <div class="mg">
+  <div class="pl2"><span class="lab" style="margin-bottom:2px">October payouts, every Tuesday and Friday</span>
+   <div class="up sel"><b>Fri 2 Oct</b><span class="a n">LKR 186,104</span><small>4 bookings</small><span class="s">Upcoming</span></div>
+   <div class="up"><b>Tue 6 Oct</b><span class="a n">LKR 271,278</span><small>6 bookings</small><span class="s">Upcoming</span></div>
+   <div class="up"><b>Fri 9 Oct</b><span class="a n">LKR 135,639</span><small>3 bookings</small><span class="s">Upcoming</span></div>
+   <div class="up"><b>Tue 13 Oct</b><span class="a n">LKR 226,065</span><small>5 bookings</small><span class="s">Upcoming</span></div>
+   <span class="link" style="font-size:13.5px;margin-top:6px">4 more in October</span><span class="link" style="font-size:13.5px;margin-top:6px">Back to recent payouts</span></div>
+  <div class="pd2">
+   <div class="top"><div><h2>Upcoming payout for Fri 2 Oct <span class="est">Estimate</span></h2><p>Trips starting Tue 29 Sep to Thu 1 Oct. Created when the trips start.</p></div><div class="big5"><b class="n">LKR 186,104</b><small>estimate, at the rates fixed when each booking was made</small></div></div>
+   <div class="prog"><div class="n"><i></i><b>Trips start</b><small>Tue 29 Sep to Thu 1 Oct</small></div><div><i></i><b>Payout created</b><small>Fri 2 Oct</small></div><div><i></i><b>Sent to your bank</b><small>Fri 2 Oct</small></div><div><i></i><b>In your account</b><small>Within 1 business day</small></div></div>
+   <div class="sec2"><h3>Bookings expected in this payout <small>confirmed bookings only</small></h3><table class="tx"><tr><th>Booking</th><th>Trip</th><th>Paid in</th><th>You receive, estimate</th></tr>
+    <tr><td><div class="who"><img src="@img:pidurangala:100" alt=""><span><b>Sophie Martin</b><small>Pidurangala sunset hike · 2 adults</small></span></div></td><td>Tue 29 Sep</td><td><span class="cpill">EUR</span></td><td><b>LKR 30,213</b></td></tr>
+    <tr><td><div class="who"><img src="@img:sigiriya:100" alt=""><span><b>Arjun Mehta</b><small>Sigiriya sunrise climb · 2 adults</small></span></div></td><td>Wed 30 Sep</td><td><span class="cpill">USD</span></td><td><b>LKR 90,426</b></td></tr>
+    <tr><td><div class="who"><img src="@img:kandy-temple:100" alt=""><span><b>Chloe Dubois</b><small>Kandy temple and tea country · 1 adult</small></span></div></td><td>Wed 30 Sep</td><td><span class="cpill">EUR</span></td><td><b>LKR 45,215</b></td></tr>
+    <tr><td><div class="who"><img src="@img:pidurangala:100" alt=""><span><b>Noah Williams</b><small>Pidurangala sunset hike · 1 adult</small></span></div></td><td>Thu 1 Oct</td><td><span class="cpill">AUD</span></td><td><b>LKR 20,250</b></td></tr>
+    <tr class="t"><td>Expected total</td><td></td><td></td><td>LKR 186,104</td></tr></table>
+    <div class="held">Estimates change if a booking is cancelled or refunded before its trip starts. Booking requests you haven't accepted yet aren't counted.</div></div>
   </div></div></div>'''))
 G.append(phone('m2','Partner · Money · Payout detail · phone 390',f'''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Payout for Fri 25 Sep</div>
 <div class="zph"><span class="lab">Scheduled · estimate</span><div style="font-family:var(--h);font-size:32px;font-weight:700;letter-spacing:-.6px;margin-top:4px" class="n">LKR {f(TOT)}</div>

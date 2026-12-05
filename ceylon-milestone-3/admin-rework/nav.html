@@ -1,4 +1,72 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Navigation and admin</title><!--V2CSS--><!--PCSS--><style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
 .zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
 .zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
 .zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
@@ -297,6 +365,23 @@ table.at td.hot{color:var(--bad);font-weight:800}
   <div><small>EUR wallet</small><b>€12,730</b><div class="kv4"><span>Owed to partners</span><b>€10,490</b></div><div class="kv4"><span>Ceylon Nooks share</span><b>€2,240</b></div></div>
  </div>
  <div style="font-size:13px;color:var(--mut);margin-top:8px">Each wallet holds money for trips that haven't started yet. Together that's about LKR 24.9m at today's rates; the LKR amount is final only when a payout is released. A CNY wallet is coming.</div>
+ <div class="pipe"><div class="on"><b>To review</b><span>Created when trips start</span><strong>4</strong></div><div><b>Released</b><span>Approved, waiting for payout day</span><strong>9</strong></div><div><b>Scheduled</b><span>Fri 25 Sep</span><strong>9</strong></div><div><b>Sent</b><span>Tue 22 Sep</span><strong>14</strong></div></div>
+ <div class="tbl" style="margin-top:16px"><div class="th3"><b>To review · Fri 25 Sep</b><span>Each payout is one transfer per currency, sent as LKR</span></div>
+  <table class="at"><tr><th>Partner</th><th>Currencies</th><th>Payout</th><th style="text-align:left">Check</th><th></th></tr><tr><td><b>Arkam Sahdi Tours</b><small>5 bookings · 1 refund · 3 held</small></td><td>GBP, EUR, USD, AUD</td><td><b>LKR 373,012</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr><tr><td><b>Lanka Wild Safaris</b><small>12 bookings · 2 refunds</small></td><td>USD, AUD</td><td><b>LKR 1,204,880</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr><tr><td><b>Hill Country Rides</b><small>7 bookings</small></td><td>EUR, GBP</td><td><b>LKR 512,334</b><small>estimate</small></td><td style="text-align:left"><span class="zp warn">Check: bank details changed Mon</span></td><td><span class="btn sm ">Review first</span></td></tr><tr><td><b>Mirissa Ocean Co.</b><small>4 bookings · 1 held</small></td><td>USD</td><td><b>LKR 268,110</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr></table></div>
+ <div style="margin-top:14px"><span class="sample">Sample numbers for the design</span></div>
+</div></div></div></div>
+<div class="fig-frame screen" id="s5" data-name="Admin · Payouts · six currency wallets as a table · desktop 1440" style="width:1440px;background:var(--page)"><div class="shell"><div class="side"><div class="lg2"><!--LOGO--><span>Admin</span></div><a><svg class="i"><use href="#today"/></svg>Overview</a><div class="grp">Operations</div><a><svg class="i"><use href="#cal"/></svg>Bookings</a><a><svg class="i"><use href="#back"/></svg>Refunds and cancellations<em>7</em></a><a><svg class="i"><use href="#chat"/></svg>Messages<em>3</em></a><div class="grp">Partners and listings</div><a><svg class="i"><use href="#users"/></svg>Partners</a><a><svg class="i"><use href="#list"/></svg>Listings<em>1</em></a><a><svg class="i"><use href="#doc"/></svg>Policies<em>3</em></a><a><svg class="i"><use href="#car"/></svg>Transport</a><div class="grp">Money</div><a class="on"><svg class="i"><use href="#wallet"/></svg>Payouts<em>4</em></a><a><svg class="i"><use href="#bank"/></svg>Wallets</a><div class="grp">People</div><a><svg class="i"><use href="#user"/></svg>Travellers</a><a><svg class="i"><use href="#gear"/></svg>Settings</a><div class="who4"><span class="me">AL</span><div><b>Akila Liyanage</b><small>Admin</small></div></div></div><div class="mainc"><div class="topb"><span class="srch"><svg class="i s"><use href="#search"/></svg>Search bookings, partners, travellers</span><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>12:10 PM</b></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span></div><div class="pg">
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Payouts</h1><p><b>4 partner payouts</b> for Fri 25 Sep are waiting for review. Released payouts are sent on the payout day.</p></div><span class="btn d">Release all ready (3)</span></div>
+ <div class="tbl" style="margin-top:20px"><div class="th3"><b>Wallets · 6 currencies</b><span>Held for trips that haven't started yet</span></div>
+  <table class="at"><tr><th>Wallet</th><th>Held</th><th>Owed to partners</th><th>Ceylon Nooks share</th><th>About, in LKR</th></tr>
+  <tr><td><b>USD</b> US dollar</td><td>US$41,280</td><td>US$33,940</td><td>US$7,340</td><td>LKR 12,435,600</td></tr>
+  <tr><td><b>AUD</b> Australian dollar</td><td>A$18,950</td><td>A$15,610</td><td>A$3,340</td><td>LKR 3,767,800</td></tr>
+  <tr><td><b>GBP</b> British pound</td><td>£9,420</td><td>£7,760</td><td>£1,660</td><td>LKR 3,603,800</td></tr>
+  <tr><td><b>EUR</b> Euro</td><td>€12,730</td><td>€10,490</td><td>€2,240</td><td>LKR 4,487,000</td></tr>
+  <tr><td><b>CNY</b> Chinese yuan</td><td>¥21,600</td><td>¥17,810</td><td>¥3,790</td><td>LKR 901,200</td></tr>
+  <tr><td><b>JPY</b> Japanese yen</td><td>¥412,000</td><td>¥339,700</td><td>¥72,300</td><td>LKR 829,500</td></tr>
+  <tr style="font-weight:800"><td><b>Total</b></td><td></td><td></td><td></td><td><b>LKR 26,024,900</b></td></tr></table>
+  <div style="padding:12px 20px;font-size:13px;color:var(--mut)">Four or fewer wallets show as cards; five or more switch to this table. LKR amounts use today's rates and are final only when a payout is released.</div></div>
  <div class="pipe"><div class="on"><b>To review</b><span>Created when trips start</span><strong>4</strong></div><div><b>Released</b><span>Approved, waiting for payout day</span><strong>9</strong></div><div><b>Scheduled</b><span>Fri 25 Sep</span><strong>9</strong></div><div><b>Sent</b><span>Tue 22 Sep</span><strong>14</strong></div></div>
  <div class="tbl" style="margin-top:16px"><div class="th3"><b>To review · Fri 25 Sep</b><span>Each payout is one transfer per currency, sent as LKR</span></div>
   <table class="at"><tr><th>Partner</th><th>Currencies</th><th>Payout</th><th style="text-align:left">Check</th><th></th></tr><tr><td><b>Arkam Sahdi Tours</b><small>5 bookings · 1 refund · 3 held</small></td><td>GBP, EUR, USD, AUD</td><td><b>LKR 373,012</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr><tr><td><b>Lanka Wild Safaris</b><small>12 bookings · 2 refunds</small></td><td>USD, AUD</td><td><b>LKR 1,204,880</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr><tr><td><b>Hill Country Rides</b><small>7 bookings</small></td><td>EUR, GBP</td><td><b>LKR 512,334</b><small>estimate</small></td><td style="text-align:left"><span class="zp warn">Check: bank details changed Mon</span></td><td><span class="btn sm ">Review first</span></td></tr><tr><td><b>Mirissa Ocean Co.</b><small>4 bookings · 1 held</small></td><td>USD</td><td><b>LKR 268,110</b><small>estimate</small></td><td style="text-align:left"><span class="zp ok">Ready</span></td><td><span class="btn sm d">Release</span></td></tr></table></div>

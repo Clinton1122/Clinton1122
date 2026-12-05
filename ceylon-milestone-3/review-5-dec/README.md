@@ -1,0 +1,29 @@
+# Akila's Milestone 3 comments (2–5 Dec), and what changed
+
+The 17 comments come from the comment review PDF. Each row gives the Figma frame code on the page "Milestone 3 · All designs (start here)".
+
+| # | Frame | Comment | What changed |
+|---|---|---|---|
+| 01 | T1 | Can be finalised | The section is marked FINAL. No design change. |
+| 02 | P1.1 and every partner desktop frame | Sidebar on desktop for partner and admin; show what "More" opens on mobile | Every partner desktop screen now uses the left sidebar (Today; Work: Bookings, Refunds, Messages; Your business: Listings, Money, Account), the same pattern as admin. The old "option B" frame is removed. New P1.7 shows the phone More sheet: Listings, Money, Account and bank, Help and partner team, Sign out. |
+| 03 | P2.1 | No horizontal scrolling on smaller screens? | New P2.7: on phones and small tablets each booking stacks into a card (time and status, guest and experience, then pickup and price), and Accept and Decline go full width. The text in the "New booking requests" box no longer runs past the edge. |
+| 04 | P2.5 | What is the Guest sheet? | New P2.8: a one-page printable sheet for the guide with pickup (including a pending change), team, guests with dietary notes, how to contact the lead guest, and the emergency line. There's one entry point now, the Guest sheet button at the top; the duplicate under Booking actions is gone. |
+| 05 | P2.5 | Phone number only shown 24 hours before the experience | The Contact column now says "Phone number shows Fri 25 Sep, 5:30 AM, 24 hours before the trip", with Message Emma as the way to reach her. New P2.9 shows the contact column before and inside the 24 hours. |
+| 06 | P2.5 | We don't encourage contact outside the platform | WhatsApp is removed from the partner's contact details. On the traveller side, the confirmation page now says the host confirms pickup in Ceylon Nooks messages, and the phone fields say "for urgent changes on the day" rather than "WhatsApp works best". |
+| 07 | P2.5 | Emphasise VAT | The VAT row reads "VAT, you pay this to the IRD" and is no longer green, so it doesn't look like income. A new "About VAT" box under the earnings says how much of the payout is VAT and that the partner pays it to the IRD. |
+| 08 | P7.1 | All listing types here? What happens on New listing? | One Listings page for all types: a type filter (Experiences, plus Stays and Transport marked coming soon) and a type tag on each card. New P7.3: New listing opens a type picker first. |
+| 09 | P7.1 | Actions by status | Every card has a ⋮ menu (open on the live card in P7.1). New P7.4 shows each status: Live (Pause, Duplicate, Edit, Open live listing), Paused (Re-activate, Duplicate, Edit, Delete), With our team (Open to edit, Duplicate, Delete), Draft (Continue, Delete). |
+| 10 | P7.2 | Booking cutoff | New "Booking cutoff" choice on the listing form: 3, 6, 12, 24 (default) or 48 hours, in Sri Lanka time (GMT+5:30). Listings confirmed manually need at least 24 hours. The traveller preview shows "Book at least 24 hours ahead". |
+| 11 | P8.1 | Upcoming payouts by month? | Yes. New P8.7: tapping a month in the "Coming up" chart lists that month's Tuesday and Friday payouts, each marked as an estimate, with the bookings expected in the selected one. |
+| 12 | P8.1 | Show their VAT obligation | The payout detail has a "VAT in this payout" box. Statements (P8.3) show "VAT to pay the IRD" for every month, the yearly total, and a reminder box. |
+| 13 | A1 | Revisit later | The section is marked PARKED. No design change. |
+| 14 | A6.1 | More than four wallets? | New A6.2: four or fewer wallets show as cards; five or more switch to a table with a total in LKR (example with CNY and JPY). |
+| 15 | D1 | Supposed to be a button? | Fixed. The dark-mode primary button (Reply to Daniel, Message Emma) is orange with a visible label again. |
+| 16 | D2 | Don't highlight this | The fee note under earnings now uses the card's muted surface in both themes. |
+| 17 | P2.5 (best guess) | Don't display the percentage | The rates are removed from the earnings rows (VAT, Commission, VAT handling fee) and from the listing form's price check. **To confirm with Akila** which percentage he meant. |
+
+Partner amounts that mention the fee now say "platform fee", to match Akila's wording on the traveller side.
+
+**Prototype:**
+- Online: https://claude.ai/artifact/BixLJ4R1MHb7ngj4tzjgJU.
+- In Figma: Present on the Milestone 3 page. 264 links were rebuilt after the frames were replaced.

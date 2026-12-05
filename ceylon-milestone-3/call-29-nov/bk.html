@@ -1,4 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Booking page v2</title><!--V2CSS--><!--PCSS--><style>
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
 .zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
 .zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
 .zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
@@ -245,8 +265,29 @@
 .recv .kv3{display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-top:1px solid var(--line);color:var(--body)}
 .recv .kv3 b{color:var(--ink)}
 .recv .kv3:first-of-type{margin-top:16px}
-</style></head><body><!--SPRITE--><svg width="0" height="0" style="position:absolute"><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol></svg><div class="fig-frame screen" id="k1" data-name="Partner · Booking details v2 · trip details and earnings · desktop 1440" style="width:1440px;background:var(--page)"><div class="hd px-p"><span class="logo"><!--LOGO--><span class="portal">Partner</span></span><span class="sp"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>10:20 AM</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span><span class="me">AS</span></div>
-<div class="band px-p"><div class="tray"><span><svg class="i"><use href="#today"/></svg>Today</span><span class="on"><svg class="i"><use href="#cal"/></svg>Bookings</span><span><svg class="i"><use href="#back"/></svg>Refunds<em>2</em></span><span><svg class="i"><use href="#chat"/></svg>Messages<em>1</em></span><span><svg class="i"><use href="#compass"/></svg>Listings</span><span><svg class="i"><use href="#wallet"/></svg>Money</span><span><svg class="i"><use href="#user"/></svg>Account</span></div></div>
+
+.erfoot{padding:14px 22px;font-size:13px;color:var(--mut);background:var(--tray);border-top:1px solid var(--line)}
+.vatbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--warn-bg);border:1px solid #F1D79A;color:var(--warn)}
+.vatbox b{color:var(--ink)}.vatbox p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
+.lockph{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.lockph svg{flex:none;margin-top:1px}
+.gs{width:794px;background:#fff;padding:48px 56px;font-size:14px;color:var(--ink)}
+.gs .gh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.gs h1{font-family:var(--h);font-size:28px;margin:6px 0 4px}
+.gs .k{font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+.gs .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:22px}
+.gs .g2 b{display:block;font-size:16px;margin-top:4px}.gs .g2 span{display:block;color:var(--body);margin-top:2px}
+.gs table{width:100%;border-collapse:collapse;margin-top:10px}.gs td,.gs th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13.5px}.gs th{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.gs .box{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.gs .emg{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bad-bg);color:var(--bad)}
+.gs .emg b{color:var(--ink)}
+.gs .ft{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between}
+.ctst{display:flex;gap:24px;padding:28px;background:var(--page)}
+.ctst>div{width:260px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.ctst small.l{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mut)}
+.ctst b{display:block;font-size:16px;margin-top:6px}.ctst span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.ctst .t{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:10px}
+</style></head><body><!--SPRITE--><svg width="0" height="0" style="position:absolute"><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol></svg><div class="fig-frame screen" id="k1" data-name="Partner · Booking details v2 · trip details and earnings · desktop 1440" style="width:1440px;background:var(--page)"><div class="shell"><div class="side"><div class="lg2"><!--LOGO--><span>Partner</span></div><a><svg class="i"><use href="#today"/></svg>Today</a><div class="grp">Work</div><a class="on"><svg class="i"><use href="#cal"/></svg>Bookings</a><a><svg class="i"><use href="#back"/></svg>Refunds<em>2</em></a><a><svg class="i"><use href="#chat"/></svg>Messages<em>1</em></a><div class="grp">Your business</div><a><svg class="i"><use href="#compass"/></svg>Listings</a><a><svg class="i"><use href="#wallet"/></svg>Money</a><a><svg class="i"><use href="#user"/></svg>Account</a><div class="who4"><span class="me">AS</span><div><b>Arkam Sahdi Tours</b><small>Partner</small></div></div></div><div class="mainc"><div class="topb"><span class="srch"><svg class="i s"><use href="#search"/></svg>Search bookings and travellers</span><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>10:20 AM</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span></div>
 <div class="px-p" style="padding-top:28px;padding-bottom:56px">
  <span class="zcrumb"><svg class="i s"><use href="#arrow"/></svg>Bookings</span>
  <div class="bh"><div><h1>Emma Walsh · Sat 26 Sep</h1><p>Sigiriya sunrise climb · booking <b>CNE71232877</b> · booked on Mon 7 Sep 2026, 9:14 AM</p><div class="pills"><span class="zp ok">Confirmed</span><span class="zp neu">Paid in full</span><span class="zp info">Unanswered message</span></div></div>
@@ -256,7 +297,7 @@
   <div><small class="l">When</small><b>Sat 26 Sep 2026</b><span>Starts 5:30 AM · about 3 hours<br>Sunrise 5:58 AM</span><span class="link lk">Add to calendar</span></div>
   <div><small class="l">Pickup</small><b>4:45 AM</b><span>Sigiriya Village Hotel,<br>Sigiriya</span><span class="link lk">Open in Maps</span></div>
   <div><small class="l">Guests</small><b>2 adults</b><span>Emma Walsh (lead)<br>James Walsh</span></div>
-  <div><small class="l">Contact</small><b>Emma Walsh</b><span>+353 87 123 4521, WhatsApp<br>From Ireland · speaks English</span><span class="link lk">Message Emma</span></div>
+  <div><small class="l">Contact</small><b>Emma Walsh</b><span>From Ireland · speaks English</span><span class="lockph"><svg class="i s"><use href="#lock"/></svg>Phone number shows Fri 25 Sep, 5:30 AM, 24 hours before the trip</span><span class="link lk">Message Emma</span></div>
  </div>
  <div style="padding:0 20px 18px"><div class="chg"><svg class="i s" style="margin-top:2px;flex:none"><use href="#chat"/></svg><span><b>Pickup change asked, 3 hours ago:</b> “Could you pick us up from Amaya Lake hotel in Dambulla instead?” Reply in Messages, then update the pickup here.</span></div></div>
  <div class="row2">
@@ -268,15 +309,16 @@
   <div><small class="l">Vehicle</small><b>Van, CAB-4521</b><span>7 seats · <span class="link" style="display:inline">Change</span></span></div>
   <div><small class="l">Notes for your team</small><span style="color:var(--body);font-size:14px">Bring the spare head torches. Only you and your guides see this.</span></div>
  </div></div>
-</div><div class="card" style="margin-top:16px"><h3>Cancellation policy for this booking: Moderate</h3><p class="lead">If Emma cancels now she gets 50% of your price back. It happens on its own.</p><div class="ztrack"><span class="zmk" style="left:60%">Today, Tue 22 Sep</span><div><i style="background:var(--ok)"></i><b>Full refund</b><small>until Sat 19 Sep, 5:30 AM</small></div><div><i style="background:#D9A021"></i><b>50% back</b><small>until Wed 23 Sep, 5:30 AM</small></div><div><i style="background:var(--line)"></i><b>No refund</b><small>after that</small></div></div></div><div class="earn"><div class="eh"><h3>Your earnings</h3><p>In LKR, your payout currency, estimated at the rate on the day Emma booked. Underneath: your USD price and the EUR Emma paid in.</p></div><div class="er "><div class="lb">Your price<small>Sigiriya sunrise climb, 2 adults</small></div><div class="cur ">LKR</div><div class="v ">84,350<sub>.00</sub><small>US$280.00 · €239.32</small></div></div><div class="er "><div class="lb">VAT (18%), collected for you</div><div class="cur pos">LKR</div><div class="v pos">+15,183<sub>.00</sub><small>+US$50.40 · +€43.08</small></div></div><div class="er sum"><div class="lb">Gross</div><div class="cur ">LKR</div><div class="v ">99,533<sub>.00</sub><small>US$330.40 · €282.40</small></div></div><div class="er "><div class="lb">Commission (10%), on your price</div><div class="cur neg">LKR</div><div class="v neg">−8,435<sub>.00</sub><small>−US$28.00 · −€23.93</small></div></div><div class="er "><div class="lb">VAT handling fee (4.42% of VAT)</div><div class="cur neg">LKR</div><div class="v neg">−671<sub>.79</sub><small>−US$2.23 · −€1.91</small></div></div><div class="er tot"><div class="lb">You receive</div><div class="cur ">LKR</div><div class="v ">90,426<sub>.21</sub><small>US$300.17 · €256.56</small></div></div>
- <div style="padding:14px 22px;font-size:13px;color:var(--mut);background:#FBFAF8;border-top:1px solid var(--line)">Emma also paid a €23.93 (US$28.00) service fee to Ceylon Nooks. It isn't taken from your earnings.</div></div></div><div class="zside">
+</div><div class="card" style="margin-top:16px"><h3>Cancellation policy for this booking: Moderate</h3><p class="lead">If Emma cancels now she gets 50% of your price back. It happens on its own.</p><div class="ztrack"><span class="zmk" style="left:60%">Today, Tue 22 Sep</span><div><i style="background:var(--ok)"></i><b>Full refund</b><small>until Sat 19 Sep, 5:30 AM</small></div><div><i style="background:#D9A021"></i><b>50% back</b><small>until Wed 23 Sep, 5:30 AM</small></div><div><i style="background:var(--line)"></i><b>No refund</b><small>after that</small></div></div></div><div class="earn"><div class="eh"><h3>Your earnings</h3><p>In LKR, your payout currency, estimated at the rate on the day Emma booked. Underneath: your USD price and the EUR Emma paid in.</p></div><div class="er "><div class="lb">Your price<small>Sigiriya sunrise climb, 2 adults</small></div><div class="cur ">LKR</div><div class="v ">84,350<sub>.00</sub><small>US$280.00 · €239.32</small></div></div><div class="er "><div class="lb">VAT, you pay this to the IRD</div><div class="cur ">LKR</div><div class="v ">+15,183<sub>.00</sub><small>+US$50.40 · +€43.08</small></div></div><div class="er sum"><div class="lb">Gross</div><div class="cur ">LKR</div><div class="v ">99,533<sub>.00</sub><small>US$330.40 · €282.40</small></div></div><div class="er "><div class="lb">Commission, on your price</div><div class="cur neg">LKR</div><div class="v neg">−8,435<sub>.00</sub><small>−US$28.00 · −€23.93</small></div></div><div class="er "><div class="lb">VAT handling fee</div><div class="cur neg">LKR</div><div class="v neg">−671<sub>.79</sub><small>−US$2.23 · −€1.91</small></div></div><div class="er tot"><div class="lb">You receive</div><div class="cur ">LKR</div><div class="v ">90,426<sub>.21</sub><small>US$300.17 · €256.56</small></div></div>
+ <div class="erfoot">Emma also paid a €23.93 (US$28.00) platform fee to Ceylon Nooks. It isn't taken from your earnings.</div></div>
+<div class="vatbox"><svg class="i"><use href="#info"/></svg><div><b>About VAT</b><p><b>LKR 15,183.00</b> of this payout is VAT. You're responsible for paying it to the Inland Revenue Department (IRD). It's listed on your monthly statement so you can file from one number.</p></div></div></div><div class="zside">
  <div class="recv"><div class="k3">You'll receive</div><div class="big4 n">LKR 90,426<sub>.21</sub></div><div class="alt n">US$300.17 · €256.56</div>
   <div class="kv3"><span>Expected payout</span><b>Tue 29 Sep 2026</b></div><div class="kv3"><span>Emma's payment</span><b style="color:var(--ok)">Paid in full, Mon 7 Sep</b></div>
   <span class="btn" style="width:100%;margin-top:14px">Download invoice</span></div>
  <div class="zbox"><h3>How we convert your payout</h3><p>Emma paid in EUR, so it converts straight from EUR to LKR, not through USD. The LKR amount is an estimate until the payout is released, then it's final.</p></div>
- <div class="zbox"><h3>Booking actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change pickup, guide or vehicle</span><span class="btn">Offer Emma another date</span><span class="btn">Print or share the guest sheet</span></div>
+ <div class="zbox"><h3>Booking actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change pickup, guide or vehicle</span><span class="btn">Offer Emma another date</span></div>
   <div class="zcanc"><span>Can't run this booking?</span><span class="q3">Cancel booking</span></div></div>
-</div></div></div></div>
+</div></div></div></div></div></div>
 <div class="fig-frame phone" id="k2" data-name="Partner · Booking details v2 · top of page · phone 390"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Emma Walsh · Sat 26 Sep</div>
 <div class="zph" style="padding-top:12px">
 <div style="display:flex;gap:6px"><span class="zp ok">Confirmed</span><span class="zp neu">Paid in full</span></div>
@@ -287,4 +329,22 @@
 <div class="zh2" style="margin-top:14px;margin-bottom:6px">From Emma, at checkout</div><div class="fromg" style="margin-top:0;font-size:13.5px"><q>James is vegetarian. We'd love a photo stop at the Lion's Paw on the way down.</q></div>
 <div class="recv" style="margin-top:12px;padding:16px"><div class="k3">You'll receive</div><div class="big4 n" style="font-size:30px">LKR 90,426<sub>.21</sub></div><div class="alt n" style="font-size:13px">US$300.17 · €256.56</div><div class="kv3" style="margin-top:10px"><span>Expected payout</span><b>Tue 29 Sep</b></div></div>
 </div><div class="tb"><span><svg class="i"><use href="#today"/></svg>Today</span><span class="on"><svg class="i"><use href="#cal"/></svg>Bookings</span><span><svg class="i"><use href="#back"/></svg>Refunds<em>2</em></span><span><svg class="i"><use href="#chat"/></svg>Messages<em>1</em></span><span><svg class="i"><use href="#more"/></svg>More</span></div></div>
+<div class="fig-frame panel-frame" id="k3" data-name="Partner · Guest sheet · printable, for the guide" style="width:794px"><div class="gs">
+<div class="gh"><div><div class="k">Guest sheet · for your guide</div><h1>Sigiriya sunrise climb</h1><div style="color:var(--body)">Sat 26 Sep 2026 · starts 5:30 AM · about 3 hours</div></div><div style="text-align:right"><!--LOGO--><div class="k" style="margin-top:8px">Booking CNE71232877</div></div></div>
+<div class="g2">
+ <div><div class="k">Pickup</div><b>4:45 AM · Sigiriya Village Hotel</b><span>Change asked: Amaya Lake hotel, Dambulla. Check Messages before you leave.</span></div>
+ <div><div class="k">Your team</div><b>Nuwan Perera (guide) · Van CAB-4521</b><span>Bring the spare head torches.</span></div>
+</div>
+<div class="k" style="margin-top:24px">Guests · 2 adults</div>
+<table><tr><th>Name</th><th>Type</th><th>Language</th><th>Notes</th></tr>
+<tr><td><b>Emma Walsh</b> (lead)</td><td>Adult</td><td>English</td><td>Photo stop at the Lion's Paw on the way down</td></tr>
+<tr><td><b>James Walsh</b></td><td>Adult</td><td>English</td><td><b>Vegetarian</b></td></tr></table>
+<div class="box"><div class="k">Contacting the guests</div><div style="margin-top:6px">Lead guest's phone: <b>+353 87 123 4521</b> <span style="color:var(--mut)">(shown from Fri 25 Sep, 5:30 AM, 24 hours before the trip)</span>. Before that, message Emma in Ceylon Nooks.</div></div>
+<div class="emg"><b>If something goes wrong on the day</b><div style="margin-top:4px;color:var(--body)">Call the Ceylon Nooks partner line, open 24/7: <b>+94 11 2 000 000</b> (placeholder). For a medical emergency, call 1990 (Suwa Seriya ambulance) first.</div></div>
+<div class="ft"><span>Printed Fri 25 Sep 2026, 6:10 PM · page 1 of 1</span><span>Only share this sheet with your team.</span></div>
+</div></div>
+<div class="fig-frame panel-frame" id="k4" data-name="Partner · Booking details · contact column, before and inside 24 hours" style="width:620px"><div class="ctst">
+<div><div class="t">More than 24 hours before the trip</div><small class="l">Contact</small><b>Emma Walsh</b><span>From Ireland · speaks English</span><span class="lockph"><svg class="i s"><use href="#lock"/></svg>Phone number shows Fri 25 Sep, 5:30 AM, 24 hours before the trip</span><span class="link lk" style="margin-top:8px">Message Emma</span></div>
+<div><div class="t">Inside 24 hours</div><small class="l">Contact</small><b>Emma Walsh</b><span>+353 87 123 4521</span><span>From Ireland · speaks English</span><span class="link lk" style="margin-top:8px">Message Emma</span></div>
+</div></div>
 </body></html>

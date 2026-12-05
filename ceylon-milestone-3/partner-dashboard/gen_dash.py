@@ -5,14 +5,22 @@ def LK(usd):
     v=round(float(usd.replace(',',''))*301.25+1e-9,2);return f'LKR {v:,.0f}'
 D=os.path.dirname(os.path.abspath(__file__))
 TABS=[('today','Today',''),('cal','Bookings',''),('back','Refunds','2'),('chat','Messages','1'),('compass','Listings',''),('wallet','Money',''),('user','Account','')]
+SIDE=[('today','Today',''),'Work',('cal','Bookings',''),('back','Refunds','2'),('chat','Messages','1'),'Your business',('compass','Listings',''),('wallet','Money',''),('user','Account','')]
 def hd(on,time='10:20 AM'):
-    t=''.join(f'<span{ON if n==on else ""}><svg class="i"><use href="#{i}"/></svg>{n}{f"<em>{c}</em>" if c else ""}</span>' for i,n,c in TABS)
-    return f'''<div class="hd px-p"><span class="logo"><!--LOGO--><span class="portal">Partner</span></span><span class="sp"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>{time}</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span><span class="me">AS</span></div>
-<div class="band px-p"><div class="tray">{t}</div></div>'''
+    """Partner desktop shell (29 Nov call, decided 4 Dec): left sidebar + slim top bar. Phones keep the bottom tab bar."""
+    h='<div class="side"><div class="lg2"><!--LOGO--><span>Partner</span></div>'
+    for it in SIDE:
+        if isinstance(it,str):h+=f'<div class="grp">{it}</div>';continue
+        i,n,c=it;cl=ON if n==on else '';em=f'<em>{c}</em>' if c else ''
+        h+=f'<a{cl}><svg class="i"><use href="#{i}"/></svg>{n}{em}</a>'
+    h+='<div class="who4"><span class="me">AS</span><div><b>Arkam Sahdi Tours</b><small>Partner</small></div></div></div>'
+    top=f'<div class="topb"><span class="srch"><svg class="i s"><use href="#search"/></svg>Search bookings and travellers</span><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>{time}</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span></div>'
+    return '<!--SHELL-->'+h+'<div class="mainc">'+top
 def tb(on):
     items=[('today','Today',''),('cal','Bookings',''),('back','Refunds','2'),('chat','Messages','1'),('more','More','')]
     return '<div class="tb">'+''.join(f'<span{ON if n==on else ""}><svg class="i"><use href="#{i}"/></svg>{n}{f"<em>{c}</em>" if c else ""}</span>' for i,n,c in items)+'</div>'
 def frame(fid,name,body,w=1440,extra=''):
+    if body.startswith('<!--SHELL-->'):body='<div class="shell">'+body[len('<!--SHELL-->'):]+'</div></div>'
     return f'<div class="fig-frame screen" id="{fid}" data-name="{name}" style="width:{w}px;background:var(--page){extra}">{body}</div>\n'
 def phone(fid,name,body):
     return f'<div class="fig-frame phone" id="{fid}" data-name="{name}"><div class="sb"><span>9:41</span><span>●●● 4G</span></div>{body}</div>\n'
@@ -22,6 +30,74 @@ def ptrack(marker=None):
     return f'''<div class="ztrack">{m}<div><i style="background:var(--ok)"></i><b>Full refund</b><small>until Sat 19 Sep, 5:30 AM</small></div><div><i style="background:#D9A021"></i><b>50% back</b><small>until Wed 23 Sep, 5:30 AM</small></div><div><i style="background:var(--line)"></i><b>No refund</b><small>after that</small></div></div>'''
 
 CSS='''<style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
 .zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
 .zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
 .zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
@@ -176,11 +252,12 @@ CSS='''<style>
 .zctx small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .zctx .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--body);margin-top:6px}
 .zctx .kv b{display:inline;font-size:13.5px;margin:0}
-.zst{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px;align-items:start}
-.zsm{display:grid;grid-template-columns:150px 1fr 160px 160px 120px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
+.zst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:28px;align-items:start}
+.zsm{display:grid;grid-template-columns:150px minmax(0,1fr) 110px 130px 96px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
 .zsm b{color:var(--ink);font-size:15px}
 .zsm .n2{text-align:right;color:var(--ink);font-weight:700}
 .zsm small{display:block;font-size:12.5px;color:var(--mut)}
+.zsm small.vt{color:var(--warn);font-weight:700;margin-top:2px}.zsm small.vt b{font-size:12.5px;color:var(--warn)}
 .zbank{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
 .zbank .bi{width:56px;height:56px;border-radius:14px;background:var(--neu-bg);display:grid;place-items:center}
 .zacc{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:28px;align-items:start}
@@ -352,16 +429,33 @@ F.append(f'''<div class="fig-frame panel-frame" id="z7" data-name="Partner · Ca
 <div class="zbar" style="margin-top:6px;padding-top:18px"><span class="btn">Withdraw my request</span><span class="btn lk">Back to bookings</span></div></div></div>
 ''')
 # ---------- Z8 LISTINGS ----------
-def lc(img,st,title,sub,meta1,meta2,extra='',cls=''):
-    return f'<div class="zl {cls}"><img src="@img:{img}:600" alt=""><div class="b2">{st}<b>{title}</b><small>{sub}</small>{extra}<div class="meta"><span>{meta1}</span><span>{meta2}</span></div></div></div>'
+MENUS={'live':['Pause','Duplicate','Edit','Open live listing'],'paused':['Re-activate','Duplicate','Edit','Delete'],'team':['Open to edit','Duplicate','Delete'],'draft':['Continue','Delete']}
+def kmenu(kind):
+    return '<div class="kmenu">'+''.join(f'<span class="{"dz" if x=="Delete" else ""}">{x}</span>' for x in MENUS[kind])+'</div>'
+def lc(img,st,title,sub,meta1,meta2,extra='',cls='',kind='live',open_=False,typ='Experience'):
+    m=kmenu(kind) if open_ else ''
+    return f'<div class="zl {cls}"><div class="imgw"><img src="@img:{img}:600" alt=""><span class="ttag">{typ}</span><span class="kebab{" on" if open_ else ""}" aria-label="More actions"><svg class="i s"><use href="#more"/></svg></span>{m}</div><div class="b2">{st}<b>{title}</b><small>{sub}</small>{extra}<div class="meta"><span>{meta1}</span><span>{meta2}</span></div></div></div>'
 F.append(frame('z8','Partner · Listings · desktop 1440',hd('Listings')+'''
 <div class="px-p" style="padding-top:32px;padding-bottom:64px">
- <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Listings</h1><p><b>4 live</b>, 1 waiting for our team, 1 draft.</p></div><span class="btn p"><svg class="i s"><use href="#plus"/></svg>New listing</span></div>
- <div class="zfil"><span class="zchip on">All 6</span><span class="zchip">Live 4</span><span class="zchip">With our team 1</span><span class="zchip">Drafts 1</span></div>
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Listings</h1><p><b>4 live</b>, 1 waiting for our team, 1 draft, 1 paused. Stays and transport listings will appear here too when they open.</p></div><span class="btn p"><svg class="i s"><use href="#plus"/></svg>New listing</span></div>
+ <div class="ztype"><span class="zchip on">All types</span><span class="zchip">Experiences 6</span><span class="zchip">Stays <small>coming soon</small></span><span class="zchip">Transport <small>coming soon</small></span></div>
+ <div class="zfil" style="margin-top:10px"><span class="zchip on">All 6</span><span class="zchip">Live 4</span><span class="zchip">With our team 1</span><span class="zchip">Drafts 1</span><span class="zchip">Paused 1</span></div>
  <div class="zlist">
- '''+lc('galle-fort',pill('Changes with our team','info'),'Galle Fort walk','Custom cancellation policy sent Mon 21 Sep','Live with the old policy','<span class="link">View</span>')+lc('ella-nine-arch',pill('Draft, step 4 of 6','neu'),'5-Day Cultural Triangle and Hill Country Private Tour','Next: cancellation policy','Last edited Sun 20 Sep','<span class="link">Continue</span>','<div class="zprog"><i style="width:60%"></i></div>','draft')+lc('sigiriya',pill('Live','ok'),'Sigiriya sunrise climb','USD 140 per adult · Moderate policy','<b>4.9</b> · 51 reviews','Next: Wed 23 Sep')+lc('pidurangala',pill('Live','ok'),'Pidurangala sunset hike','USD 50 per adult · Moderate policy','<b>4.8</b> · 22 reviews','Next: today, 4 PM')+lc('kandy-temple',pill('Live','ok'),'Kandy temple and tea country','USD 140 per adult · Flexible policy','<b>5.0</b> · 13 reviews','Next: today, 6:30 PM')+lc('mirissa-whale',pill('Paused by you','neu'),'Mirissa whale watching','Paused until Sat 1 Nov, outside the season','No bookings','<span class="link">Resume</span>')+'''
+ '''+lc('galle-fort',pill('Changes with our team','info'),'Galle Fort walk','Custom cancellation policy sent Mon 21 Sep','Live with the old policy','<span class="link">View</span>',kind='team')+lc('ella-nine-arch',pill('Draft, step 4 of 6','neu'),'5-Day Cultural Triangle and Hill Country Private Tour','Next: cancellation policy','Last edited Sun 20 Sep','<span class="link">Continue</span>','<div class="zprog"><i style="width:60%"></i></div>','draft',kind='draft')+lc('sigiriya',pill('Live','ok'),'Sigiriya sunrise climb','USD 140 per adult · Moderate policy','<b>4.9</b> · 51 reviews','Next: Wed 23 Sep',open_=True)+lc('pidurangala',pill('Live','ok'),'Pidurangala sunset hike','USD 50 per adult · Moderate policy','<b>4.8</b> · 22 reviews','Next: today, 4 PM')+lc('kandy-temple',pill('Live','ok'),'Kandy temple and tea country','USD 140 per adult · Flexible policy','<b>5.0</b> · 13 reviews','Next: today, 6:30 PM')+lc('mirissa-whale',pill('Paused by you','neu'),'Mirissa whale watching','Paused until Sat 1 Nov, outside the season','No bookings','<span class="link">Resume</span>',kind='paused')+'''
  </div>
 </div>'''))
+
+F.append('''<div class="fig-frame panel-frame" id="z16" data-name="Partner · New listing · choose a type" style="width:780px;padding:30px;background:var(--page)"><div class="tp">
+<h2>What would you like to list?</h2><p>Each type has its own form. You can save and finish later.</p>
+<div class="tc"><div class="on"><span class="ic"><svg class="i"><use href="#compass"/></svg></span><b>Experience</b><small>Tours, safaris, boat trips, classes and more.</small></div>
+<div class="off"><span class="ic"><svg class="i"><use href="#bed"/></svg></span><b>Stay</b><small>Hotels, villas, guesthouses and homestays.</small><em>Coming soon</em></div>
+<div class="off"><span class="ic"><svg class="i"><use href="#car"/></svg></span><b>Transport</b><small>Vehicle hire, with or without a driver.</small><em>Coming soon</em></div></div>
+<div class="acts2"><span class="btn">Cancel</span><span class="btn p">Start an experience</span></div></div></div>
+''')
+F.append('''<div class="fig-frame panel-frame" id="z17" data-name="Partner · Listing actions menu · by status" style="width:1020px"><div class="kms">
+<div><div class="t">Live</div>'''+kmenu('live')+'''</div><div><div class="t">Paused by you</div>'''+kmenu('paused')+'''</div><div><div class="t">With our team (under review)</div>'''+kmenu('team')+'''</div><div><div class="t">Draft</div>'''+kmenu('draft')+'''</div>
+</div></div>
+''')
 # ---------- Z9 MESSAGES ----------
 def it(av,name,sub,msg,tm,on=False,unread=False,cn=False):
     return f'<div class="it{" on" if on else ""}"><span class="av2{" cn" if cn else ""}">{av}</span><div><b>{name}</b><small>{sub}</small><p>{msg}</p></div><div class="tm3">{tm}{"<em></em>" if unread else ""}</div></div>'
@@ -398,14 +492,15 @@ F.append(frame('z10','Partner · Money · Statements · desktop 1440',hd('Money'
  <div class="zst">
   <div>
    <div class="zsm" style="background:transparent;border:0;padding:0 20px;margin-top:0;font-size:12.5px;font-weight:700;color:var(--mut)"><span>Month</span><span>Bookings</span><span style="text-align:right">Refunds, LKR</span><span style="text-align:right">Paid to you, LKR</span><span></span></div>
-   '''+sm('September 2026','so far, final on 1 Oct','26 bookings · 61 guests','−159,858','250,500.14','<span class="zp neu">Not final yet</span>')+sm('August 2026','ST-2608-00418','31 bookings · 70 guests','−32,294','1,021,446.80','<span class="link">PDF</span>')+sm('July 2026','ST-2607-00418','28 bookings · 66 guests','0.00','944,102.37','<span class="link">PDF</span>')+sm('June 2026','ST-2606-00418','19 bookings · 41 guests','−16,147','601,880.12','<span class="link">PDF</span>')+sm('May 2026','ST-2605-00418','12 bookings · 25 guests','0.00','352,410.66','<span class="link">PDF</span>')+'''
+   '''+sm('September 2026','so far, final on 1 Oct','26 bookings · 61 guests<small class="vt">VAT to pay the IRD: <b>LKR 45,301</b></small>','−159,858','250,500.14','<span class="zp neu">Not final yet</span>')+sm('August 2026','ST-2608-00418','31 bookings · 70 guests<small class="vt">VAT to pay the IRD: <b>LKR 184,500</b></small>','−32,294','1,021,446.80','<span class="link">PDF</span>')+sm('July 2026','ST-2607-00418','28 bookings · 66 guests<small class="vt">VAT to pay the IRD: <b>LKR 170,600</b></small>','0.00','944,102.37','<span class="link">PDF</span>')+sm('June 2026','ST-2606-00418','19 bookings · 41 guests<small class="vt">VAT to pay the IRD: <b>LKR 108,800</b></small>','−16,147','601,880.12','<span class="link">PDF</span>')+sm('May 2026','ST-2605-00418','12 bookings · 25 guests<small class="vt">VAT to pay the IRD: <b>LKR 34,350</b></small>','0.00','352,410.66','<span class="link">PDF</span>')+'''
    <div style="margin-top:14px;font-size:13.5px;color:var(--mut)">You joined in May 2026, so these are all your statements.</div>
   </div>
   <div class="zside">
    <div class="zbox"><h3>2026 so far</h3><div class="big2 n">LKR 3,170,340</div><p>Paid to your bank from 1 January to today.</p>
-    <div class="kv" style="margin-top:10px"><span>VAT collected for you</span><b class="n">LKR 543,551</b></div><div class="kv"><span>Commission</span><b class="n">LKR 301,973</b></div><div class="kv"><span>VAT handling fee</span><b class="n">LKR 24,025</b></div>
+    <div class="kv" style="margin-top:10px"><span>VAT you pay to the IRD</span><b class="n">LKR 543,551</b></div><div class="kv"><span>Commission</span><b class="n">LKR 301,973</b></div><div class="kv"><span>VAT handling fee</span><b class="n">LKR 24,025</b></div>
     <div style="margin-top:12px"><span class="btn sm" style="width:100%"><svg class="i s"><use href="#dl"/></svg>Download the year as CSV</span></div></div>
    <div class="info n"><svg class="i s" style="margin-top:2px"><use href="#info"/></svg><span>Statements aren't tax invoices. Ceylon Nooks sends a separate monthly invoice for commission and the VAT handling fee.</span></div>
+   <div class="vatbox2"><svg class="i s" style="margin-top:2px"><use href="#alert"/></svg><span><b>Your VAT to pay the IRD</b>The VAT on each month's bookings is included in your payouts. You're responsible for paying it to the Inland Revenue Department. Each statement shows the total to file.</span></div>
   </div>
  </div>
 </div>'''))
@@ -457,6 +552,36 @@ F.append(phone('z13','Partner · Today · phone 390','''<div class="phd"><!--LOG
 <div class="zpt"><span class="tm">4:00</span><div><b>Pidurangala sunset hike</b><small>Lena Fischer + 3 · pickup 3:15 PM</small></div></div>
 <div class="zpt" style="border-bottom:0"><span class="tm">6:30</span><div><b>Kandy temple and tea country</b><small>Ravi Menon · 1 adult</small></div></div>
 </div>'''+tb('Today')))
+
+# ---------- phone: "More" sheet open, and Bookings stacked on small screens (Akila review #2, #3) ----------
+F.append(phone('z18','Partner · More menu open · phone 390','''<div class="phd"><!--LOGOSM--><span class="sp" style="flex:1"></span><span class="icb" style="width:36px;height:36px"><svg class="i s"><use href="#bell"/></svg><span class="dot"></span></span></div>
+<div class="zph"><div class="hi">Good morning, Arkam</div><div class="hi2">4 things need you today.</div>
+<div class="zpn"><span class="k2">Refund request</span><b>Daniel Okafor asked for a refund</b><div class="r2"><strong>9 h 45 m</strong><span class="btn p sm">Reply</span></div></div></div>
+<div class="scrim"></div>
+<div class="msheet"><div class="grab"></div>
+ <div class="who5"><span class="me">AS</span><div><b>Arkam Sahdi Tours</b><small>Partner · approved</small></div></div>
+ <div class="mi"><svg class="i"><use href="#compass"/></svg>Listings<small>4 live</small></div>
+ <div class="mi"><svg class="i"><use href="#wallet"/></svg>Money<small>Next: Fri 25 Sep</small></div>
+ <div class="mi"><svg class="i"><use href="#user"/></svg>Account and bank</div>
+ <div class="mi"><svg class="i"><use href="#help"/></svg>Help and partner team</div>
+ <div class="mi so"><svg class="i"><use href="#back"/></svg>Sign out</div>
+</div>'''+tb('More')))
+F.append(phone('z19','Partner · Bookings · stacked for phones and small tablets · phone 390','''<div class="phd"><!--LOGOSM--><span class="sp" style="flex:1"></span><span class="icb" style="width:36px;height:36px"><svg class="i s"><use href="#search"/></svg></span></div>
+<div class="zph" style="padding-bottom:20px"><div class="hi">Bookings</div><div class="hi2">2 new requests · 14 upcoming</div>
+<div class="pchips"><span class="on">Upcoming 14</span><span>Requests 2</span><span>Today 3</span><span>Past</span></div>
+<div class="zh2" style="margin-top:16px">New booking requests</div>
+<div class="bcard req"><div class="r1"><b>Fri 2 Oct · 6:30 PM</b><span style="color:var(--bad);font-weight:800;font-size:13px">10 h 45 m left</span></div>
+ <div class="who6"><img src="@img:kandy-temple:100" alt=""><div><b>Laura Gomez</b><small>Kandy temple and tea country · 1 adult</small></div></div>
+ <div class="r3"><span>Payment on hold until you accept</span><span><b>LKR 45,215</b><small>≈ US$150.09</small></span></div>
+ <div class="acts3"><span class="btn sm">Decline</span><span class="btn d sm">Accept</span></div></div>
+<div class="zh2" style="margin-top:16px">Today, Tue 22 Sep</div>
+<div class="bcard"><div class="r1"><b>4:00 PM</b>'''+pill('Booked','neu')+'''</div>
+ <div class="who6"><img src="@img:pidurangala:100" alt=""><div><b>Lena Fischer + 3</b><small>Pidurangala sunset hike · 4 adults</small></div></div>
+ <div class="r3"><span>Pickup Habarana, 3:15 PM</span><span><b>LKR 64,591</b><small>≈ US$214.41</small></span></div></div>
+<div class="bcard"><div class="r1"><b>6:30 PM</b>'''+pill('Booked','neu')+'''</div>
+ <div class="who6"><img src="@img:kandy-temple:100" alt=""><div><b>Ravi Menon</b><small>Kandy temple and tea country · 1 adult</small></div></div>
+ <div class="r3"><span>Meets at the Temple gate</span><span><b>LKR 45,215</b><small>≈ US$150.09</small></span></div></div>
+</div>'''+tb('Bookings')))
 F.append(phone('z14','Partner · Booking details, booking actions · phone 390','''<div class="pgh"><svg class="i bkk"><use href="#arrow"/></svg>Emma Walsh, Sat 26 Sep</div>
 <div class="zph">
 <div class="rc" style="padding:14px 16px"><h3>Your money</h3><div class="ln" style="font-size:13.5px"><span>Your price, 2 adults</span><span class="dl"></span><span class="v n">280.00</span></div><div class="ln" style="font-size:13.5px"><span>VAT for you</span><span class="dl"></span><span class="v n">+50.40</span></div><div class="ln" style="font-size:13.5px"><span>Commission 10%</span><span class="dl"></span><span class="v n">−28.00</span></div><div class="ln" style="font-size:13.5px"><span>VAT handling</span><span class="dl"></span><span class="v n">−2.23</span></div><div class="ln sum" style="font-size:14.5px"><span>You receive</span><span class="dl"></span><span class="v n">USD 300.17</span></div></div>

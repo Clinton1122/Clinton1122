@@ -37,8 +37,9 @@ window.SCREENS=[
 "Reply": "p-refunds-ph",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -92,31 +93,28 @@ window.SCREENS=[
 "routes": {
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
-"key": "p-side",
+"key": "p-more-ph",
 "user": "Partner",
-"area": "Navigation",
-"title": "P1.6 · Option B · sidebar",
-"note": "Same Today page inside the sidebar shell, to compare with the top tabs. Content is identical; only navigation moves.",
-"src": "screens/p-side.html",
-"phone": false,
+"area": "Today",
+"title": "P1.7 · More menu · phone",
+"note": "Phones keep the bottom tab bar. More opens Listings, Money, Account, Help and Sign out.",
+"src": "screens/p-more-ph.html",
+"phone": true,
 "routes": {
-"Reply to Daniel": "p-talk",
-"Accept or decline": "p-bookings",
-"Reply to Aisha": "p-refunds",
-"Reply to Emma": "p-messages",
-"Today": "p-today",
-"Bookings": "p-bookings",
-"Refunds": "p-refunds",
-"Messages": "p-messages",
 "Listings": "p-listings",
 "Money": "p-money",
-"Account": "p-account",
-"Earnings and payouts": "p-money"
+"Account and bank": "p-account",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -131,6 +129,43 @@ window.SCREENS=[
 "Decline": "p-decline",
 "Accept": "p-booking",
 "Emma Walsh": "p-booking",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-bookings-ph",
+"user": "Partner",
+"area": "Bookings",
+"title": "P2.7 · Bookings · phone",
+"note": "On narrow screens each booking becomes a card: time and status, guest and experience, then pickup and price. Accept and Decline go full width. No sideways scrolling.",
+"src": "screens/p-bookings-ph.html",
+"phone": true,
+"routes": {
+"Accept": "p-booking-ph",
+"Decline": "p-decline",
+"Today": "p-today-ph",
+"Refunds": "p-refunds-ph",
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
+}
+},
+{
+"key": "p-guest-sheet",
+"user": "Partner",
+"area": "Bookings",
+"title": "P2.8 · Guest sheet",
+"note": "One printable page for the guide: pickup, guests, dietary notes, team and the emergency line. Opened from the Guest sheet button at the top of the booking.",
+"src": "screens/p-guest-sheet.html",
+"phone": false,
+"routes": {
 "Today": "p-today",
 "Bookings": "p-bookings",
 "Refunds": "p-refunds",
@@ -194,8 +229,9 @@ window.SCREENS=[
 "Accept booking": "p-booking-ph",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -207,6 +243,7 @@ window.SCREENS=[
 "src": "screens/p-booking.html",
 "phone": false,
 "routes": {
+"Guest sheet": "p-guest-sheet",
 "Can't run this booking?": "p-help",
 "Cancel booking": "p-help",
 "Message Emma": "p-messages",
@@ -234,8 +271,9 @@ window.SCREENS=[
 "Message Emma": "p-messages",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -251,8 +289,9 @@ window.SCREENS=[
 "Message Emma": "p-messages",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -397,8 +436,9 @@ window.SCREENS=[
 "Reply to Aisha": "p-reply-ph",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -455,8 +495,9 @@ window.SCREENS=[
 "routes": {
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -570,8 +611,9 @@ window.SCREENS=[
 "Send reply": "p-reply-sent-ph",
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -585,8 +627,9 @@ window.SCREENS=[
 "routes": {
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -616,6 +659,47 @@ window.SCREENS=[
 "title": "P7.1 · Listings",
 "note": "",
 "src": "screens/p-listings.html",
+"phone": false,
+"routes": {
+"New listing": "p-type",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-type",
+"user": "Partner",
+"area": "Listings",
+"title": "P7.3 · New listing · choose a type",
+"note": "The first step of New listing. Experiences open now; Stays and Transport show as coming soon.",
+"src": "screens/p-type.html",
+"phone": false,
+"routes": {
+"Start an experience": "p-policy",
+"Cancel": "p-listings",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-menus",
+"user": "Partner",
+"area": "Listings",
+"title": "P7.4 · Listing actions by status",
+"note": "The ⋮ menu on each listing card changes with its status, as in the live product.",
+"src": "screens/p-menus.html",
 "phone": false,
 "routes": {
 "Today": "p-today",
@@ -648,6 +732,26 @@ window.SCREENS=[
 }
 },
 {
+"key": "p-upcoming",
+"user": "Partner",
+"area": "Money",
+"title": "P8.7 · Upcoming payouts · October",
+"note": "Tap a month in the chart to see the upcoming payouts in that month, each marked as an estimate.",
+"src": "screens/p-upcoming.html",
+"phone": false,
+"routes": {
+"Back to recent payouts": "p-money",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
 "key": "p-money",
 "user": "Partner",
 "area": "Money",
@@ -656,6 +760,7 @@ window.SCREENS=[
 "src": "screens/p-money.html",
 "phone": false,
 "routes": {
+"Oct": "p-upcoming",
 "Today": "p-today",
 "Bookings": "p-bookings",
 "Refunds": "p-refunds",
@@ -677,8 +782,9 @@ window.SCREENS=[
 "routes": {
 "Today": "p-today-ph",
 "Refunds": "p-refunds-ph",
-"Bookings": "p-request-ph",
-"Messages": "p-messages"
+"Bookings": "p-bookings-ph",
+"Messages": "p-messages",
+"More": "p-more-ph"
 }
 },
 {
@@ -871,6 +977,21 @@ window.SCREENS=[
 "src": "screens/a-policy.html",
 "phone": false,
 "routes": {}
+},
+{
+"key": "a-wallets6",
+"user": "Admin",
+"area": "Payouts",
+"title": "A6.2 · Payouts · six wallets",
+"note": "Four or fewer wallets show as cards; five or more switch to a table with a total in LKR.",
+"src": "screens/a-wallets6.html",
+"phone": false,
+"routes": {
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
 },
 {
 "key": "a-payouts",
