@@ -311,3 +311,12 @@ The other photos are credited in the dashboard README.
 - "Service fee" is now called "Platform fee" everywhere travellers see it: listing, checkout, confirmation and the homepage price example. Checkout and confirmation still show the platform fee and VAT as two lines.
 - Pay later only ever shows the exact charge date ("Charged automatically on Fri, 23 Oct"), never "5 days before". This keeps it flexible for the developers, because the date depends on the policy.
 - Figma, Milestone 2 page: the same changes are made on every listing, booking widget, popup, mobile and dark frame. L 02f is now "Booking widget — fees opened on tap".
+
+## Round 10, ask the host a question (Akila, 5 Dec 2026)
+
+"Ask Aravinda a question" on the booking box, and "Message Aravinda" on the host card, now open a real flow:
+- Log in first if signed out.
+- Then a message box over the listing, with the tour, date and travellers filled in and quick topics.
+- Then a sent state that links to the traveller's Messages.
+
+The conversation stays on Ceylon Nooks, and phone numbers are shared on the booking 24 hours before the start.

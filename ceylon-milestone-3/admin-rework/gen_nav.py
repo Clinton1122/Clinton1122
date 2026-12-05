@@ -64,7 +64,7 @@ def nav(items,on,portal,who,sub):
         i,n,c=it;cl=' class="on"' if n==on else '';em=f'<em>{c}</em>' if c else '';h+=f'<a{cl}><svg class="i"><use href="#{i}"/></svg>{n}{em}</a>'
     return h+f'<div class="who4"><span class="me">{who[0]}</span><div><b>{who[1]}</b><small>{sub}</small></div></div></div>'
 PN=[('today','Today',''),'Work',('cal','Bookings','2'),('back','Refunds','2'),('chat','Messages','1'),'Your business',('compass','Listings',''),('wallet','Earnings and payouts',''),('user','Account','')]
-AN=[('today','Overview',''),'Operations',('cal','Bookings',''),('back','Refunds and cancellations','7'),('chat','Messages','3'),'Partners and listings',('users','Partners',''),('list','Listings','1'),('doc','Policies','3'),('car','Transport',''),'Money',('wallet','Payouts','4'),('bank','Wallets',''),'People',('user','Travellers',''),('gear','Settings','')]
+AN=[('today','Overview',''),'Operations',('cal','Bookings',''),('back','Refunds and cancellations','7'),('chat','Messages','3'),'Partners and listings',('users','Partners',''),('list','Listings','1'),('doc','Policies','3'),('car','Transport',''),'Money',('cash','Finance',''),('wallet','Payouts','4'),('bank','Wallets',''),'People',('user','Travellers',''),('gear','Settings','')]
 topb='<div class="topb"><span class="srch"><svg class="i s"><use href="#search"/></svg>Search bookings, partners, travellers</span><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>{t}</b></span><span class="icb"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></span></div>'
 def fr(fid,name,side,body,h=None):
     return f'<div class="fig-frame screen" id="{fid}" data-name="{name}" style="width:1440px;background:var(--page)"><div class="shell">{side}<div class="mainc">{body}</div></div></div>\n'
@@ -147,6 +147,42 @@ G.append(fr('s5','Admin · Payouts · six currency wallets as a table · desktop
  <div class="tbl" style="margin-top:16px"><div class="th3"><b>To review · Fri 25 Sep</b><span>Each payout is one transfer per currency, sent as LKR</span></div>
   <table class="at"><tr><th>Partner</th><th>Currencies</th><th>Payout</th><th style="text-align:left">Check</th><th></th></tr>'''+tp+'''</table></div>
  <div style="margin-top:14px"><span class="sample">Sample numbers for the design</span></div>
+</div>'''))
+
+# S6 admin finance / platform health (Akila, 5 Dec: separate screen so the overview stays about operations)
+G.append(fr('s6','Admin · Finance · platform health and money · sidebar · desktop 1440',nav(AN,'Finance','Admin',('AL','Akila Liyanage'),'Admin'),topb.format(t='12:10 PM')+'''<div class="pg">
+ <div class="pt" style="display:flex;justify-content:space-between;align-items:flex-end"><div><h1>Finance</h1><p>Platform health for <b>September</b>: what travellers paid, what Ceylon Nooks earned, and where the money is now.</p></div><div class="seg"><span>This week</span><span class="on">September</span><span>Last 90 days</span></div></div>
+ <div class="kpis">
+  <div class="kpi"><small>Booking value</small><b>US$148,930</b><span>612 bookings · price plus VAT</span></div>
+  <div class="kpi act"><small>Ceylon Nooks revenue</small><b>US$26,564</b><span><span class="dn">+9%</span> on August · 17.8% of booking value</span></div>
+  <div class="kpi"><small>Refunded to travellers</small><b>US$6,412</b><span>4.1% of booking value · 0 chargebacks</span></div>
+  <div class="kpi"><small>Owed to partners</small><b>LKR 18.4m</b><span>Held for trips not started yet · <span class="link">Payouts</span></span></div>
+ </div>
+ <div class="g2">
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="tbl"><div class="th3"><b>Where revenue comes from</b><span>September, US$</span></div>
+    <table class="at"><tr><th>Source</th><th>Paid by</th><th>Amount</th><th>Share</th></tr>
+    <tr><td><b>Commission</b><small>on the partner's price</small></td><td>Partner</td><td>US$12,621</td><td>48%</td></tr>
+    <tr><td><b>Platform fee</b><small>added at checkout</small></td><td>Traveller</td><td>US$12,621</td><td>48%</td></tr>
+    <tr><td><b>VAT handling fee</b><small>on VAT collected for partners</small></td><td>Partner</td><td>US$1,004</td><td>4%</td></tr>
+    <tr><td><b>Processing fees kept on refunds</b><small>5% of the amount refunded</small></td><td>Traveller</td><td>US$318</td><td>1%</td></tr>
+    <tr style="font-weight:800"><td><b>Total revenue</b></td><td></td><td><b>US$26,564</b></td><td></td></tr></table></div>
+   <div class="tbl"><div class="th3"><b>Revenue by month</b><span>US$</span></div><div class="trend" style="height:110px"><i style="height:58%"></i><i style="height:71%"></i><i style="height:84%"></i><i class="c" style="height:92%"></i></div><div style="display:flex;justify-content:space-between;padding:0 20px 14px;font-size:12px;color:var(--mut)"><span>Jun 16,920</span><span>Jul 20,710</span><span>Aug 24,380</span><span>Sep 26,564</span></div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="tbl"><div class="th3"><b>VAT</b><span>September</span></div><div class="queue">
+    <div><b>Collected for partners</b><span class="t">US$22,718</span><small>Passed on in payouts. Each partner pays it to the IRD.</small><small></small></div>
+    <div><b>VAT on our own fees</b><span class="t">US$4,781</span><small>Ceylon Nooks pays this to the IRD.</small><small></small></div></div></div>
+   <div class="tbl"><div class="th3"><b>Payouts this month</b><span class="link">Open Payouts</span></div><div class="queue">
+    <div><b>Sent</b><span class="t">LKR 31.2m</span><small>8 payout days · 142 transfers</small><small></small></div>
+    <div><b>Scheduled · Fri 25 Sep</b><span class="t">LKR 2.36m</span><small>4 waiting for review</small><small></small></div>
+    <div><b>Failed</b><span class="t" style="color:var(--ok)">0</span><small>Nothing to retry</small><small></small></div></div></div>
+   <div class="tbl"><div class="th3"><b>Health</b><span>September</span></div><div class="queue">
+    <div><b>Refund rate</b><span class="t">4.1%</span><small>Of booking value</small><small></small></div>
+    <div><b>Partner cancellations after accepting</b><span class="t" style="color:var(--bad)">2 partners over 3%</span><small>Shown lower in relevant searches</small><small></small></div>
+    <div><b>Chargebacks</b><span class="t" style="color:var(--ok)">0</span><small>Travellers asked us first</small><small></small></div></div></div>
+  </div></div>
+ <div style="margin-top:14px;display:flex;gap:10px;align-items:center"><span class="sample">Sample numbers for the design</span><span style="font-size:13px;color:var(--mut)">This is a summary, not the ledger. The full ledger stays as it is for now.</span></div>
 </div>'''))
 # S4 notes: compare
 G.append('''<div class="fig-frame doc" id="s4" data-name="Notes · Navigation options and the admin overview">

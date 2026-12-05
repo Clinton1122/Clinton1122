@@ -325,6 +325,22 @@ body{background:var(--dk-paper,#fff)}
   .vw-st .nav{display:none}
   .swipe-hint{display:inline-flex}
 }
+
+.ask .ask-ctx{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--cn-border);border-radius:14px}
+.ask .ask-ctx b{display:block;font-size:15px;color:var(--cn-ink)}.ask .ask-ctx small{font-size:13px;color:var(--cn-muted)}
+.ask .ask-av{width:40px;height:40px;border-radius:50%;background:var(--cn-surface-2,#F6F3EF);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--cn-ink);flex:none}
+.ask .ask-hint{font-size:13.5px;color:var(--cn-muted);margin:12px 0}
+.ask .ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ask .ask-chips button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--cn-border);background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--cn-ink);cursor:pointer}
+.ask textarea{width:100%;box-sizing:border-box;border:1px solid var(--cn-border);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;resize:vertical;margin-top:6px;background:var(--cn-surface,#fff);color:var(--cn-ink)}
+.ask .ask-err{color:var(--cn-danger,#9B1C12);font-size:13px;margin:6px 0 0}
+.ask .ask-note{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--cn-muted);margin:12px 0 14px;line-height:1.45}
+.ask .ask-note .i{width:16px;height:16px;flex:none;margin-top:1px}
+.ask .ask-ok{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.ask .ask-ok>span{width:36px;height:36px;border-radius:50%;background:#EAF6EE;color:#1F6B44;display:grid;place-items:center;flex:none}
+.ask .ask-ok b{display:block;font-size:16px;color:var(--cn-ink)}.ask .ask-ok small{font-size:13.5px;color:var(--cn-muted)}
+.ask .ask-bub{background:var(--cn-surface-2,#F6F3EF);border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:14.5px;color:var(--cn-ink);margin-bottom:14px;white-space:pre-wrap}
+.ask .ask-bub small{display:block;margin-top:6px;font-size:12px;color:var(--cn-muted)}
 </style>
 </head>
 <body>
@@ -560,6 +576,27 @@ function renderTime(){
 function closePops(){$$('.pop').forEach(p=>p.classList.remove('open'));$$('.fld').forEach(f=>f.setAttribute('aria-expanded','false'))}
 function togglePop(id){const p=$('#pop-'+id),o=!p.classList.contains('open');closePops();if(o){p.classList.add('open');$('#f-'+id).setAttribute('aria-expanded','true');({date:renderCal,gst:renderGst,time:renderTime})[id]()}}
 
+
+/* Ask the host a question (Akila, 5 Dec): sign in first if needed, then a message box over the listing with
+   the tour and chosen date filled in, so the booking isn't lost. The conversation lives in the traveller's
+   Messages, and the host answers from their partner dashboard. Nothing goes off the platform. */
+function askCtx(){const s=startAt();return s?`${fd(s,{weekday:'short',day:'numeric',month:'short'})}, ${S.time==='08:00'?'8:00 AM':'10:00 AM'} · ${S.adults} adult${S.adults>1?'s':''}${S.children?`, ${S.children} child${S.children>1?'ren':''}`:''}`:'No date chosen yet'}
+function openAsk(){
+  openModal(`${mhead('Message '+L.hostShort)}<div class="mb-body ask">
+   <div class="ask-ctx"><span class="ask-av">AP</span><div><b>Kandy Cultural City Tour</b><small>${askCtx()}</small></div></div>
+   <p class="ask-hint">${L.hostShort} usually replies within an hour. Your date and travellers stay chosen while you wait.</p>
+   <div class="ask-chips" role="group" aria-label="Common questions"><button type="button" data-ask-topic="pickup">Pickup</button><button type="button" data-ask-topic="diet">Dietary needs</button><button type="button" data-ask-topic="access">Accessibility</button><button type="button" data-ask-topic="group">Private group</button></div>
+   <label class="lbl" for="ask-t">Your message</label><textarea id="ask-t" rows="5" placeholder="Ask about pickup, what to bring, dietary needs or anything else"></textarea>
+   <p class="ask-err" id="ask-err" hidden>Write a message first.</p>
+   <p class="ask-note"><svg class="i"><use href="#i-shield"/></svg>Keep chats and payments on Ceylon Nooks so you're protected. Phone numbers are shared on your booking 24 hours before the start.</p>
+   <button class="btn primary" style="width:100%" data-ask-send>Send message</button></div>`);
+  setTimeout(()=>$('#ask-t')&&$('#ask-t').focus(),80)}
+function askSent(msg){
+  openModal(`${mhead('Message sent')}<div class="mb-body ask">
+   <div class="ask-ok"><span><svg class="i"><use href="#i-check"/></svg></span><div><b>Sent to ${L.hostShort}</b><small>We'll email you when ${L.hostShort} replies. You can also reply from your Messages.</small></div></div>
+   <div class="ask-bub">${msg.replace(/</g,'&lt;')}<small>Kandy Cultural City Tour · ${askCtx()}</small></div>
+   <a class="btn" style="width:100%" href="../ceylon-traveller-dashboard/index.html#messages">Open my Messages</a>
+   <button class="btn primary" style="width:100%;margin-top:10px" data-mclose>Back to the tour</button></div>`)}
 /* ---------- widget ---------- */
 document.addEventListener('click',e=>{if(e.target.closest('[data-feetog]')){S.feesOpen=!S.feesOpen;renderWidget();const b=document.querySelector('[data-feetog]');b&&b.focus()}});
 function renderWidget(){
@@ -648,6 +685,9 @@ document.addEventListener('click',e=>{
   if(x.more){const t=$('#'+x.more),o=t.classList.toggle('open');b.textContent=o?'Show less':'Read more'}
   if(x.bwOpen!==undefined){$('#bw').classList.add('open');$('#mscrim').classList.add('open')}
   if(x.bwClose!==undefined){$('#bw').classList.remove('open');$('#mscrim').classList.remove('open')}
+  if(x.act==='ask'){e.preventDefault();$('#bw')&&$('#bw').classList.remove('open');requireAuth(openAsk,'login','Log in to message '+L.hostShort);return}
+  if(x.askTopic){const t=$('#ask-t');const add={pickup:'Could you pick us up from our hotel? ',diet:'We have a dietary need: ',access:'Is the tour suitable for ',group:'Could we make this a private tour for our group? '}[x.askTopic];if(t&&!t.value.includes(add)){t.value=(t.value?t.value+' ':'')+add;t.focus()}}
+  if(x.askSend!==undefined){const t=$('#ask-t');if(!t||!t.value.trim()){t&&t.focus();$('#ask-err').hidden=false;return}askSent(t.value.trim())}
   if(x.act){e.preventDefault();toast({share:'Link copied',save:'Saved to your list',ask:'Opens a chat with Aravinda',report:'Opens the report form',reviews:'Opens all reviews',profile:'Opens Aravinda’s profile',sitepol:'Opens the full cancellation policy',bnplpol:'Opens /help/pay-later-policy'}[x.act]||'Prototype')}
   if(x.proto!==undefined)$('#proto').classList.toggle('open');
   if(x.pdate){S.date=x.pdate==='none'?null:PRESET[x.pdate];renderAll()}

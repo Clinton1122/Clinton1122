@@ -27,3 +27,12 @@ Partner amounts that mention the fee now say "platform fee", to match Akila's wo
 **Prototype:**
 - Online: https://claude.ai/artifact/BixLJ4R1MHb7ngj4tzjgJU.
 - In Figma: Present on the Milestone 3 page. 264 links were rebuilt after the frames were replaced.
+
+## Two more comments (5 Dec)
+
+| # | Where | Comment | What changed |
+|---|---|---|---|
+| A | A1 | A separate section or screen for platform health and finance? Then A1 can be marked complete. | New **A1.3 Finance**, under Money in the admin sidebar. It shows booking value, Ceylon Nooks revenue by source (commission, platform fee, VAT handling fee, processing fees kept on refunds), VAT collected for partners vs VAT on our own fees, payouts sent, scheduled and failed, health (refund rate, partners over 3%, chargebacks) and revenue by month. It's a summary, not the ledger. The overview's "Refunded" and "Owed to partners" cards link to it. A1 is marked COMPLETE. |
+| B | Milestone 2 page, M L 02 | What happens when someone taps chat on the listing page? Does it open in the dashboard? | It opens over the listing, so the chosen date isn't lost. If signed out, the traveller logs in first. A message box then opens with the tour, date and travellers filled in, plus quick topics (pickup, dietary needs, accessibility, private group). After sending, a confirmation shows the message and links to the traveller's Messages, where the reply arrives. The partner answers from Messages in their dashboard (P6.1). Nothing goes off the platform. It's built into the working listing prototype; the Figma frames are M L 08a to 08d on the Milestone 2 page and T0.7 to T0.10 on the Milestone 3 page, linked in Present. |
+
+Screens: `screens/ask-1-link.png` to `ask-4-sent.png`; the Finance screen render is `../admin-rework/screens/nav-s6.png`.

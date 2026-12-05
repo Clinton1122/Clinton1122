@@ -853,11 +853,31 @@ window.SCREENS=[
 "src": "screens/a-overview.html",
 "phone": false,
 "routes": {
+"Owed to partners": "a-finance",
+"Refunded to travellers": "a-finance",
 "Payouts": "a-payouts",
 "All 7": "a-refunds",
 "Open": "a-refunds",
 "Sofia Ricci": "a-waiting",
 "Emma Walsh": "a-decide",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Policies": "a-policy"
+}
+},
+{
+"key": "a-finance",
+"user": "Admin",
+"area": "Overview",
+"title": "A1.3 · Finance · platform health and money",
+"note": "Akila, 5 Dec: platform health and finance get their own screen under Money, so the overview stays about operations. Revenue by source, VAT, payouts and health. A summary, not the ledger.",
+"src": "screens/a-finance.html",
+"phone": false,
+"routes": {
+"Open Payouts": "a-payouts",
+"Payouts": "a-payouts",
+"Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
 "Policies": "a-policy"
@@ -872,6 +892,7 @@ window.SCREENS=[
 "src": "screens/a-overview-load.html",
 "phone": false,
 "routes": {
+"Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
 "Payouts": "a-payouts",
@@ -987,6 +1008,7 @@ window.SCREENS=[
 "src": "screens/a-wallets6.html",
 "phone": false,
 "routes": {
+"Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
 "Payouts": "a-payouts",
@@ -1003,6 +1025,7 @@ window.SCREENS=[
 "phone": false,
 "routes": {
 "Overview": "a-overview",
+"Finance": "a-finance",
 "Refunds and cancellations": "a-refunds",
 "Payouts": "a-payouts",
 "Policies": "a-policy"
