@@ -56,7 +56,8 @@ k = s.index('</style>'); s = s[:k] + extra + s[k:]
 open(OUT, 'w').write(s)
 
 # Standalone copy with images embedded
-t = re.sub(r'img/[\w/-]+\.(?:jpg|png)', lambda m: 'data:%s;base64,%s' % ('image/png' if m.group(0).endswith('png') else 'image/jpeg', base64.b64encode(open(m.group(0), 'rb').read()).decode()), s)
+MIME = {'png':'image/png','jpg':'image/jpeg','mp4':'video/mp4'}
+t = re.sub(r'img/[\w/-]+\.(?:jpg|png|mp4)', lambda m: 'data:%s;base64,%s' % (MIME[m.group(0).rsplit('.',1)[1]], base64.b64encode(open(m.group(0), 'rb').read()).decode()), s)
 i = t.index('</style>') + 8
 open(OUT.replace('.html', '-standalone.html'), 'w').write('<!doctype html>\n<html lang="en-AU">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n' + t[:i] + '\n</head>\n<body>\n' + t[i:].strip() + '\n</body>\n</html>\n')
 print('built', OUT)

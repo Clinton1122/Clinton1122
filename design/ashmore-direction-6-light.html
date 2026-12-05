@@ -103,7 +103,14 @@ p{margin:0}
    Headline sits in the dark ceiling; answers and reply sit either side of the front path. */
 .hero{position:relative;overflow:hidden;--bg:#161211;--bg-2:#1F1918;--ink:#F4E9E6;--mute:#B3A39F;--hair:#332927;--coral-text:#FCB4B9;--focus:#FCB4B9;background:var(--bg);color:var(--ink)}
 .hero-photo{position:absolute;inset:0;margin:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
+.hero-photo img,.hero-photo video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.hero-pause{position:absolute;z-index:3;right:clamp(.75rem,1.5vw,1.25rem);bottom:clamp(.6rem,1vw,.9rem);width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid rgba(244,233,230,.35);background:rgba(22,18,17,.45);color:#F4E9E6;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-pause:hover{background:rgba(22,18,17,.7)}
+.hero-pause svg{width:14px;height:14px}
+.hero-pause path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-pause .ic-play{display:none;fill:currentColor;stroke-width:1.5}
+.hero-pause[aria-pressed="true"] .ic-pause{display:none}
+.hero-pause[aria-pressed="true"] .ic-play{display:block}
 .hero-shade{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(22,18,17,.88) 0%,rgba(22,18,17,.62) 22%,rgba(22,18,17,0) 34%),
   linear-gradient(0deg,rgba(22,18,17,.9) 0%,rgba(22,18,17,.45) 18%,rgba(22,18,17,0) 34%)}
@@ -147,6 +154,7 @@ p{margin:0}
 @media (max-width:1100px){.choose{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
 @media (max-width:900px){
   .hero-photo,.hero-shade{top:var(--m-top);bottom:auto;height:125vw}
+  .hero-pause{top:calc(var(--m-top) + 125vw - 3.25rem);bottom:auto}
   .hero{--m-top:clamp(10rem,44vw,12.5rem)}
   .hero-shade{background:
     linear-gradient(180deg,rgba(22,18,17,1) 0%,rgba(22,18,17,0) 22%),
@@ -162,7 +170,7 @@ p{margin:0}
   .answers.auto .answer[aria-checked="true"] .bar{animation:none;transform:scaleX(1)}
 }
 @media (prefers-reduced-motion: no-preference){
-  .hero-photo img{animation:settle 2.6s cubic-bezier(.16,.84,.32,1) both}
+  .hero-photo img,.hero-photo video{animation:settle 2.6s cubic-bezier(.16,.84,.32,1) both}
   @keyframes settle{from{transform:scale(1.07)}to{transform:none}}
   .hero h1 .ln,.choose{animation:rise .7s cubic-bezier(.16,.84,.32,1) both}
   .hero h1 .ln:nth-child(1){animation-delay:.25s}
@@ -774,10 +782,12 @@ p{margin:0}
 <main id="view-home" data-view="home">
 
   <section class="hero" aria-labelledby="q">
-    <picture class="hero-photo">
-      <source media="(max-width:900px)" srcset="img/verandah-view-sm.jpg">
-      <img src="img/verandah-view.jpg" fetchpriority="high" alt="The view from Ashmore House's front door on a frosty morning: cast-iron verandah lace framing the front path down to Drummond Street South.">
-    </picture>
+    <div class="hero-photo">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
+        <source src="img/hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button type="button" class="hero-pause" id="heroPause" aria-pressed="false" aria-label="Pause background video"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ic-pause" d="M5 3.5v9M11 3.5v9"/><path class="ic-play" d="M5.5 3.5l7 4.5-7 4.5z"/></svg></button>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-top">
@@ -1488,6 +1498,18 @@ p{margin:0}
 
   ['hvOpen','vOpen'].forEach(function(id){ var el = document.getElementById(id), src = document.getElementById('openNow'); if (!el || !src) return;
     el.querySelector('span').textContent = src.querySelector('span').textContent; if (src.classList.contains('is-open')) el.classList.add('is-open'); });
+
+
+  /* ---------- Hero video: respects reduced motion, can be paused, rests when off screen ---------- */
+  (function(){
+    var v = document.getElementById('heroVideo'), btn = document.getElementById('heroPause');
+    if (!v || !btn) return;
+    var userPaused = false;
+    function setBtn(p){ btn.setAttribute('aria-pressed', p ? 'true' : 'false'); btn.setAttribute('aria-label', p ? 'Play background video' : 'Pause background video'); }
+    if (reduce){ v.removeAttribute('autoplay'); v.pause(); userPaused = true; setBtn(true); }
+    btn.addEventListener('click', function(){ userPaused = !v.paused ? true : false; if (userPaused) v.pause(); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } setBtn(userPaused); });
+    if ('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if (userPaused) return; if (e.isIntersecting){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); }).observe(v); }
+  })();
 
   /* ---------- Hero conversation ---------- */
   var A = [
