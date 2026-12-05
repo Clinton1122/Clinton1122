@@ -214,7 +214,7 @@ function render(){
     {c:'done',ic:'check',w:'Today',b:later?'Reserved, card checked':'Booked and paid',p:later?`Your card was checked but not charged.`:`Your receipt is in your email.`},
     ...(later?[{c:'',ic:'bell',w:dLong(new Date(+chargeOn()-3*DAY)),b:'Payment reminder',p:`We’ll email you 3 days before the charge.`},{c:'',ic:'card',w:dLong(chargeOn()),b:`${fmt(t)} charged automatically`,p:`Cancel before this and your card is never charged.`}]:[]),
     ...(sc!==3?dated().map((x,i,a)=>({c:'warn',ic:i?'clockback':'shield',w:`${dLong(x.until)}, ${ft(x.until)}`,b:x.p===100?'Full refund ends':`${x.p}% refund ends`,p:i===a.length-1?'After this, cancelling doesn’t give anything back.':`After this, cancelling gives ${a[i+1].p}% back, less the processing fee.`})):[]),
-    {c:'',ic:'phone',w:dLong(new Date(+s-DAY)),b:'Aravinda gets in touch',p:'Aravinda confirms the pickup on WhatsApp, and the phone number appears on your booking.'},
+    {c:'',ic:'phone',w:dLong(new Date(+s-DAY)),b:'Aravinda gets in touch',p:'Aravinda confirms the pickup in your Ceylon Nooks messages. Phone numbers appear on the booking 24 hours before the start, for the day itself.'},
     {c:'',ic:'pin',w:`${dLong(s)}, ${ft(s)}`,b:'Pickup from your hotel',p:'Wear clothes that cover shoulders and knees for the temple.'}
   ];
   $('#next').innerHTML=ev.map(e=>`<li class="${e.c}"><span class="d"><svg class="i"><use href="#i-${e.ic}"/></svg></span><div><span class="w">${e.w}</span><b>${e.b}</b><p>${e.p}</p></div></li>`).join('');
