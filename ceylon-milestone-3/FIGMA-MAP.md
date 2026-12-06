@@ -7,7 +7,7 @@ Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start h
 | 0 · Start here | 00 (flow and notes) |
 | 1 · Traveller | T1–T5 |
 | 2 · Partner dashboard | P1–P9 |
-| 3 · Admin dashboard | A1–A7 |
+| 3 · Admin dashboard | A1–A8 (all desktop screens use the sidebar, 6 Dec) |
 | 4 · Dark mode | D |
 | 5 · Components and tokens | C1 |
 | 6 · Planning boards | B1–B3 |
@@ -22,20 +22,20 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | Code | Section |
 |---|---|
 | 00 | Start here: the whole cancellation flow and every notes board |
-| T0 | Traveller · booking box with platform fee & VAT inside the total, tap to see the breakdown, exact pay-later date (3 Dec). The same change is on every listing frame on the Milestone 2 page. |
+| T0 | Traveller · booking box with platform fee & VAT inside the total, tap to see the breakdown, exact pay-later date (3 Dec). The same change is on every listing frame on the Milestone 2 page. T0.2: price lines for each pricing type (6 Dec). |
 | T1 | Traveller · listing, the policy as dates |
 | T2 | Traveller · checkout and confirmation (T2.3 charged once the host accepts) |
 | T3 | Traveller · cancel inside a refund period |
 | T4 | Traveller · request a refund (T4.3 ask here, not your bank) |
 | T5 | Traveller · request tracker, every state |
 | P1 | Partner · Today, loading, empty, and the phone More sheet (P1.7). All partner desktop screens use the sidebar (decided 4 Dec). |
-| P2 | Partner · Bookings, booking requests, booking page, phone bookings (P2.7), guest sheet (P2.8), contact before/inside 24 h (P2.9) |
+| P2 | Partner · Bookings (P2.1: next 7 days, end of list, no Calendar until transport), booking requests, booking page, phone bookings (P2.7), guest sheet (P2.8), contact before/inside 24 h (P2.9) |
 | P3 | Partner · cancelling an accepted booking (hard to reach), cancel a day |
 | P4 | Partner · all refund requests |
 | P5 | Partner · replying to a refund request |
-| P6 | Partner · Messages, email and WhatsApp |
+| P6 | Partner · Messages (P6.1: who said what, read receipts), email and WhatsApp |
 | P7 | Partner · Listings with type filter and ⋮ menus, listing form with booking cutoff, type picker (P7.3), actions by status (P7.4) |
-| P8 | Partner · Money: payouts, statements (VAT to pay the IRD), bank details, upcoming month (P8.7) |
+| P8 | Partner · Money: payouts, statements by year (P8.3), bank details, upcoming month (P8.7). Documents in LKR with the VAT box: monthly statement pages 1 and 2 (P8.6), payout remittance (P8.9), commission invoice (P8.10) |
 | P9 | Partner · Account |
 | A1 | Admin · Overview with KPIs (parked) |
 | A2 | Admin · deciding a refund |
@@ -44,6 +44,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A5 | Admin · automatic refund checks |
 | A6 | Admin · payouts and wallets, six-wallet table (A6.2) |
 | A7 | Admin · on a phone |
+| A8 | Admin · booking page: the partner's booking page plus admin-only panels (6 Dec) |
 | D | Dark mode examples |
 | C1 | Components with every state, and the developer read-me boards |
 | B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
@@ -51,4 +52,4 @@ Every frame name starts with a code: section, then number. Names read: code · s
 
 Removed: a duplicate copy of P8.1 that had been left on the old Partner cancellation page.
 
-Akila's 5 Dec comments and what changed: `review-5-dec/README.md`.
+Akila's 5 Dec comments and what changed: `review-5-dec/README.md`. His 6 Dec comments: `review-6-dec/README.md`.

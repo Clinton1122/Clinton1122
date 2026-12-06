@@ -4,7 +4,7 @@ D=os.path.dirname(os.path.abspath(__file__))
 OUT='/home/user/Clinton1122/ceylon-milestone-3/prototype'
 exec(open(os.path.join(D,'gen_states.py')).read().split('allcss=')[0])   # DARK, LIGHT, darkify
 shutil.rmtree(OUT+'/screens',ignore_errors=True);os.makedirs(OUT+'/screens');os.makedirs(OUT+'/assets',exist_ok=True)
-SRC={'dash':'dash-built.html','bk':'bk-built.html','nav':'nav-built.html','v3':'v3-built.html','pc':'partner-built.html','m2':'money2-built.html','st':'states-built.html','ad':'adminx-built.html'}
+SRC={'dash':'dash-built.html','bk':'bk-built.html','nav':'nav-built.html','v3':'v3-built.html','pc':'partner-built.html','m2':'money2-built.html','st':'states-built.html','ad':'adminx-built.html','a2':'admin2-built.html','dc':'docs-built.html','d6':'dec6-built.html'}
 cache={}
 def load(src):
     if src in cache: return cache[src]
@@ -28,7 +28,7 @@ S=[
  ('p-today-empty','st','e2','Partner','Today','Today · nothing needs you','Empty states say what will appear and give one next step. Count badges disappear.'),
  ('p-states-ph','st','e6','Partner','Today','Today · phone loading and empty',''),
  ('p-more-ph','dash','z18','Partner','Today','More menu · phone','Phones keep the bottom tab bar. More opens Listings, Money, Account, Help and Sign out.'),
- ('p-bookings','dash','z2','Partner','Bookings','Bookings','New booking requests sit on top with a 24 h countdown. The traveller\'s payment is on hold until the partner accepts. Declining does not affect ranking.'),
+ ('p-bookings','d6','e1','Partner','Bookings','Bookings','New booking requests sit on top with a 24 h countdown. The traveller\'s payment is on hold until the partner accepts. Declining does not affect ranking.'),
  ('p-bookings-ph','dash','z19','Partner','Bookings','Bookings · phone','On narrow screens each booking becomes a card: time and status, guest and experience, then pickup and price. Accept and Decline go full width. No sideways scrolling.'),
  ('p-referral','bk','k5','Partner','Bookings','Booking details · referral booking','Akila, 3 Dec: when a traveller books with the partner\'s referral code, commission drops and the partner gets half of the remaining platform fee. Amounts only, no percentages.'),
  ('p-guest-sheet','bk','k3','Partner','Bookings','Guest sheet','One printable page for the guide: pickup, guests, dietary notes, team and the emergency line. Opened from the Guest sheet button at the top of the booking.'),
@@ -55,7 +55,7 @@ S=[
  ('p-reply-sent','pc','r2d','Partner','Refunds','Reply · sent, with our team','Admin confirms any agreement.'),
  ('p-reply-ph','pc','m1','Partner','Refunds','Reply · phone',''),
  ('p-reply-sent-ph','pc','m3','Partner','Refunds','Reply sent · phone',''),
- ('p-messages','dash','z9','Partner','Messages','Messages',''),
+ ('p-messages','d6','e2','Partner','Messages','Messages','Akila, 6 Dec: the partner\'s messages sit on the right, the traveller\'s on the left with their initials and name at the start of each run. Under the partner\'s messages: Delivered, then Read with the time.'),
  ('p-listings','dash','z8','Partner','Listings','Listings',''),
  ('p-type','dash','z16','Partner','Listings','New listing · choose a type','The first step of New listing. Experiences open now; Stays and Transport show as coming soon.'),
  ('p-menus','dash','z17','Partner','Listings','Listing actions by status','The ⋮ menu on each listing card changes with its status, as in the live product.'),
@@ -64,36 +64,42 @@ S=[
  ('p-money','m2','m1','Partner','Money','Money · payouts and earnings','Payouts every Tuesday and Friday for trips that have started. LKR is the headline (an estimate until released). One transfer per currency, each with its own bank reference.'),
  ('p-money-home-ph','m2','m4','Partner','Money','Money · payouts overview · phone','Akila, 4 Dec: the Money page on a phone. Month chips, the next payout, VAT to pay the IRD, then each payout as a row that opens its detail.'),
  ('p-money-ph','m2','m2','Partner','Money','Money · phone',''),
- ('p-statements','dash','z10','Partner','Money','Statements',''),
+ ('p-statements','d6','e3','Partner','Money','Statements','Akila, 6 Dec: one year at a time with a year switcher. Twelve statements at most, so no pages. Click PDF to open the September statement.'),
+ ('p-statement-pdf','dc','d1','Partner','Money','Monthly statement · page 1 (PDF)','Akila, 6 Dec: LKR only. One line per payout with its LKR total and the reference for each currency transfer. The VAT box says plainly that the partner must declare and pay it to the IRD.'),
+ ('p-statement-pdf2','dc','d2','Partner','Money','Monthly statement · page 2 (PDF)','Bookings and refunds in LKR with a Paid in tag, then the VAT to declare for the month.'),
+ ('p-remit','dc','d3','Partner','Money','Payout remittance (PDF)','One payout, one transfer per currency, each with its conversion. Same VAT box.'),
+ ('p-invoice','dc','d4','Partner','Money','Commission invoice (PDF)','Our fees only, in LKR. It says the VAT on bookings is not on this invoice and is the partner\'s to pay.'),
  ('p-bank','dash','z11','Partner','Money','Bank details',''),
  ('p-account','dash','z12','Partner','Account','Account',''),
  # admin
  ('a-overview','nav','s2','Admin','Overview','Overview · KPIs','KPIs Akila asked for: refunds, partner cancellations after accepting, declines, decision time, and partners to watch. Sample numbers.'),
  ('a-finance','nav','s6','Admin','Overview','Finance · platform health and money','Akila, 5 Dec: platform health and finance get their own screen under Money, so the overview stays about operations. Revenue by source, VAT, payouts and health. A summary, not the ledger.'),
  ('a-overview-load','st','e5','Admin','Overview','Overview · loading, one card failed',''),
- ('a-refunds','ad','a1','Admin','Refunds','Refunds · to decide',''),
+ ('a-refunds','a2','a1','Admin','Refunds','Refunds · to decide',''),
  ('a-decide','ad','a2a','Admin','Refunds','Decide · partner agreed','Admin confirms the agreement; both sides are told.'),
  ('a-decide-side','ad','a2b','Admin','Refunds','Decide · partner\'s side',''),
- ('a-waiting','ad','a3','Admin','Refunds','Refunds · waiting on partners',''),
- ('a-bulk','ad','a4','Admin','Refunds','Refunds · apply 2 together',''),
- ('a-auto','ad','a6','Admin','Refunds','Automatic refund checks',''),
+ ('a-waiting','a2','a3','Admin','Refunds','Refunds · waiting on partners',''),
+ ('a-bulk','a2','a4','Admin','Refunds','Refunds · apply 2 together',''),
+ ('a-auto','a2','a6','Admin','Refunds','Automatic refund checks',''),
  ('a-refunds-ph','ad','a7','Admin','Refunds','Refunds queue · phone',''),
  ('a-decide-ph','ad','a8','Admin','Refunds','Decide · phone',''),
- ('a-policy','ad','a5','Admin','Policies','Custom policy approval',''),
+ ('a-policy','a2','a5','Admin','Policies','Custom policy approval',''),
+ ('a-booking','d6','e4','Admin','Bookings','Booking page · admin version','Akila, 6 Dec: the same page as the partner\'s booking page, so developers reuse the code, plus admin-only panels: the full money split, partner and traveller records, payment, activity and admin actions.'),
  ('a-wallets6','nav','s5','Admin','Payouts','Payouts · six wallets','Four or fewer wallets show as cards; five or more switch to a table with a total in LKR.'),
  ('a-payouts','nav','s3','Admin','Payouts','Payouts · review and release','Review, release, scheduled for Tue/Fri, sent. Wallets show what is held per currency and what is owed. The full ledger is not designed yet.'),
  # traveller
+ ('t-pricelines','d6','e5','Traveller','Book','Price lines by pricing type','Answer to Akila (WhatsApp, 6 Dec): per person, age prices, private group, and group with extra guests.'),
  ('t-refund','v3','t1','Traveller','Cancel','Request a refund','Asks the traveller to request here, not through their bank (chargebacks).'),
  ('t-checkout','v3','t2','Traveller','Book','Checkout · request to book','Card charged only when the host accepts. Pay later shows the exact charge date.'),
 ]
-CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-bookings-ph':'P2.7','p-guest-sheet':'P2.8','p-referral':'P2.10','p-money-home-ph':'P8.8','p-type':'P7.3','p-menus':'P7.4','p-upcoming':'P8.7','a-wallets6':'A6.2','a-finance':'A1.3','p-more-ph':'P1.7','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
+CODES={'p-today':'P1.1','p-today-ph':'P1.2','p-today-load':'P1.3','p-today-empty':'P1.4','p-states-ph':'P1.5','p-bookings':'P2.1','p-decline':'P2.2','p-request-ph':'P2.3','p-bookings-empty':'P2.4','p-bookings-ph':'P2.7','p-guest-sheet':'P2.8','p-referral':'P2.10','p-money-home-ph':'P8.8','p-type':'P7.3','p-menus':'P7.4','p-upcoming':'P8.7','a-wallets6':'A6.2','a-finance':'A1.3','p-more-ph':'P1.7','p-messages':'P6.1','p-statements':'P8.3','p-statement-pdf':'P8.6','p-statement-pdf2':'P8.6','p-remit':'P8.9','p-invoice':'P8.10','a-booking':'A8.1','t-pricelines':'T0.2','a-refunds':'A2.1','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','p-booking':'P2.5','p-booking-ph':'P2.6','p-help':'P3.1','p-cancel':'P3.2','p-cancel-48':'P3.3','p-cancel-sent':'P3.4','p-cancel-day':'P3.5','p-refunds':'P4.1','p-refunds-prog':'P4.2','p-refunds-closed':'P4.3','p-refunds-ph':'P4.4','p-refunds-closed-ph':'P4.5','p-refunds-empty':'P4.6','p-talk':'P5.1','p-reply':'P5.2','p-reply-date':'P5.3','p-reply-sent':'P5.6','p-reply-ph':'P5.9','p-reply-sent-ph':'P5.11','p-messages':'P6.1','p-listings':'P7.1','p-policy':'P7.2','p-money':'P8.1','p-money-ph':'P8.2','p-statements':'P8.3','p-bank':'P8.4','p-account':'P9.1','a-overview':'A1.1','a-overview-load':'A1.2','a-refunds':'A2.1','a-decide':'A2.2','a-decide-side':'A2.3','a-waiting':'A3.1','a-bulk':'A3.2','a-policy':'A4.1','a-auto':'A5.1','a-payouts':'A6.1','a-refunds-ph':'A7.1','a-decide-ph':'A7.2','t-refund':'T4.3','t-checkout':'T2.3'}
 S=[(k,src,fid,u,a,(CODES[k]+' · '+t) if k in CODES else t,n) for k,src,fid,u,a,t,n in S]
 LIVE=[('t-listing','Traveller','Book','Listing (working prototype)','../../ceylon-milestone-2/Ceylon-Listing.html','The real traveller prototype from Milestone 2 with the cancellation policy shown as dates.'),
       ('t-checkout-live','Traveller','Book','Checkout (working prototype)','../../ceylon-milestone-2/Ceylon-Checkout.html','Pay later shows the exact charge date. Figma: T1 and T2.'),
       ('t-confirm','Traveller','Book','Confirmation (working prototype)','../../ceylon-milestone-2/Ceylon-Confirmation.html',''),
       ('t-dash','Traveller','Cancel','Traveller dashboard (working prototype)','../../ceylon-traveller-dashboard/Ceylon-Traveller-Dashboard.html','Cancel, request a refund and track it.')]
 PT={'Today':'p-today','Bookings':'p-bookings','Refunds':'p-refunds','Messages':'p-messages','Listings':'p-listings','Money':'p-money','Account':'p-account','Earnings and payouts':'p-money'}
-AT={'Finance':'a-finance','Overview':'a-overview','Refunds and cancellations':'a-refunds','Payouts':'a-payouts','Policies':'a-policy'}
+AT={'Bookings':'a-booking','Finance':'a-finance','Overview':'a-overview','Refunds and cancellations':'a-refunds','Payouts':'a-payouts','Policies':'a-policy'}
 R={
  'p-today':{'Reply to Daniel':'p-talk','Reply to Aisha':'p-refunds','Accept or decline':'p-bookings','Reply':'p-messages','See the payout':'p-money','All bookings':'p-bookings','Look at Thu 24 Sep':'p-cancel-day'},
  'p-today-ph':{'Reply':'p-refunds-ph'},
@@ -128,7 +134,12 @@ R={
  'p-more-ph':{'Listings':'p-listings','Money':'p-money-home-ph','Account and bank':'p-account'},
  'p-bookings-ph':{'Accept':'p-booking-ph','Decline':'p-decline'},
  'a-overview':{'Owed to partners':'a-finance','Refunded to travellers':'a-finance','Payouts':'a-payouts','All 7':'a-refunds','Open':'a-refunds','Sofia Ricci':'a-waiting','Emma Walsh':'a-decide'},
- 'a-refunds':{'Decline':'a-decide-side','Refund USD 192.00 and tell both':'a-overview','Review 2':'a-bulk'},
+ 'p-statements':{'PDF':'p-statement-pdf','Payouts':'p-money'},
+ 'p-statement-pdf':{},
+ 'a-booking':{'Refund Emma':'a-refunds'},
+ 'a-waiting':{'To decide':'a-refunds','Checks':'a-auto'},
+ 'a-auto':{'To decide':'a-refunds','With partners':'a-waiting'},
+ 'a-refunds':{'With partners':'a-waiting','Checks':'a-auto','Decline':'a-decide-side','Refund USD 192.00 and tell both':'a-overview','Review 2':'a-bulk'},
  'a-decide':{'Refund USD 170.24 and tell both':'a-refunds'},
  'a-refunds-ph':{'Review':'a-decide-ph'},
  'a-decide-ph':{'Refund USD 192.00':'a-refunds-ph'},
@@ -142,7 +153,7 @@ for k,src,fid,user,*_ in S:
         for a,b in PT.items(): r.setdefault(a,b)
     if src=='nav' and user=='Partner':
         for a,b in PT.items(): r.setdefault(a,b)
-    if user=='Admin' and src in('nav','st'):
+    if user=='Admin' and src in('nav','st','a2','d6'):
         for a,b in AT.items(): r.setdefault(a,b)
     if k.endswith('-ph') and user=='Partner':
         for a,b in {'Today':'p-today-ph','Refunds':'p-refunds-ph','Bookings':'p-bookings-ph','Messages':'p-messages','More':'p-more-ph'}.items(): r.setdefault(a,b)
@@ -166,9 +177,10 @@ FLOWS=[
  ('Partner · refund request',['p-today','p-talk','p-messages','p-refunds','p-reply','p-reply-sent','p-refunds-closed']),
  ('Partner · new booking request',['p-today','p-bookings','p-decline','p-booking']),
  ('Partner · cancel an accepted booking (hard to reach)',['p-booking','p-help','p-cancel','p-cancel-sent']),
- ('Partner · money',['p-today','p-money','p-statements','p-bank']),
+ ('Partner · money',['p-today','p-money','p-statements','p-statement-pdf','p-statement-pdf2','p-remit','p-invoice','p-bank']),
  ('Admin · decide a refund',['a-overview','a-refunds','a-decide','a-waiting']),
  ('Admin · payouts',['a-overview','a-payouts']),
+ ('Admin · a booking',['a-overview','a-booking','a-refunds']),
  ('Traveller · book and pay later',['t-listing','t-checkout-live','t-checkout','t-confirm']),
  ('Traveller · cancel or ask for a refund',['t-dash','t-refund']),
 ]

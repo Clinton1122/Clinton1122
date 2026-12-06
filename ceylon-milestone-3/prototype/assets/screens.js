@@ -656,7 +656,7 @@ window.SCREENS=[
 "user": "Partner",
 "area": "Messages",
 "title": "P6.1 · Messages",
-"note": "",
+"note": "Akila, 6 Dec: the partner's messages sit on the right, the traveller's on the left with their initials and name at the start of each run. Under the partner's messages: Delivered, then Read with the time.",
 "src": "screens/p-messages.html",
 "phone": false,
 "routes": {
@@ -828,8 +828,86 @@ window.SCREENS=[
 "user": "Partner",
 "area": "Money",
 "title": "P8.3 · Statements",
-"note": "",
+"note": "Akila, 6 Dec: one year at a time with a year switcher. Twelve statements at most, so no pages. Click PDF to open the September statement.",
 "src": "screens/p-statements.html",
+"phone": false,
+"routes": {
+"PDF": "p-statement-pdf",
+"Payouts": "p-money",
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-statement-pdf",
+"user": "Partner",
+"area": "Money",
+"title": "P8.6 · Monthly statement · page 1 (PDF)",
+"note": "Akila, 6 Dec: LKR only. One line per payout with its LKR total and the reference for each currency transfer. The VAT box says plainly that the partner must declare and pay it to the IRD.",
+"src": "screens/p-statement-pdf.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-statement-pdf2",
+"user": "Partner",
+"area": "Money",
+"title": "P8.6 · Monthly statement · page 2 (PDF)",
+"note": "Bookings and refunds in LKR with a Paid in tag, then the VAT to declare for the month.",
+"src": "screens/p-statement-pdf2.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-remit",
+"user": "Partner",
+"area": "Money",
+"title": "P8.9 · Payout remittance (PDF)",
+"note": "One payout, one transfer per currency, each with its conversion. Same VAT box.",
+"src": "screens/p-remit.html",
+"phone": false,
+"routes": {
+"Today": "p-today",
+"Bookings": "p-bookings",
+"Refunds": "p-refunds",
+"Messages": "p-messages",
+"Listings": "p-listings",
+"Money": "p-money",
+"Account": "p-account",
+"Earnings and payouts": "p-money"
+}
+},
+{
+"key": "p-invoice",
+"user": "Partner",
+"area": "Money",
+"title": "P8.10 · Commission invoice (PDF)",
+"note": "Our fees only, in LKR. It says the VAT on bookings is not on this invoice and is the partner's to pay.",
+"src": "screens/p-invoice.html",
 "phone": false,
 "routes": {
 "Today": "p-today",
@@ -896,6 +974,7 @@ window.SCREENS=[
 "Open": "a-refunds",
 "Sofia Ricci": "a-waiting",
 "Emma Walsh": "a-decide",
+"Bookings": "a-booking",
 "Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
@@ -913,6 +992,7 @@ window.SCREENS=[
 "routes": {
 "Open Payouts": "a-payouts",
 "Payouts": "a-payouts",
+"Bookings": "a-booking",
 "Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
@@ -928,6 +1008,7 @@ window.SCREENS=[
 "src": "screens/a-overview-load.html",
 "phone": false,
 "routes": {
+"Bookings": "a-booking",
 "Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
@@ -944,9 +1025,17 @@ window.SCREENS=[
 "src": "screens/a-refunds.html",
 "phone": false,
 "routes": {
+"With partners": "a-waiting",
+"Checks": "a-auto",
 "Decline": "a-decide-side",
 "Refund USD 192.00 and tell both": "a-overview",
-"Review 2": "a-bulk"
+"Review 2": "a-bulk",
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
 }
 },
 {
@@ -979,7 +1068,16 @@ window.SCREENS=[
 "note": "",
 "src": "screens/a-waiting.html",
 "phone": false,
-"routes": {}
+"routes": {
+"To decide": "a-refunds",
+"Checks": "a-auto",
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
 },
 {
 "key": "a-bulk",
@@ -989,7 +1087,14 @@ window.SCREENS=[
 "note": "",
 "src": "screens/a-bulk.html",
 "phone": false,
-"routes": {}
+"routes": {
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
 },
 {
 "key": "a-auto",
@@ -999,7 +1104,16 @@ window.SCREENS=[
 "note": "",
 "src": "screens/a-auto.html",
 "phone": false,
-"routes": {}
+"routes": {
+"To decide": "a-refunds",
+"With partners": "a-waiting",
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
 },
 {
 "key": "a-refunds-ph",
@@ -1033,7 +1147,32 @@ window.SCREENS=[
 "note": "",
 "src": "screens/a-policy.html",
 "phone": false,
-"routes": {}
+"routes": {
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
+},
+{
+"key": "a-booking",
+"user": "Admin",
+"area": "Bookings",
+"title": "A8.1 · Booking page · admin version",
+"note": "Akila, 6 Dec: the same page as the partner's booking page, so developers reuse the code, plus admin-only panels: the full money split, partner and traveller records, payment, activity and admin actions.",
+"src": "screens/a-booking.html",
+"phone": false,
+"routes": {
+"Refund Emma": "a-refunds",
+"Bookings": "a-booking",
+"Finance": "a-finance",
+"Overview": "a-overview",
+"Refunds and cancellations": "a-refunds",
+"Payouts": "a-payouts",
+"Policies": "a-policy"
+}
 },
 {
 "key": "a-wallets6",
@@ -1044,6 +1183,7 @@ window.SCREENS=[
 "src": "screens/a-wallets6.html",
 "phone": false,
 "routes": {
+"Bookings": "a-booking",
 "Finance": "a-finance",
 "Overview": "a-overview",
 "Refunds and cancellations": "a-refunds",
@@ -1061,11 +1201,22 @@ window.SCREENS=[
 "phone": false,
 "routes": {
 "Overview": "a-overview",
+"Bookings": "a-booking",
 "Finance": "a-finance",
 "Refunds and cancellations": "a-refunds",
 "Payouts": "a-payouts",
 "Policies": "a-policy"
 }
+},
+{
+"key": "t-pricelines",
+"user": "Traveller",
+"area": "Book",
+"title": "T0.2 · Price lines by pricing type",
+"note": "Answer to Akila (WhatsApp, 6 Dec): per person, age prices, private group, and group with extra guests.",
+"src": "screens/t-pricelines.html",
+"phone": false,
+"routes": {}
 },
 {
 "key": "t-refund",
@@ -1135,4 +1286,4 @@ window.SCREENS=[
 "routes": {}
 }
 ];
-window.FLOWS=[["Partner · refund request", ["p-today", "p-talk", "p-messages", "p-refunds", "p-reply", "p-reply-sent", "p-refunds-closed"]], ["Partner · new booking request", ["p-today", "p-bookings", "p-decline", "p-booking"]], ["Partner · cancel an accepted booking (hard to reach)", ["p-booking", "p-help", "p-cancel", "p-cancel-sent"]], ["Partner · money", ["p-today", "p-money", "p-statements", "p-bank"]], ["Admin · decide a refund", ["a-overview", "a-refunds", "a-decide", "a-waiting"]], ["Admin · payouts", ["a-overview", "a-payouts"]], ["Traveller · book and pay later", ["t-listing", "t-checkout-live", "t-checkout", "t-confirm"]], ["Traveller · cancel or ask for a refund", ["t-dash", "t-refund"]]];
+window.FLOWS=[["Partner · refund request", ["p-today", "p-talk", "p-messages", "p-refunds", "p-reply", "p-reply-sent", "p-refunds-closed"]], ["Partner · new booking request", ["p-today", "p-bookings", "p-decline", "p-booking"]], ["Partner · cancel an accepted booking (hard to reach)", ["p-booking", "p-help", "p-cancel", "p-cancel-sent"]], ["Partner · money", ["p-today", "p-money", "p-statements", "p-statement-pdf", "p-statement-pdf2", "p-remit", "p-invoice", "p-bank"]], ["Admin · decide a refund", ["a-overview", "a-refunds", "a-decide", "a-waiting"]], ["Admin · payouts", ["a-overview", "a-payouts"]], ["Admin · a booking", ["a-overview", "a-booking", "a-refunds"]], ["Traveller · book and pay later", ["t-listing", "t-checkout-live", "t-checkout", "t-confirm"]], ["Traveller · cancel or ask for a refund", ["t-dash", "t-refund"]]];
