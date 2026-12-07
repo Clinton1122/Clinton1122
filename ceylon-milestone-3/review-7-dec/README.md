@@ -36,3 +36,16 @@ P5.3 and P5.10 show the same "offer another date" step: P5.3 is the desktop pane
 - **What's coming next**: booking value for the next 30, 60 and 90 days, and payouts due in the next 14 days.
 - **VAT payable**: the next IRD filing date and amount, marked "from when we register".
 - **Currencies**: what is held in each currency, what was transferred out, the rate used and the FX gain or loss.
+
+## Akila's follow-up on A1.3, A8 and payment methods (8 Dec)
+
+- **A1.3**: the current month's bar is now solid orange. The striped fill didn't come through in Figma.
+- **A8.1, admin booking page**:
+  - **What Emma booked** lists every line item: the experience plus each add-on. "Base price" is the total of all line items, as on Akila's page. It also shows the payment option (pay now or pay later), the card, the rates at booking (commission, platform fee, VAT) and the listing version.
+  - **Money** is shown in the currency the traveller paid in, plus LKR. The approximate USD at booking sits beside the totals, so admin can explain an amount to the partner.
+  - **Our costs** shows every line even at 0: payment processing, coupon or guest pass, affiliate payout, partner referral share, and our VAT.
+  - **Net margin** shows as a percentage of the base price.
+  - **Partner receives** shows the estimate at booking and the settled amount (pending until the payout).
+  - An **Internal notes** card has been added.
+- **P2.11, partner view with add-ons**: the same line items on the partner's booking page. Lines that don't apply, such as a referral share, are hidden for partners.
+- **Payment methods**: approved, no changes.

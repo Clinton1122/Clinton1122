@@ -41,6 +41,7 @@ z10=z10.replace('id="z10"','id="e3"').replace('data-name="Partner · Money · St
 OUT.append(z10)
 # ---- 09  Admin booking page = partner booking page + admin panels ----
 trip=Bk['trip'].replace('<span class="lockph"><svg class="i s"><use href="#lock"/></svg>Phone number shows Fri 25 Sep, 5:30 AM, 24 hours before the trip</span><span class="link lk">Message Emma</span>','<span>+353 87 123 4521<br>emma.walsh@example.com</span><span class="adm">Partner sees the phone from Fri 25 Sep, 5:30 AM</span>')
+trip=trip.replace('<span>Add-ons</span><b>None</b>','<span>Add-ons</span><b>2, see below</b>').replace('<span>Paid with</span><b>Card, EUR</b>','<span>Paid with</span><b>Card, EUR, pay now</b>')
 trip=trip.replace('Bring the spare head torches. Only you and your guides see this.','Bring the spare head torches. <span class="adm">Partner\'s team note</span>').replace(' · <span class="link" style="display:inline">Change</span>','')
 def r(a,b,c='',cls=''):return f'<div class="mr {cls}"><span>{a}{f"<small>{c}</small>" if c else ""}</span><b>{b}</b></div>'
 RV=r("VAT, the partner's",'15,183.00','€43.08')
@@ -57,6 +58,43 @@ money=f'''<div class="card" style="margin-top:16px"><div style="display:flex;jus
  <div><i></i><b>Accepted by the partner, card charged €306.33</b><span>Mon 7 Sep, 9:31 AM · 17 minutes after the request · Airwallex ref PI_7Q2K…81D</span></div>
  <div><i></i><b>Booked by Emma Walsh, card checked</b><span>Mon 7 Sep, 9:14 AM · web, Dublin · policy Moderate v1</span></div>
 </div></div>'''
+# ---- Akila 8 Dec on A8.1: add-ons as line items, paid-in currency + LKR (≈ USD at booking), every cost line even at 0, net margin %, internal notes ----
+EUR=352.46;USDR=301.25
+items=[('Sigiriya sunrise climb, 2 adults','Experience',84350.00),('Breakfast box × 2','Add-on',6000.00),('Return transfer to Dambulla','Add-on',9000.00)]
+sub=sum(x[2] for x in items);vat=round(sub*.18,2);pf=round(sub*.10,2);tot=sub+vat+pf
+com=round(sub*.10,2);vh=round(vat*.0442,2);rev=pf+com+vh;proc=round(tot*.014,2);net=rev-proc;part=sub+vat-com-vh
+def e(x):return '€'+f'{x/EUR:,.2f}'
+def l(x):return f'{x:,.2f}'
+def u(x):return '≈ US$'+f'{x/USDR:,.2f}'
+def ml(a,v,sub_='',cls='',neg=False,showu=False):
+    sg='−' if neg else ''
+    return f'<tr class="{cls}"><td>{a}{f"<small>{sub_}</small>" if sub_ else ""}</td><td>{sg}{e(v)}</td><td>{sg}{l(v)}</td><td class="usd">{u(v) if showu else ""}</td></tr>'
+li=''.join(f'<div class="li"><span>{n}<small>{k}</small></span><b>{e(v)}<small>LKR {l(v)}</small></b></div>' for n,k,v in items)
+listing=f'''<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>What Emma booked</h3><span class="admt" style="background:#FDF1EA;color:var(--pri)">Experience</span></div>
+<div class="lis">{li}<div class="li tot"><span>Base price, all line items</span><b>{e(sub)}<small>LKR {l(sub)}</small></b></div></div>
+<div class="kvg"><div><span>Payment option</span><b>Pay now</b></div><div><span>Card</span><b>Visa ••4417, EUR</b></div><div><span>Rates at booking</span><b>Commission 10% · platform fee 10% · VAT 18%</b></div><div><span>Listing version</span><b>v4, Moderate policy v1</b></div></div></div>'''
+money=f'''<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Money for this booking</h3><span class="admt">Admin only</span></div>
+<p class="lead">In EUR, the currency Emma paid in, and LKR. Listing priced in USD; EUR converted straight to LKR at checkout (1 EUR = 352.46 LKR, Mon 7 Sep, 9:14 AM). USD is shown beside totals only, as the value at booking.</p>
+<table class="mt"><tr><th></th><th>EUR, paid</th><th>LKR</th><th>USD at booking</th></tr>
+<tr class="sh"><td colspan="4">Emma paid</td></tr>{ml('Base price','sub' and sub,'3 line items, see above')}{ml('VAT collected for the partner, 18%',vat)}{ml('Platform fee, 10%',pf)}{ml('Total paid',tot,'',cls='t',showu=True)}
+<tr class="sh"><td colspan="4">Our revenue</td></tr>{ml('Platform fee, 10%',pf)}{ml('Commission, 10%',com)}{ml('VAT handling fee, 4.42% of VAT',vh)}{ml('Revenue',rev,'',cls='t',showu=True)}
+<tr class="sh"><td colspan="4">Our costs <small>every line shows, even at 0</small></td></tr>{ml('Payment processing, est.',proc,'Airwallex, 1.4%, final when settled',neg=True)}{ml('Coupon or guest pass',0)}{ml('Affiliate payout',0)}{ml('Partner referral share',0,'Starts with the partner referral programme')}{ml('Our VAT',0,'0% today, until we register')}
+<tr class="nm"><td>Net margin <span class="mpill">{net/sub*100:.1f}% of base price</span><small>Revenue minus costs, divided by the base price</small></td><td>{e(net)}</td><td>{l(net)}</td><td class="usd">{u(net)}</td></tr>
+<tr class="sh"><td colspan="4">Arkam Sahdi Tours receives</td></tr>{ml('Base price + VAT',sub+vat)}{ml('Commission',com,neg=True)}{ml('VAT handling fee',vh,neg=True)}
+<tr class="t"><td>Payout, estimate at booking<small>CN-P26-00175 · Tue 29 Sep · settled amount replaces it, with the difference shown</small></td><td>{e(part)}</td><td>{l(part)}</td><td class="usd">{u(part)}</td></tr>
+<tr><td>Settled at payout</td><td></td><td><span class="pend">Pending</span></td><td></td></tr></table></div>
+<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Internal notes</h3><span class="admt">Admin only</span></div>
+<div class="note2"><b>Priya, Tue 22 Sep, 9:02 AM</b>Emma asked support about the pickup change too. Told her Arkam will confirm in Messages.</div>
+<div class="ta5">Add a note for the team…</div><div style="display:flex;justify-content:flex-end;margin-top:10px"><span class="btn sm d">Save note</span></div></div>
+<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Activity</h3><span class="admt">Admin only</span></div>
+<div class="act">
+ <div><i></i><b>Pickup change asked by Emma</b><span>Tue 22 Sep, 7:18 AM · in Messages, partner hasn't replied</span></div>
+ <div><i></i><b>Guide and vehicle set: Nuwan Perera, CAB-4521</b><span>Fri 18 Sep, 4:02 PM · by Arkam</span></div>
+ <div><i></i><b>Accepted by the partner, card charged {e(tot)}</b><span>Mon 7 Sep, 9:31 AM · 17 minutes after the request · Airwallex ref PI_7Q2K…81D</span></div>
+ <div><i></i><b>Booked by Emma Walsh, card checked</b><span>Mon 7 Sep, 9:14 AM · web, Dublin · policy Moderate v1</span></div>
+</div></div>'''
+money=listing+money
+
 side=f'''<div class="zside">
  <div class="zbox"><h3>Partner</h3><b>Arkam Sahdi Tours</b><small class="sm2">P-00418 · Sigiriya · since May 2026</small>
   <div class="kv"><span>Phone</span><b>+94 77 412 9930</b></div><div class="kv"><span>Cancellations after accepting</span><b>1.2%</b></div><div class="kv"><span>Refund requests, 90 days</span><b>6</b></div><div class="kv"><span>Reply time</span><b>48 min</b></div>
@@ -65,7 +103,7 @@ side=f'''<div class="zside">
   <div class="kv"><span>Trips</span><b>3</b></div><div class="kv"><span>Refunds</span><b>None</b></div><div class="kv"><span>Chargebacks</span><b>None</b></div>
   <div class="zrow" style="margin-top:12px"><span class="btn sm" style="flex:1">Message Emma</span><span class="btn sm" style="flex:1">Open traveller</span></div></div>
  <div class="zbox"><h3>Payment</h3>
-  <div class="kv"><span>Processor</span><b>Airwallex</b></div><div class="kv"><span>Payment ref</span><b>PI_7Q2K…81D</b></div><div class="kv"><span>Card</span><b>Visa ••4417, EUR</b></div><div class="kv"><span>Refunds</span><b>None yet</b></div><div class="kv"><span>Invoices</span><b class="link">Receipt · Partner invoice</b></div></div>
+  <div class="kv"><span>Processor</span><b>Airwallex</b></div><div class="kv"><span>Payment ref</span><b>PI_7Q2K…81D</b></div><div class="kv"><span>Card</span><b>Visa ••4417, EUR</b></div><div class="kv"><span>Paid</span><b>€360.80 · Mon 7 Sep</b></div><div class="kv"><span>Refunds</span><b>None yet</b></div><div class="kv"><span>Invoices</span><b class="link">Receipt · Partner invoice</b></div></div>
  <div class="zbox"><h3>Admin actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change date, pickup or guests</span><span class="btn">Refund Emma</span><span class="btn">Add an internal note</span></div>
   <div class="zcanc"><span>Partner can't run it?</span><span class="q3">Cancel for the partner</span></div></div>
 </div>'''
@@ -78,6 +116,15 @@ body=f'''<div class="shell">{side_nav}<div class="mainc">{topb}<div class="px-p"
  <div style="display:flex;gap:10px"><span class="btn"><svg class="i s"><use href="#dl"/></svg>Guest sheet</span><span class="btn"><svg class="i s"><use href="#chat"/></svg>Open the conversation</span></div></div>
  <div class="bg2"><div>{trip}{pol}{money}</div>{side}</div></div></div></div>'''
 OUT.append(f'<div class="fig-frame screen" id="e4" data-name="A8.1 · Bookings · booking page, admin version of P2.5 · desktop" style="width:1440px;background:var(--page)">{body}</div>\n')
+
+li2=''.join(f'<div class="li"><span>{n}<small>{k}</small></span><b>LKR {l(v)}<small>{e(v)}</small></b></div>' for n,k,v in items)
+OUT.append(f'''<div class="fig-frame" id="e6" data-name="P2.11 · Booking details · with add-ons · partner view · panel" style="width:640px;background:var(--page)"><div class="card" style="margin:0">
+<h3>What Emma booked</h3><p class="lead">Add-ons show as their own lines. Your earnings count every line.</p>
+<div class="lis">{li2}<div class="li tot"><span>Your price, all lines</span><b>LKR {l(sub)}<small>{e(sub)}</small></b></div></div>
+<table class="mt" style="margin-top:16px"><tr><th></th><th>LKR</th><th>EUR, Emma paid</th></tr>
+<tr><td>Your price</td><td>{l(sub)}</td><td>{e(sub)}</td></tr><tr><td>VAT, you pay this to the IRD</td><td>+{l(vat)}</td><td>+{e(vat)}</td></tr><tr><td>Commission</td><td>−{l(com)}</td><td>−{e(com)}</td></tr><tr><td>VAT handling fee</td><td>−{l(vh)}</td><td>−{e(vh)}</td></tr>
+<tr class="t"><td>You receive, estimate</td><td>{l(part)}</td><td>{e(part)}</td></tr></table>
+<p class="fn2" style="padding:10px 0 0;font-size:12.5px;color:var(--mut)">Lines that don't apply to this booking, such as a referral share, are hidden for partners. Admin sees every line.</p></div></div>''')
 # ---- WhatsApp: price lines by pricing type ----
 def box(title,sub,lines,price,fee,vat,note):
     ln=''.join(f'<div class="pl"><span>{a}</span><b>{b}</b></div>' for a,b in lines)
@@ -95,6 +142,15 @@ OUT.append(f'''<div class="fig-frame doc" id="e5" data-name="T0.2 · Price lines
 <div><h2>What developers need from the listing</h2><p class="sub" style="max-width:none">Pricing type (per person or private group), the age bands with their ages and prices (a price of 0 shows "Free"), the group limit, and the price per extra guest if allowed. Partners see the same lines on the booking page, above "Your price".</p></div></div>
 </div>''')
 CSS6='''<style>
+.lis{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:4px 16px}.li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}.li small{display:block;font-size:12px;color:var(--mut);font-weight:500}.li b{text-align:right;white-space:nowrap}.li.tot{border-bottom:0;border-top:1.5px solid var(--ink);font-weight:800}
+.kvg{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin-top:14px}.kvg span{display:block;font-size:12px;color:var(--mut);font-weight:700}.kvg b{font-size:14px}
+table.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px;font-variant-numeric:tabular-nums}table.mt th{text-align:right;font-size:12px;color:var(--mut);padding:6px 0 8px 10px;border-bottom:1px solid var(--line)}table.mt td{text-align:right;padding:7px 0 7px 10px;color:var(--body);border-bottom:1px dashed var(--line)}table.mt td:first-child{text-align:left;padding-left:0}table.mt td small{display:block;font-size:11.5px;color:var(--mut)}
+table.mt tr.sh td{font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--pri);padding-top:16px;border-bottom:0}table.mt tr.sh td small{display:inline;text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
+table.mt tr.t td{font-weight:800;color:var(--ink);border-top:1.5px solid var(--ink);border-bottom:0}table.mt td.usd{color:var(--mut);font-size:12.5px;font-weight:600}
+table.mt tr.nm td{background:#EEF7F1;font-weight:800;color:#14532D;padding:12px 10px;border:0}table.mt tr.nm td:first-child{padding-left:12px;border-radius:10px 0 0 10px}table.mt tr.nm td:last-child{border-radius:0 10px 10px 0;padding-right:12px}
+.mpill{display:inline-block;margin-left:8px;font-size:12px;background:#fff;border:1px solid #CBE6D5;border-radius:999px;padding:2px 9px;color:#14532D}
+.pend{font-size:12px;font-weight:800;color:#B45309;background:#FFF7ED;padding:3px 9px;border-radius:999px}
+.note2{background:var(--page);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--body);margin-top:10px}.note2 b{display:block;font-size:12.5px;color:var(--ink)}.ta5{margin-top:10px;border:1px solid var(--inp);border-radius:12px;padding:12px 14px;min-height:60px;font-size:14px;color:var(--mut)}
 .lend{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;background:#fff}
 .lend b{display:block;font-size:15px}.lend span{font-size:13.5px;color:var(--mut)}
 .lpg{margin-top:12px;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}.lpg b{color:var(--ink)}
