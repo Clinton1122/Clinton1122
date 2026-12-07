@@ -24,10 +24,11 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | 00 | Start here: the whole cancellation flow and every notes board |
 | T0 | Traveller · booking box with platform fee & VAT inside the total, tap to see the breakdown, exact pay-later date (3 Dec). The same change is on every listing frame on the Milestone 2 page. T0.2: price lines for each pricing type (6 Dec). |
 | T1 | Traveller · listing, the policy as dates |
-| T2 | Traveller · checkout and confirmation (T2.3 charged once the host accepts) |
+| T2 | Traveller · checkout and confirmation (T2.3 charged once the host accepts; T2.4–T2.8 payment methods: device wallet first, card brand detection) |
 | T3 | Traveller · cancel inside a refund period |
 | T4 | Traveller · request a refund (T4.3 ask here, not your bank) |
 | T5 | Traveller · request tracker, every state |
+| T6 | Traveller · a new date offered by the host (7 Dec) |
 | P1 | Partner · Today, loading, empty, and the phone More sheet (P1.7). All partner desktop screens use the sidebar (decided 4 Dec). |
 | P2 | Partner · Bookings (P2.1: next 7 days, end of list, no Calendar until transport), booking requests, booking page, phone bookings (P2.7), guest sheet (P2.8), contact before/inside 24 h (P2.9) |
 | P3 | Partner · cancelling an accepted booking (hard to reach), cancel a day |
@@ -37,7 +38,8 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | P7 | Partner · Listings with type filter and ⋮ menus, listing form with booking cutoff, type picker (P7.3), actions by status (P7.4) |
 | P8 | Partner · Money: payouts, statements by year (P8.3), bank details, upcoming month (P8.7). Documents in LKR with the VAT box: monthly statement pages 1 and 2 (P8.6), payout remittance (P8.9), commission invoice (P8.10) |
 | P9 | Partner · Account |
-| A1 | Admin · Overview with KPIs (parked) |
+| P10 | Partner · Date changes: offer, tell the other side, answer (7 Dec) |
+| A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
 | A4 | Admin · custom policy approval |
@@ -52,4 +54,4 @@ Every frame name starts with a code: section, then number. Names read: code · s
 
 Removed: a duplicate copy of P8.1 that had been left on the old Partner cancellation page.
 
-Akila's 5 Dec comments and what changed: `review-5-dec/README.md`. His 6 Dec comments: `review-6-dec/README.md`.
+Akila's 5 Dec comments and what changed: `review-5-dec/README.md`. His 6 Dec comments: `review-6-dec/README.md`. 7 Dec (date changes, payment methods, Finance): `review-7-dec/README.md`.

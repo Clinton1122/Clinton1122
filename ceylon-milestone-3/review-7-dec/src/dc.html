@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Date changes and payment</title><!--V2CSS--><!--PCSS--><style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
+.zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
+.zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
+.zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+.zneed.hot{border:2px solid var(--pri);padding:19px 21px;background:#fff}
+.zneed .k2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--pri-t)}
+.zneed h3{font-size:18px;font-weight:800;margin-top:6px}
+.zneed p{font-size:14px;color:var(--body);margin-top:4px;line-height:1.5}
+.zneed q{display:block;font-size:15px;color:var(--ink);margin-top:8px;quotes:"“" "”";line-height:1.5}
+.zneed .clk{text-align:right}
+.zneed .clk b{display:block;font-family:var(--h);font-size:30px;letter-spacing:-.6px;color:var(--bad);line-height:1}
+.zneed .clk small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 12px}
+.ztl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 22px}
+.ztl .row{display:grid;grid-template-columns:96px 64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ztl .row:last-child{border-bottom:0}
+.ztl .tm{font-family:var(--h);font-size:22px;font-weight:700;letter-spacing:-.3px}
+.ztl .tm small{display:block;font-family:var(--t);font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0}
+.ztl img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ztl b{display:block;font-size:15.5px}
+.ztl .sub2{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.ztl .row.past{opacity:.55}
+.zp{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.zp.neu{background:var(--neu-bg);color:var(--neu)}.zp.info{background:var(--info-bg);color:var(--info)}.zp.ok{background:var(--ok-bg);color:var(--ok)}.zp.warn{background:var(--warn-bg);color:var(--warn)}.zp.bad{background:var(--bad-bg);color:var(--bad)}.zp.act{background:var(--pri);color:#fff}
+.zside{display:flex;flex-direction:column;gap:14px}
+.zbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.zbox h3{font-size:15px;font-weight:800}
+.zbox .big2{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.6px;margin-top:6px}
+.zbox p{font-size:13.5px;color:var(--body);line-height:1.5;margin-top:6px}
+.zbox .kv{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--line);color:var(--body)}
+.zbox .kv b{color:var(--ink)}
+.zwx{background:var(--info-bg);border:0}
+.zwx h3{color:var(--info);display:flex;gap:8px;align-items:center}
+.zfil{display:flex;gap:8px;align-items:center;margin-top:24px}
+.zchip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:13.5px;font-weight:700;color:var(--body)}
+.zchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.zsearch{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:300px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;color:var(--mut)}
+.zday{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+.zday b{font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zday span{font-size:13.5px;color:var(--mut);font-weight:600}
+.zreq{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 20px 8px;margin-top:22px}
+.zreqh{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.zreqh b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zreqh span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.zrq{display:grid;grid-template-columns:56px 1fr 140px 130px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.zrq:last-child{border-bottom:0}
+.zrq img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zrq b{display:block;font-size:15px}
+.zrq small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrq .amt{text-align:right;font-weight:800;font-size:15px}
+.zrq .amt small{font-weight:600}
+.zct{text-align:right}.zct b{font-family:var(--h);font-size:20px;color:var(--bad)}
+.zacts{display:flex;gap:8px}
+.zcanc{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.zcanc .q3{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tcf{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#FFF1A8;color:#5C4A00;font-size:11.5px;font-weight:800;margin-left:6px;white-space:nowrap}
+.zbr{display:grid;grid-template-columns:84px 56px 1.4fr 1fr 150px 130px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:8px}
+.zbr .tm{font-family:var(--h);font-size:19px;font-weight:700}
+.zbr img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zbr b{display:block;font-size:15px}
+.zbr small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zbr .amt{text-align:right;font-weight:800;font-size:15px}
+.zbr .amt small{font-weight:600}
+.zcrumb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--body)}
+.zcrumb svg{transform:rotate(180deg)}
+.zhero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:14px}
+.zhero h1{font-family:var(--h);font-size:34px;letter-spacing:-.6px;line-height:1.1}
+.zhero p{font-size:15px;color:var(--mut);margin-top:6px}
+.zhero p b{color:var(--ink)}
+.zbg{display:grid;grid-template-columns:1fr 400px;gap:28px;margin-top:24px;align-items:start}
+.zfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.zfacts div{padding:16px 18px;border-left:1px solid var(--line)}
+.zfacts div:first-child{border-left:0}
+.zfacts small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.zfacts b{display:block;font-size:16px;margin-top:4px}
+.zfacts span{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.ztrack{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:30px}
+.ztrack i{display:block;height:6px;border-radius:3px}
+.ztrack b{display:block;font-size:13px;margin-top:8px}
+.ztrack small{display:block;font-size:12px;color:var(--mut)}
+.zmk{position:absolute;top:-26px;transform:translateX(-50%);height:22px;padding:0 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.zwho{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center}
+.zav{width:52px;height:52px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:16px}
+.zwho b{display:block;font-size:16px}.zwho small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.zquiet{margin-top:40px;padding:22px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut)}
+.zquiet b{color:var(--body);font-weight:700}
+.zquiet .q2{color:var(--body);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zalt{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:10px}
+.zalt .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--pri-t);display:grid;place-items:center}
+.zalt b{display:block;font-size:16px}
+.zalt small{display:block;font-size:13.5px;color:var(--body);margin-top:3px;line-height:1.45}
+.zlast{margin-top:28px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--body)}
+.zlast b{color:var(--ink)}
+.zform{max-width:760px}
+.zf{margin-top:22px}
+.zf label{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.zf label span{font-weight:500;color:var(--mut)}
+.zf .h{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.zsel{height:48px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}
+.zin{height:52px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:700;letter-spacing:.6px}
+.zin.ok{border:2px solid var(--ok)}
+.zta{border:1px solid var(--inp);border-radius:12px;background:#fff;padding:12px 14px;font-size:14.5px;line-height:1.55;min-height:96px;color:var(--ink)}
+.zcons{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zcons .t2{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800}
+.zcons ul{list-style:none;padding:8px 22px 14px}
+.zcons li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--body)}
+.zcons li:last-child{border-bottom:0}
+.zcons li b{color:var(--ink)}
+.zchk{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14px;line-height:1.5;color:var(--body)}
+.zchk i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.zbar{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.zlist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.zl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zl img{width:100%;height:170px;object-fit:cover;display:block}
+.zl .b2{padding:16px 18px 18px}
+.zl b{display:block;font-size:16px;line-height:1.3;margin-top:8px}
+.zl small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.zl .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--body)}
+.zl .meta b{display:inline;font-size:13.5px;margin:0}
+.zl.draft{border-style:dashed}
+.zprog{height:6px;border-radius:3px;background:var(--tray);margin-top:12px;overflow:hidden}
+.zprog i{display:block;height:100%;background:var(--ink)}
+.zmsg{display:grid;grid-template-columns:340px 1fr 320px;height:760px;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zinbox{border-right:1px solid var(--line)}
+.zinbox .it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.zinbox .it.on{background:var(--page);box-shadow:inset 3px 0 0 var(--pri)}
+.zinbox .av2{width:40px;height:40px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:13px}
+.zinbox .av2.cn{background:var(--tint);color:var(--pri-t)}
+.zinbox b{display:block;font-size:14.5px}
+.zinbox small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.zinbox p{font-size:13px;color:var(--body);margin-top:4px;line-height:1.4}
+.zinbox .tm3{font-size:12px;color:var(--mut);font-weight:700;text-align:right}
+.zinbox .tm3 em{display:block;margin-top:6px;margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.zthr{display:flex;flex-direction:column}
+.zthr .th2{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.zthr .th2 b{font-size:16px}
+.zthr .th2 small{display:block;font-size:12.5px;color:var(--mut)}
+.zbub{flex:1;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--page)}
+.zb{max-width:420px;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line)}
+.zb.me2{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}
+.zb small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}
+.zb.me2 small{color:rgba(255,255,255,.7)}
+.zsys{align-self:center;font-size:12.5px;color:var(--mut);font-weight:700}
+.zcomp{border-top:1px solid var(--line);padding:14px 18px}
+.zqr{display:flex;gap:8px;flex-wrap:wrap}
+.zqr span{height:32px;padding:0 12px;border-radius:999px;background:var(--page);border:1px solid var(--line);font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--body)}
+.zbox2{display:flex;gap:10px;margin-top:10px;align-items:flex-end}
+.zbox2 .ta3{flex:1;min-height:52px;border:1px solid var(--inp);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink)}
+.zctx{border-left:1px solid var(--line);padding:18px 20px;background:#FBFAF8}
+.zctx img{width:100%;height:130px;border-radius:14px;object-fit:cover}
+.zctx b{display:block;font-size:15px;margin-top:12px}
+.zctx small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.zctx .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--body);margin-top:6px}
+.zctx .kv b{display:inline;font-size:13.5px;margin:0}
+.zst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:28px;align-items:start}
+.zsm{display:grid;grid-template-columns:150px minmax(0,1fr) 110px 130px 96px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
+.zsm b{color:var(--ink);font-size:15px}
+.zsm .n2{text-align:right;color:var(--ink);font-weight:700}
+.zsm small{display:block;font-size:12.5px;color:var(--mut)}
+.zsm small.vt{color:var(--warn);font-weight:700;margin-top:2px}.zsm small.vt b{font-size:12.5px;color:var(--warn)}
+.zbank{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
+.zbank .bi{width:56px;height:56px;border-radius:14px;background:var(--neu-bg);display:grid;place-items:center}
+.zacc{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:28px;align-items:start}
+.zsub{display:flex;flex-direction:column;gap:2px}
+.zsub span{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body)}
+.zsub span.on{background:#fff;color:var(--ink);font-weight:800;border:1px solid var(--line)}
+.zsec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.zsec+.zsec{margin-top:16px}
+.zsec h2{font-size:18px;font-weight:800}
+.zsec .lead{font-size:14px;color:var(--mut);margin-top:4px}
+.zfg{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
+.zfg label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.zfg .v2{height:46px;border:1px solid var(--inp);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:14.5px;background:#fff}
+.zfg .v2.ro{background:var(--page);color:var(--body)}
+.ztbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ztbl th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ztbl td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body)}
+.ztbl td b{color:var(--ink)}
+.ztog{width:40px;height:24px;border-radius:999px;background:var(--ok);position:relative;display:inline-block;vertical-align:middle}
+.ztog::after{content:none}
+.ztog i{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.ztog.off{background:var(--inp)}.ztog.off i{right:auto;left:3px}
+.zmsgh{display:grid;grid-template-columns:1fr 80px 80px;gap:10px;font-size:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.zmsgh b{display:block}.zmsgh small{display:block;font-size:12.5px;color:var(--mut)}
+.zmsgh .c{text-align:center}
+.zph{padding:16px;flex:1;overflow:hidden}
+.zph .hi{font-family:var(--h);font-size:26px;font-weight:700;letter-spacing:-.4px}
+.zph .hi2{font-size:14.5px;color:var(--body);margin-top:4px}
+.zpn{background:#fff;border:2px solid var(--pri);border-radius:18px;padding:14px 16px;margin-top:14px}
+.zpn .k2{font-size:12px;font-weight:800;color:var(--pri-t)}
+.zpn b{display:block;font-size:16px;margin-top:4px}
+.zpn .r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.zpn .r2 strong{font-family:var(--h);font-size:22px;color:var(--bad)}
+.zpn2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.zpn2 .k2{font-size:12px;font-weight:800;color:var(--mut)}
+.zpn2 b{display:block;font-size:15px;margin-top:4px}
+.zpn2 p{font-size:13.5px;color:var(--body);margin-top:4px}
+.zpt{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.zpt .tm{font-family:var(--h);font-size:17px;font-weight:700}
+.zpt b{display:block;font-size:14.5px}.zpt small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+</style><style>
+.pnf{background:var(--page);padding:0}
+.pn{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px 24px;margin:0;display:flex;flex-direction:column;gap:12px}
+.ph2{display:flex;align-items:center;gap:12px;font-size:17px}.ph2 b{font-size:18px}.bk2{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;color:var(--mut)}
+.stp{display:flex;gap:8px}.stp span{flex:1;font-size:12.5px;font-weight:800;color:var(--mut);padding-top:8px;border-top:3px solid var(--line)}.stp span.on{color:var(--ink);border-color:var(--pri)}.stp span.done{color:var(--ok);border-color:var(--ok)}
+.h3{font-size:19px;font-weight:800;margin-top:6px}.p2{font-size:14px;color:var(--body);line-height:1.5}
+.lb3{display:block;font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--body)}.chips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ta4{border:1px solid var(--inp);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink);min-height:84px}
+.acts2{display:flex;gap:10px;align-items:center;justify-content:center}.link2{font-size:14px;font-weight:700;text-decoration:underline;color:var(--ink)}
+.was{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.was span{color:var(--mut)}.was b{text-align:right}
+.dts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dts div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.dts div.on{border:2px solid var(--ink);padding:9px 11px}.dts b{display:block;font-size:14px}.dts span{font-size:12px;color:var(--mut)}.dts .add{display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);border-style:dashed}
+.inf2{background:var(--page);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--body);line-height:1.5}.inf2 b{color:var(--ink)}
+.sth{font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+.bst{display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:14px;padding:14px 16px;border:1px solid}.bst b{display:block;font-size:14.5px}.bst span{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.bst.wait{background:#EFF5FF;border-color:#C9DBF7}.bst.ok{background:#EEF7F1;border-color:#CBE6D5}.bst.no{background:#FAF7F2;border-color:var(--line)}
+.clk2{display:flex;align-items:baseline;gap:10px}.clk2 b{font-family:var(--h);font-size:28px;color:var(--bad)}.clk2 span{font-size:13px;color:var(--mut)}
+.ok2{font-style:normal;font-size:12px;color:var(--ok);margin-left:6px}
+.quote{background:var(--page);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--body);font-style:italic;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:8px}.opts div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.opts div.on{border:2px solid var(--ink);padding:11px 13px}.opts b{display:block;font-size:14.5px}.opts span{font-size:13px;color:var(--mut)}
+.fn{font-size:12.5px;color:var(--mut);line-height:1.5;text-align:center}
+.mail{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.mail .mh2{font-size:12px;color:var(--mut)}.mail b{font-size:15px}.mail p{font-size:13.5px;color:var(--body);line-height:1.5}
+.wa{background:#DCF8C6;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:#111;max-width:440px}
+.sysc{display:flex;align-items:center;gap:12px;border:1px dashed var(--inp);border-radius:12px;padding:10px 14px;background:#FCFBF9}.sysc .ic{font-size:20px}.sysc div{flex:1}.sysc b{display:block;font-size:14px}.sysc span{font-size:12.5px;color:var(--mut)}
+.em{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 32px}.emh svg{height:26px;width:auto}.em h2{font-family:var(--h);font-size:24px;margin-top:18px}.em>p{font-size:15px;color:var(--body);margin-top:8px;line-height:1.55}.emc{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:4px 14px}.emc .was:last-child{border:0}.em .quote{margin-top:12px}.em .fn{margin-top:14px}
+.tvp{background:#F7F7F8!important}.tvh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);font-size:16px}
+.tvb{padding:14px 16px;display:flex;flex-direction:column;gap:8px}.tvimg img{width:100%;height:120px;object-fit:cover;border-radius:14px;display:block}
+.tvt{font-size:18px;font-family:var(--h)}.tvs{font-size:13px;color:var(--mut);margin-top:-6px}
+.ofr{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;margin:4px 0}
+.dopt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}.dopt.on{border:2px solid var(--pri);background:#FDF1EA}.dopt b{font-size:14.5px}.dopt span{font-size:12.5px;color:var(--mut)}
+.tvb .kv{background:#fff;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;font-size:13.5px}.tvb .kv span{color:var(--mut)}.tvb .kv s{color:var(--mut);font-weight:500;margin-left:6px}
+.okb{background:#EEF7F1;border:1px solid #CBE6D5;border-radius:14px;padding:12px 14px}.okb b{display:block;color:var(--ok);font-size:15px}.okb span{font-size:13px;color:var(--body)}
+.dct{width:100%;border-collapse:collapse;margin-top:36px;font-size:14px}.dct th{text-align:left;font-size:12.5px;color:var(--mut);padding:10px 12px;border-bottom:1.5px solid var(--ink)}.dct td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body);line-height:1.5}.dct td b{display:block;color:var(--ink)}.dct td small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+.pay{background:#fff;border:1px solid #E8E8EB;border-radius:24px;padding:24px 26px}.pyh{display:flex;align-items:center;gap:14px}.pyh b{font-size:22px;color:#18181B}.n4{width:32px;height:32px;border-radius:50%;background:#18181B;color:#fff;display:grid;place-items:center;font-weight:800}
+.sec{font-weight:500;font-size:13.5px;color:#71717A;margin:14px 0 12px 46px}.pbox{margin-left:46px;border:1px solid #E8E8EB;border-radius:16px;overflow:hidden}
+.pmr2{display:flex;align-items:center;gap:14px;padding:16px 18px;font-size:15px;color:#18181B}.pmr2+.pmr2,.cbox2+.pmr2,.pmr2+.cn2+.pmr2,.pmr2+.cbox2{border-top:1px solid #E8E8EB}
+.rad2{width:20px;height:20px;border-radius:50%;border:1.5px solid #A1A1AA;flex:none}.rad2.on{border:6px solid #F15623}
+.pml2 b{display:block}.pml2 small{font-size:12.5px;color:#71717A}.lp{display:inline-flex;gap:4px;align-items:center}.lp .pmk{height:24px;width:auto;display:block}.lp .dimm{opacity:.22}.more{font-size:12.5px;font-weight:700;color:#71717A;white-space:nowrap}
+.cbox2{padding:4px 18px 16px 52px}.cfm{border:1px solid #D4D4D8;border-radius:12px;overflow:hidden}.cfm .cnum{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:15px;color:#A1A1AA;border-bottom:1px solid #D4D4D8}.cfm .cnum.fill{color:#18181B;border:2px solid #18181B;border-radius:12px 12px 0 0}.cfm .cnum .pmk{height:22px;width:auto;display:block}
+.cfm .crow{display:grid;grid-template-columns:1fr 1fr}.cfm .crow span{padding:12px 14px;font-size:15px;color:#A1A1AA}.cfm .crow span+span{border-left:1px solid #D4D4D8}
+.cn2{font-size:13px;color:#71717A;margin-top:10px;line-height:1.5}
+.agr{display:flex;gap:10px;margin:16px 0 0 46px;font-size:13px;color:#3F3F46;line-height:1.5}.cbk{width:18px;height:18px;border:1.5px solid #A1A1AA;border-radius:4px;flex:none;margin-top:2px}
+.pay .btn.p{margin-left:46px;width:calc(100% - 46px)!important}
+</style></head><body><!--SPRITE--><div class="fig-frame doc" id="n0" data-name="P10.0 · Date changes · who is told, how, and what happens next" style="width:1440px">
+<div class="k">Date changes · answer to Akila, 7 Dec</div><h1 style="font-size:40px">Every date change: who starts it, who is told, and what happens next</h1>
+<p class="lede">A date change is always an offer the other side accepts or declines. Nothing moves until they accept. Every offer appears in three places: an email, a card on the booking with Accept and Decline, and a line in the Messages thread so the conversation keeps the history.</p>
+<table class="dct"><tr><th>Who starts it</th><th>Who is told</th><th>How they hear</th><th>Reply by</th><th>If they accept</th><th>If they decline or don't reply</th></tr><tr><td><b>Traveller asks to move the date</b><small>Traveller dashboard, "Change date" (dashboard redesign, section 05). Offered before "Cancel", before or after the free cancellation period.</small></td><td>Partner</td><td>Today, "Needs you" card with a countdown · Bookings badge · email and WhatsApp · a line in the Messages thread</td><td>24 hours, or 12 hours before the trip if that comes first</td><td>The booking moves. Both get a confirmation email. The payout moves with the trip date.</td><td>The booking stays on its date. The traveller is told and can still cancel under the policy.</td></tr><tr><td><b>Partner offers a date in reply to a refund request</b><small>Refunds, reply panel "Offer another date" (P5.3 desktop, P5.10 phone)</small></td><td>Traveller</td><td>Email · offer card on the request tracker (T5.2) · a line in the Messages thread</td><td>The time shown on the offer: 24 hours, or before the trip if sooner</td><td>The booking moves and the refund request closes.</td><td>Our team decides the refund, as today.</td></tr><tr><td><b>Partner offers a date on the booking page</b><small>Booking page, "Offer Emma another date" (P2.5, P2.10). Opens "Talk to the traveller first" (P10.1), then the dates (P10.2).</small></td><td>Traveller</td><td>Email (T6.1) · offer card at the top of the booking (T6.2) · a line in the Messages thread</td><td>48 hours, or 24 hours before the trip if sooner</td><td>The booking moves (T6.3). Both get a confirmation email.</td><td>The booking stays on its date. If the partner really can't run it, they use "Can't run this booking?", our team takes over and the traveller gets a full refund.</td></tr></table>
+<div class="c2" style="margin-top:40px;gap:48px"><div><h2>Talk first</h2><p class="sub" style="max-width:none">When the partner starts a date change from the booking page, the first step asks them to message the traveller before sending dates (P10.1), the same as "talk to the traveller first" for refunds. Travellers shouldn't be surprised by an offer.</p></div>
+<div><h2>Same price, no fee</h2><p class="sub" style="max-width:none">Moving a date never changes the price or adds a fee, for either side. Up to 3 dates per offer. The partner can withdraw an offer until it's answered. One open offer per booking at a time.</p></div></div>
+</div><div class="fig-frame pnf" id="n1" data-name="P10.1 · Offer another date · from the booking page · talk to Emma first" style="width:504px"><div class="pn">
+<div class="ph2"><span class="bk2">✕</span><b>Offer Emma another date</b></div>
+<div class="stp"><span class="on">1 Talk to Emma</span><span>2 Choose dates</span></div>
+<h3 class="h3">Have you talked to Emma about this?</h3>
+<p class="p2">Travellers accept a new date far more often when they hear why first. Send a quick message, then choose the dates once you've agreed what works.</p>
+<div class="rsn"><span class="lb3">Why does the date need to move?</span><div class="chips"><span class="on">Weather</span><span>Guide or driver unwell</span><span>Vehicle problem</span><span>Road or site closed</span><span>Other</span></div></div>
+<div class="msgd"><span class="lb3">Message to Emma</span><div class="ta4">Hi Emma, heavy rain is forecast for Saturday morning, so the sunrise won't be visible from the rock. Could we move your climb to Sunday 27 or Monday 28 Sep, same time? Let me know what suits you.</div></div>
+<div class="acts2"><span class="btn p" style="flex:1">Send message to Emma</span></div>
+<div class="acts2"><span class="link2">We've already talked, choose dates</span></div>
+</div></div>
+<div class="fig-frame pnf" id="n2" data-name="P10.2 · Offer another date · choose up to 3 dates and send" style="width:504px"><div class="pn">
+<div class="ph2"><span class="bk2">←</span><b>Offer Emma another date</b></div>
+<div class="stp"><span class="done">1 Talk to Emma ✓</span><span class="on">2 Choose dates</span></div>
+<div class="was"><span>Booked for</span><b>Sat 26 Sep, 5:30 AM · 2 adults</b></div>
+<span class="lb3" style="margin-top:16px">Dates to offer, up to 3</span>
+<div class="dts"><div class="on"><b>Sun 27 Sep</b><span>5:30 AM · 4 seats left</span></div><div class="on"><b>Mon 28 Sep</b><span>5:30 AM · 6 seats left</span></div><div class="add">+ Add a date</div></div>
+<div class="rsn"><span class="lb3">Reason</span><div class="chips"><span class="on">Weather</span></div></div>
+<div class="msgd"><span class="lb3">Note to Emma, shown with the offer</span><div class="ta4">As we discussed, Sunday or Monday should be clear. Same pickup and time.</div></div>
+<div class="inf2"><b>Emma has until Thu 24 Sep, 10:20 AM to answer.</b> Same price, no fee for either of you. If she says no or doesn't answer, the booking stays on Saturday.</div>
+<div class="acts2"><span class="btn" >Back</span><span class="btn p" style="flex:1">Send the offer to Emma</span></div>
+</div></div>
+<div class="fig-frame pnf" id="n3" data-name="P10.3 · Booking page · date change banner, every state" style="width:620px"><div class="pn">
+<span class="lb3">Shown at the top of the partner's booking page (P2.5) and in the Today list</span>
+<div class="sth">Waiting</div><div class="bst wait"><div><b>New date offered · waiting for Emma</b><span>You offered Sun 27 or Mon 28 Sep. Emma answers by Thu 24 Sep, 10:20 AM.</span></div><span class="btn sm">Withdraw offer</span></div>
+<div class="sth">Accepted</div><div class="bst ok"><div><b>Emma accepted Sun 27 Sep, 5:30 AM</b><span>The booking has moved. Your guide, vehicle and payout moved with it. We emailed you both.</span></div><span class="btn sm">View booking</span></div>
+<div class="sth">Declined</div><div class="bst no"><div><b>Emma said no to the new dates</b><span>"We fly out on Sunday, so Saturday is our only day." The booking stays on Sat 26 Sep.</span></div><span class="btn sm">Message Emma</span></div>
+<div class="sth">No answer</div><div class="bst no"><div><b>Emma didn't answer in time</b><span>The booking stays on Sat 26 Sep. If you really can't run it, use "Can't run this booking?" and our team takes over.</span></div><span class="btn sm">Get help</span></div>
+</div></div>
+<div class="fig-frame pnf" id="n4" data-name="P10.4 · Traveller asked to change the date · partner answers" style="width:504px"><div class="pn">
+<div class="ph2"><span class="bk2">✕</span><b>Hiro asked to change the date</b></div>
+<div class="clk2"><b>18 h 40 m</b><span>to answer, by 5:00 AM Wed 23 Sep</span></div>
+<div class="was"><span>Booked for</span><b>Wed 23 Sep, 5:30 AM · Sigiriya sunrise climb · 2 adults</b></div>
+<div class="was"><span>Hiro would like</span><b>Fri 25 Sep, 5:30 AM <em class="ok2">3 seats left</em></b></div>
+<div class="quote">"Our train from Kandy is delayed by a day. Could we come on Friday instead? Sorry for the trouble!"</div>
+<div class="opts">
+ <div class="on"><b>Accept Fri 25 Sep</b><span>The booking moves. Hiro gets a confirmation email.</span></div>
+ <div><b>Suggest another date</b><span>Pick up to 3 dates. Hiro accepts or declines.</span></div>
+ <div><b>Can't move it</b><span>The booking stays on Wed 23 Sep. Tell Hiro why. It doesn't affect your ranking.</span></div>
+</div>
+<div class="acts2"><span class="btn">Message Hiro</span><span class="btn p" style="flex:1">Accept Fri 25 Sep</span></div>
+<p class="fn">If you don't answer in time, the booking stays on its date and Hiro can still cancel under your policy.</p>
+</div></div>
+<div class="fig-frame pnf" id="n5" data-name="P10.5 · How the partner hears · email, WhatsApp and the Messages thread" style="width:620px"><div class="pn">
+<div class="sth" style="margin-top:0">Email</div>
+<div class="mail"><span class="mh2">From Ceylon Nooks · to Arkam Sahdi Tours</span><b>Hiro Sato asked to move Wed 23 Sep to Fri 25 Sep</b><p>Sigiriya sunrise climb · 2 adults · CNE71229913. Please answer by 5:00 AM on Wed 23 Sep. If you don't, the booking stays on its date.</p><span class="btn sm p">Answer in your dashboard</span></div>
+<div class="sth">WhatsApp</div>
+<div class="wa">Ceylon Nooks: Hiro Sato asked to move his Sigiriya sunrise climb from Wed 23 Sep to Fri 25 Sep. Answer by 5:00 AM Wed 23 Sep: ceylonnooks.com/p/b/CNE71229913</div>
+<div class="sth">Messages thread (both sides see it)</div>
+<div class="sysc"><span class="ic">📅</span><div><b>Hiro asked to move the date to Fri 25 Sep</b><span>Tue 22 Sep, 10:20 AM · waiting for Arkam</span></div><span class="btn sm">Answer</span></div>
+<div class="sysc"><span class="ic">📅</span><div><b>Arkam offered Sun 27 or Mon 28 Sep</b><span>To Emma Walsh · accepted Sun 27 Sep, Tue 22 Sep 6:14 PM</span></div></div>
+<p class="fn">Partners also see it on Today under "Needs you", with the countdown, and as a badge on Bookings.</p>
+</div></div>
+<div class="fig-frame pnf" id="t1" data-name="T6.1 · Email to the traveller · the host offered a new date" style="width:640px"><div class="em">
+<div class="emh"><!--LOGO--></div>
+<h2>Arkam Sahdi Tours offered a new date</h2>
+<p>Hi Emma, heavy rain is forecast for Saturday morning, so Arkam would like to move your Sigiriya sunrise climb.</p>
+<div class="emc"><div class="was"><span>Booked for</span><b>Sat 26 Sep, 5:30 AM</b></div><div class="was"><span>Offered</span><b>Sun 27 Sep or Mon 28 Sep, 5:30 AM</b></div><div class="was"><span>Price</span><b>Same, no fee</b></div></div>
+<div class="quote">"As we discussed, Sunday or Monday should be clear. Same pickup and time." · Arkam</div>
+<span class="btn p" style="width:100%;margin-top:18px">Choose a date or say no</span>
+<p class="fn" style="text-align:left">Please answer by Thu 24 Sep, 10:20 AM (Sri Lanka time). If you say no or don't answer, your booking stays on Saturday as planned. Questions? Reply to Arkam in your Ceylon Nooks messages.</p>
+</div></div><div class="fig-frame phone tvp" id="t2" data-name="T6.2 · Traveller dashboard · booking with a new date offered · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="tvh"><span>←</span><b>Your booking</b><span></span></div><div class="tvb">
+<div class="tvimg"><img src="@img:sigiriya:600" alt=""></div>
+<b class="tvt">Sigiriya sunrise climb</b><span class="tvs">with Arkam Sahdi Tours · 2 adults</span>
+<div class="ofr"><span class="lb3">New date offered · answer by Thu 24 Sep, 10:20 AM</span>
+<p class="p2" style="margin-top:4px">Heavy rain is forecast for Sat 26 Sep. Same price, no fee.</p>
+<div class="dopt on"><b>Sun 27 Sep, 5:30 AM</b><span>Same pickup</span></div><div class="dopt"><b>Mon 28 Sep, 5:30 AM</b><span>Same pickup</span></div>
+<span class="btn p" style="width:100%;margin-top:10px">Accept Sun 27 Sep</span>
+<div style="display:flex;gap:8px;margin-top:8px"><span class="btn" style="flex:1">Keep Sat 26 Sep</span><span class="btn" style="flex:1">Message Arkam</span></div></div>
+<div class="kv"><span>Booked for</span><b>Sat 26 Sep, 5:30 AM</b></div><div class="kv"><span>Pickup</span><b>Sigiriya Village Hotel</b></div>
+</div></div>
+<div class="fig-frame phone tvp" id="t3" data-name="T6.3 · Traveller dashboard · new date accepted · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="tvh"><span>←</span><b>Your booking</b><span></span></div><div class="tvb">
+<div class="okb"><b>✓ Your booking moved to Sun 27 Sep</b><span>We've told Arkam and emailed you the new voucher.</span></div>
+<div class="tvimg"><img src="@img:sigiriya:600" alt=""></div>
+<b class="tvt">Sigiriya sunrise climb</b><span class="tvs">with Arkam Sahdi Tours · 2 adults</span>
+<div class="kv"><span>Date</span><b>Sun 27 Sep, 5:30 AM <s>Sat 26 Sep</s></b></div><div class="kv"><span>Pickup</span><b>4:45 AM, Sigiriya Village Hotel</b></div><div class="kv"><span>Price</span><b>Same, nothing to pay</b></div>
+<div class="kv"><span>Free cancellation</span><b>Until Mon 21 Sep</b></div>
+<p class="fn" style="text-align:left;margin-top:12px">Your cancellation policy stays the same, counted from your original booking.</p>
+<span class="btn" style="width:100%;margin-top:10px">Download voucher</span>
+</div></div>
+<div class="fig-frame pnf" id="c1" data-name="T2.4 · Checkout · payment method · Android or Chrome: Google Pay first and chosen" style="width:640px"><div class="pay">
+<div class="pyh"><span class="n4">4</span><b>Payment method</b></div>
+<p class="sec">🔒 All transactions are secure and encrypted.</p>
+<div class="pbox"><div class="pmr2"><span class="rad2 on"></span><b>Google Pay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Google Pay"><rect x=".5" y=".5" width="49" height="23" rx="11.5" fill="#fff" stroke="#DADCE0"/><g transform="translate(7 5) scale(.29)"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></g><text x="22" y="16" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="500" fill="#3C4043">Pay</text></svg></span></div><p class="cn2" style="padding:0 20px 14px 54px">You'll confirm with Google Pay in the next window.</p><div class="pmr2"><span class="rad2"></span><span class="pml2"><b>Credit or debit card</b><small>All major cards accepted</small></span><span class="lp"><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><text x="19" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><circle cx="15.5" cy="12" r="6.5" fill="#EB001B"/><circle cx="22.5" cy="12" r="6.5" fill="#F79E1B"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11z" fill="#FF5F00"/></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="American Express"><rect width="38" height="24" rx="4" fill="#1F72CD"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="900" fill="#fff">AMEX</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></span><span class="more">+ more</span></div><div class="pmr2"><span class="rad2"></span><b>Alipay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Alipay"><rect x=".5" y=".5" width="49" height="23" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#1677FF"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#fff">支</text><text x="22" y="15.8" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#1677FF">Alipay</text></svg></span></div></div>
+<div class="agr"><span class="cbk"></span><span>I agree to the Moderate cancellation policy, the <u>booking terms</u> and the <u>privacy policy</u>, and I authorise Ceylon Nooks to charge USD 251.80 on Mon 19 Oct.</span></div>
+<span class="btn p" style="width:100%;margin-top:14px;height:52px">Reserve now, pay later</span>
+</div></div><div class="fig-frame pnf" id="c2" data-name="T2.5 · Checkout · payment method · iPhone, iPad or Mac: Apple Pay first and chosen" style="width:640px"><div class="pay">
+<div class="pyh"><span class="n4">4</span><b>Payment method</b></div>
+<p class="sec">🔒 All transactions are secure and encrypted.</p>
+<div class="pbox"><div class="pmr2"><span class="rad2 on"></span><b>Apple Pay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Apple Pay"><rect width="50" height="24" rx="5" fill="#000"/><g transform="translate(9 5) scale(.55)" fill="#fff"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></g><text x="22" y="16.5" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#fff">Pay</text></svg></span></div><p class="cn2" style="padding:0 20px 14px 54px">You'll confirm with Face ID or Touch ID.</p><div class="pmr2"><span class="rad2"></span><span class="pml2"><b>Credit or debit card</b><small>All major cards accepted</small></span><span class="lp"><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><text x="19" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><circle cx="15.5" cy="12" r="6.5" fill="#EB001B"/><circle cx="22.5" cy="12" r="6.5" fill="#F79E1B"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11z" fill="#FF5F00"/></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="American Express"><rect width="38" height="24" rx="4" fill="#1F72CD"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="900" fill="#fff">AMEX</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></span><span class="more">+ more</span></div><div class="pmr2"><span class="rad2"></span><b>Alipay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Alipay"><rect x=".5" y=".5" width="49" height="23" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#1677FF"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#fff">支</text><text x="22" y="15.8" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#1677FF">Alipay</text></svg></span></div></div>
+<div class="agr"><span class="cbk"></span><span>I agree to the Moderate cancellation policy, the <u>booking terms</u> and the <u>privacy policy</u>, and I authorise Ceylon Nooks to charge USD 251.80 on Mon 19 Oct.</span></div>
+<span class="btn p" style="width:100%;margin-top:14px;height:52px">Reserve now, pay later</span>
+</div></div><div class="fig-frame pnf" id="c3" data-name="T2.6 · Checkout · card chosen · before the number is typed" style="width:640px"><div class="pay">
+<div class="pyh"><span class="n4">4</span><b>Payment method</b></div>
+<p class="sec">🔒 All transactions are secure and encrypted.</p>
+<div class="pbox"><div class="pmr2"><span class="rad2"></span><b>Google Pay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Google Pay"><rect x=".5" y=".5" width="49" height="23" rx="11.5" fill="#fff" stroke="#DADCE0"/><g transform="translate(7 5) scale(.29)"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></g><text x="22" y="16" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="500" fill="#3C4043">Pay</text></svg></span></div><div class="pmr2"><span class="rad2 on"></span><span class="pml2"><b>Credit or debit card</b><small>All major cards accepted</small></span><span class="lp"><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><text x="19" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><circle cx="15.5" cy="12" r="6.5" fill="#EB001B"/><circle cx="22.5" cy="12" r="6.5" fill="#F79E1B"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11z" fill="#FF5F00"/></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="American Express"><rect width="38" height="24" rx="4" fill="#1F72CD"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="900" fill="#fff">AMEX</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></span><span class="more">+ more</span></div><div class="cbox2"><div class="cfm"><div class="cnum "><span>Card number</span><span class="ic"><svg class="pmk" viewBox="0 0 38 24" aria-label="Card"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#D4D4D8"/><rect x="4" y="7" width="30" height="3" fill="#A1A1AA"/><rect x="6" y="15" width="10" height="2" rx="1" fill="#D4D4D8"/></svg></span></div><div class="crow"><span>MM / YY</span><span>Security code</span></div></div><p class="cn2">Your card is checked today but not charged. We'll email you 3 days before the charge on Mon 19 Oct.</p></div><div class="pmr2"><span class="rad2"></span><b>Alipay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Alipay"><rect x=".5" y=".5" width="49" height="23" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#1677FF"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#fff">支</text><text x="22" y="15.8" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#1677FF">Alipay</text></svg></span></div></div>
+<div class="agr"><span class="cbk"></span><span>I agree to the Moderate cancellation policy, the <u>booking terms</u> and the <u>privacy policy</u>, and I authorise Ceylon Nooks to charge USD 251.80 on Mon 19 Oct.</span></div>
+<span class="btn p" style="width:100%;margin-top:14px;height:52px">Reserve now, pay later</span>
+</div></div><div class="fig-frame pnf" id="c4" data-name="T2.7 · Checkout · card brand detected from the number (Diners Club)" style="width:640px"><div class="pay">
+<div class="pyh"><span class="n4">4</span><b>Payment method</b></div>
+<p class="sec">🔒 All transactions are secure and encrypted.</p>
+<div class="pbox"><div class="pmr2"><span class="rad2"></span><b>Google Pay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Google Pay"><rect x=".5" y=".5" width="49" height="23" rx="11.5" fill="#fff" stroke="#DADCE0"/><g transform="translate(7 5) scale(.29)"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></g><text x="22" y="16" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="500" fill="#3C4043">Pay</text></svg></span></div><div class="pmr2"><span class="rad2 on"></span><span class="pml2"><b>Credit or debit card</b><small>All major cards accepted</small></span><span class="lp"><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><text x="19" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><circle cx="15.5" cy="12" r="6.5" fill="#EB001B"/><circle cx="22.5" cy="12" r="6.5" fill="#F79E1B"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11z" fill="#FF5F00"/></svg></span><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="American Express"><rect width="38" height="24" rx="4" fill="#1F72CD"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="900" fill="#fff">AMEX</text></svg></span><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></span><span class="more">+ more</span></div><div class="cbox2"><div class="cfm"><div class="cnum fill"><span>3600 0700 0001</span><span class="ic"><svg class="pmk" viewBox="0 0 38 24" aria-label="Diners Club"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><circle cx="19" cy="12" r="7.5" fill="none" stroke="#0079BE" stroke-width="2"/><path d="M16.5 7.5v9M21.5 7.5v9" stroke="#0079BE" stroke-width="1.6"/></svg></span></div><div class="crow"><span>MM / YY</span><span>Security code</span></div></div><p class="cn2">Your card is checked today but not charged. We'll email you 3 days before the charge on Mon 19 Oct.</p></div><div class="pmr2"><span class="rad2"></span><b>Alipay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Alipay"><rect x=".5" y=".5" width="49" height="23" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#1677FF"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#fff">支</text><text x="22" y="15.8" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#1677FF">Alipay</text></svg></span></div></div>
+<div class="agr"><span class="cbk"></span><span>I agree to the Moderate cancellation policy, the <u>booking terms</u> and the <u>privacy policy</u>, and I authorise Ceylon Nooks to charge USD 251.80 on Mon 19 Oct.</span></div>
+<span class="btn p" style="width:100%;margin-top:14px;height:52px">Reserve now, pay later</span>
+</div></div><div class="fig-frame pnf" id="c5" data-name="T2.8 · Checkout · card brand detected (UnionPay)" style="width:640px"><div class="pay">
+<div class="pyh"><span class="n4">4</span><b>Payment method</b></div>
+<p class="sec">🔒 All transactions are secure and encrypted.</p>
+<div class="pbox"><div class="pmr2"><span class="rad2"></span><b>Apple Pay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Apple Pay"><rect width="50" height="24" rx="5" fill="#000"/><g transform="translate(9 5) scale(.55)" fill="#fff"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></g><text x="22" y="16.5" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#fff">Pay</text></svg></span></div><div class="pmr2"><span class="rad2 on"></span><span class="pml2"><b>Credit or debit card</b><small>All major cards accepted</small></span><span class="lp"><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="Visa"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><text x="19" y="16" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg></span><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="Mastercard"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#E4E4E7"/><circle cx="15.5" cy="12" r="6.5" fill="#EB001B"/><circle cx="22.5" cy="12" r="6.5" fill="#F79E1B"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11 6.5 6.5 0 0 1 0-11z" fill="#FF5F00"/></svg></span><span class="dimm"><svg class="pmk" viewBox="0 0 38 24" aria-label="American Express"><rect width="38" height="24" rx="4" fill="#1F72CD"/><text x="19" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="900" fill="#fff">AMEX</text></svg></span><span class=""><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></span><span class="more">+ more</span></div><div class="cbox2"><div class="cfm"><div class="cnum fill"><span>6250 9460 0000 0016</span><span class="ic"><svg class="pmk" viewBox="0 0 38 24" aria-label="UnionPay"><rect width="38" height="24" rx="4" fill="#fff" stroke="#E4E4E7"/><path d="M6 4h8l-4 16H2z" fill="#E21836"/><path d="M14 4h8l-4 16h-8z" fill="#00447C"/><path d="M22 4h12l-4 16H18z" fill="#007B84"/><text x="26" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="6" fill="#fff">UP</text></svg></span></div><div class="crow"><span>MM / YY</span><span>Security code</span></div></div><p class="cn2">Your card is checked today but not charged. We'll email you 3 days before the charge on Mon 19 Oct.</p></div><div class="pmr2"><span class="rad2"></span><b>Alipay</b><span class="lp" style="margin-left:auto"><svg class="pmk" viewBox="0 0 50 24" aria-label="Alipay"><rect x=".5" y=".5" width="49" height="23" rx="4" fill="#fff" stroke="#E4E4E7"/><rect x="5" y="5" width="14" height="14" rx="3.5" fill="#1677FF"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#fff">支</text><text x="22" y="15.8" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" fill="#1677FF">Alipay</text></svg></span></div></div>
+<div class="agr"><span class="cbk"></span><span>I agree to the Moderate cancellation policy, the <u>booking terms</u> and the <u>privacy policy</u>, and I authorise Ceylon Nooks to charge USD 251.80 on Mon 19 Oct.</span></div>
+<span class="btn p" style="width:100%;margin-top:14px;height:52px">Reserve now, pay later</span>
+</div></div></body></html>
