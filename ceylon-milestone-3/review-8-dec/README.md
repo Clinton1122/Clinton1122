@@ -17,3 +17,12 @@ I looked at the live admin Payouts page and at payout CN-P26-00014 under Failed.
 - **A6.1** stays on the page as the earlier option.
 
 The currency list assumes the seventh currency is CAD, as seen on the live site. The live site also has LKR payments, which need no conversion.
+
+## Changes to review (replaces the Policies queue, A4)
+
+Akila explained that a policy is always part of a listing; it is never submitted on its own. Any change to an approved listing or profile goes back to review, and the live version stays valid until then. Today the admin can't see what changed.
+
+- **A4.1**: one queue, "Changes to review", for new listings, listing edits and profile edits. Each item has tags for the sections that changed. High-risk changes, such as bank details, are red.
+- **A4.2**: a listing edit opens on the changed sections only. Each shows the live and proposed versions side by side, with checks: the price difference, added and removed photos, and the policy tiers, which is the old A4.1 view. Unchanged sections are folded away, with "Show the full listing". Each section can be approved or sent back on its own.
+- **A4.3**: a profile edit with changed bank details. It is flagged as high risk, payouts are held, and the admin is asked to confirm the change with the partner on their old number.
+- **A4.0**: notes, including the question for Akila: approve section by section, or make one decision per edit?
