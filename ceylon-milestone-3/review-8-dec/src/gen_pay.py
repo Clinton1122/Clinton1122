@@ -34,7 +34,7 @@ G.append(fr('q1','A6.2 · Payouts · 7 currency wallets, status tabs, ready to p
  <div style="margin-top:12px"><span class="sample">Sample numbers for the design</span></div>
 </div>'''))
 # ---------- failed tab ----------
-FL=[('Mahinda Percy Ranjapasksa','Tangalla · CN-P26-00014','3 of 7 transfers failed, 1 cancelled','CAD, JPY and LKR failed. AUD cancelled. USD, GBP and EUR are scheduled.','Open payout','bad','4 need action'),
+FL=[('Mahinda Percy Ranjapasksa','Tangalla · CN-P26-00014','3 of 7 transfers failed, 1 cancelled','CAD, JPY and CNY failed. AUD cancelled. USD, GBP and EUR are scheduled.','Open payout','bad','4 need action'),
 ('Mangala Samaraweera','Akurana · CN-P26-00008, 00010, 00012','Transfer purpose not accepted','Airwallex rejected the purpose "Professional business services" for this bank. Change the purpose to "Tourism services" in Settings, then retry all 3.','Retry 3','warn','Fix, then retry'),
 ('Mangala Samaraweera','Akurana · CN-P26-00009','Airwallex didn\'t create the transfer','Usually temporary. We retried once automatically at 7:32 PM. Retry again, or hold it until the next run.','Retry','warn','Retry')]
 fl=''.join(f'<div class="fr"><div class="fi {t}">!</div><div><b>{a}</b><small>{b}</small><div class="fw">{c}</div><p>{d}</p><details-like><span class="tech">Technical detail</span></details-like></div><div class="fa"><span class="zp {t}">{g}</span><span class="btn sm {"d" if e!="Open payout" else ""}">{e}</span></div></div>' for a,b,c,d,e,t,g in FL)
@@ -45,18 +45,18 @@ G.append(fr('q2','A6.4 · Payouts · failed, with plain reasons and what to do �
  <p class="fn3">Failed payouts are grouped by reason, so one fix can retry several. Each reason says what happened and what to do; the system message is under "Technical detail" for the developer.</p>
 </div>'''))
 # ---------- payout detail CN-P26-00014 ----------
-BK=[('USD','CN-E26-B0P5-DXN0','18 Nov','Ash Max',1254.76,'',None),('GBP','CN-E26-3DK8-2XBS','18 Nov','Ash Max',1063.06,'',None),('EUR','CN-E26-TJYF-AE2K','18 Nov','Ash Max',1401.70,'2 add-ons',None),('EUR','CN-E26-DK71-FDZX','18 Nov','Ash Max',1254.76,'',None),('CAD','CN-E26-GB7B-GZFG','18 Nov','Ash Max',1858.33,'1 add-on',None),('AUD','CN-E26-X499-8RJX','18 Nov','Ash Max',1930.16,'',None),('JPY','CN-E26-G2K3-KQRZ','18 Nov','Ash Max',206923.48,'',None),('LKR','CN-E26-QR76-645S','18 Nov','Akila Liyanage',432202.12,'',None)]
+BK=[('USD','CN-E26-B0P5-DXN0','18 Nov','Ash Max',1254.76,'',None),('GBP','CN-E26-3DK8-2XBS','18 Nov','Ash Max',1063.06,'',None),('EUR','CN-E26-TJYF-AE2K','18 Nov','Ash Max',1401.70,'2 add-ons',None),('EUR','CN-E26-DK71-FDZX','18 Nov','Ash Max',1254.76,'',None),('CAD','CN-E26-GB7B-GZFG','18 Nov','Ash Max',1858.33,'1 add-on',None),('AUD','CN-E26-X499-8RJX','18 Nov','Ash Max',1930.16,'',None),('JPY','CN-E26-G2K3-KQRZ','18 Nov','Ash Max',206923.48,'',None),('CNY','CN-E26-QR76-645S','18 Nov','Akila Liyanage',10240.00,'',None)]
 K=1.18-0.10-0.18*0.0442
-TR={'USD':('Scheduled','ok',328.07,'Fri 11 Dec'),'GBP':('Scheduled','ok',429.80,'Fri 11 Dec'),'EUR':('Scheduled','ok',359.66,'Fri 11 Dec'),'CAD':('Failed','bad',None,'Airwallex didn\'t create the transfer. Usually temporary.'),'AUD':('Cancelled','warn',218.49,'The rate quote expired before release. A new rate is quoted on retry.'),'JPY':('Failed','bad',None,'Purpose "Professional business services" not accepted. Change it in Settings.'),'LKR':('Failed','bad',None,'No conversion needed, but the payout journal was posted with a zero amount. A system fault: retrying won\'t fix it. Sent to the developer.')}
-order=['USD','GBP','EUR','CAD','AUD','JPY','LKR']
+TR={'USD':('Scheduled','ok',328.07,'Fri 11 Dec'),'GBP':('Scheduled','ok',429.80,'Fri 11 Dec'),'EUR':('Scheduled','ok',359.66,'Fri 11 Dec'),'CAD':('Failed','bad',None,'Airwallex didn\'t create the transfer. Usually temporary.'),'AUD':('Cancelled','warn',218.49,'The rate quote expired before release. A new rate is quoted on retry.'),'JPY':('Failed','bad',None,'Purpose "Professional business services" not accepted. Change it in Settings.'),'CNY':('Failed','bad',None,'The payout journal was posted with a zero amount. A system fault: retrying won\'t fix it. Sent to the developer.')}
+order=['USD','GBP','EUR','CAD','AUD','JPY','CNY']
 RETRY='<span class="btn sm">Retry</span>';REPORT='<span class="link">Report</span>'
 tr_rows='';tot_ok=0
 for c in order:
     amt=sum(b[4] for b in BK if b[0]==c);s,t,rate,note=TR[c]
-    lk=amt*rate if rate else (amt if c=='LKR' else None)
+    lk=amt*rate if rate else None
     if s=='Scheduled':tot_ok+=lk
-    ACT=RETRY if (s in('Failed','Cancelled') and c!='LKR') else (REPORT if c=='LKR' else '')
-    tr_rows+=f'<tr><td><b>{c}</b></td><td>CN-P26-00014-{c}</td><td>{m(c,amt)}</td><td>{f"1 {c} = {rate:.2f}" if rate else ("none needed" if c=="LKR" else "–")}</td><td>{"LKR "+f"{lk:,.2f}" if lk else "–"}</td><td style="text-align:left"><div class="stc"><span class="zp {t}">{s}</span><small class="tnote">{note if s!="Scheduled" else "Sends "+note}</small></div></td><td>{ACT}</td></tr>'
+    ACT=RETRY if (s in('Failed','Cancelled') and c!='CNY') else (REPORT if c=='CNY' else '')
+    tr_rows+=f'<tr><td><b>{c}</b></td><td>CN-P26-00014-{c}</td><td>{m(c,amt)}</td><td>{f"1 {c} = {rate:.2f}" if rate else "–"}</td><td>{"LKR "+f"{lk:,.2f}" if lk else "–"}</td><td style="text-align:left"><div class="stc"><span class="zp {t}">{s}</span><small class="tnote">{note if s!="Scheduled" else "Sends "+note}</small></div></td><td>{ACT}</td></tr>'
 bk_rows=''
 for c in order:
     g=[b for b in BK if b[0]==c]
@@ -65,7 +65,7 @@ for c in order:
         bk_rows+=f'<tr><td><b>{ref}</b><small>5-Day Cultural Triangle and Hill Country · {dt} · {gu}{" · "+ad if ad else ""}</small></td><td>{m(cur,p)}</td><td>+{m(cur,v)}</td><td>−{m(cur,cm)}</td><td>−{m(cur,vh)}</td><td>–</td><td><b>{m(cur,net)}</b></td></tr>'
     s=sum(b[4] for b in g)
     bk_rows+=f'<tr class="grp2"><td>{c} subtotal <span class="ok3">✓ matches transfer CN-P26-00014-{c}</span></td><td></td><td></td><td></td><td></td><td></td><td><b>{m(c,s)}</b></td></tr>'
-HIS=[('Tue 1 Dec, 6:32 PM','System','LKR transfer failed: zero-amount journal. Sent to the developer.','bad'),('Tue 1 Dec, 6:32 PM','System','JPY transfer failed: purpose not accepted.','bad'),('Tue 1 Dec, 6:32 PM','System','CAD transfer failed: not created. Retried once at 7:32 PM, failed again.','bad'),('Tue 1 Dec, 6:31 PM','System','AUD rate quote expired, transfer cancelled.','warn'),('Tue 1 Dec, 6:30 PM','System','USD, GBP, EUR transfers approved, scheduled for Fri 11 Dec.','ok'),('Mon 30 Nov, 4:12 PM','Akila Liyanage','Released to schedule.','ok'),('Wed 18 Nov, 11:00 PM','System','Created: 8 bookings whose trips started on 18 Nov.','')]
+HIS=[('Tue 1 Dec, 6:32 PM','System','CNY transfer failed: zero-amount journal. Sent to the developer.','bad'),('Tue 1 Dec, 6:32 PM','System','JPY transfer failed: purpose not accepted.','bad'),('Tue 1 Dec, 6:32 PM','System','CAD transfer failed: not created. Retried once at 7:32 PM, failed again.','bad'),('Tue 1 Dec, 6:31 PM','System','AUD rate quote expired, transfer cancelled.','warn'),('Tue 1 Dec, 6:30 PM','System','USD, GBP, EUR transfers approved, scheduled for Fri 11 Dec.','ok'),('Mon 30 Nov, 4:12 PM','Akila Liyanage','Released to schedule.','ok'),('Wed 18 Nov, 11:00 PM','System','Created: 8 bookings whose trips started on 18 Nov.','')]
 his=''.join(f'<div class="h {t}"><i></i><b>{c}</b><span>{a} · {b}</span></div>' for a,b,c,t in HIS)
 G.append(fr('q3','A6.3 · Payout detail · CN-P26-00014 · every transfer and booking in it · desktop',SIDE('Payouts'),TB+f'''<div class="pg">
  <span class="zcrumb"><svg class="i s"><use href="#arrow"/></svg>Payouts · Failed</span>
@@ -122,7 +122,8 @@ G.append('''<div class="fig-frame doc" id="q0" data-name="A6.0 · Notes · payou
 <p class="lede">I looked at the live Payouts page and payout CN-P26-00014 under Failed (view only, nothing released, held or retried). The building blocks are there: tabs by status, smart select, Airwallex transfers per currency, payout rules. These are the gaps.</p>
 <div class="c2" style="margin-top:36px;gap:48px">
 <div><h2>What's hard today</h2><ul class="ul2">
-<li><b>One status for seven transfers.</b> CN-P26-00014 is "Failed", but USD, GBP and EUR are scheduled, AUD was cancelled and only CAD, JPY and LKR failed.</li>
+<li><b>One status for seven transfers.</b> CN-P26-00014 is "Failed", but USD, GBP and EUR are scheduled, AUD was cancelled and only CAD, JPY and an LKR transfer failed.</li>
+<li><b>An LKR transfer that shouldn't exist.</b> Travellers can't pay in LKR (Akila, 9 Dec), so the LKR "source" on this payout is test data or a bug. In the design the seventh transfer is CNY.</li>
 <li><b>Reasons are system messages.</b> "Cannot post zero-amount payout journal", "professional_business_services". Nothing says what to do.</li>
 <li><b>Bookings don't add up to the transfers.</b> The JPY booking nets ¥1,254.76 but the JPY transfer is ¥206,923.48. There's no VAT column, and FX rate and LKR allocated are empty.</li>
 <li><b>History has no time, person or reason.</b> "Failed by System" repeats 12 times.</li>

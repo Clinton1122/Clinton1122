@@ -164,7 +164,7 @@ F.append(f'''<div class="fig-frame doc4" id="d4" data-name="P8.10 · Commission 
 <tr><td>Commission, {len(BK)} bookings</td><td style="text-align:left">10% of your prices, LKR {f(tot_price)}</td><td>{f(tot_com)}</td></tr>
 <tr><td>VAT handling fee</td><td style="text-align:left">4.42% of VAT collected, LKR {f(tot_vat)}</td><td>{f(tot_vh)}</td></tr>
 <tr><td>Less fees on refunds, {len(RF)} refunds</td><td style="text-align:left">Returned with your share of each refund</td><td class="rf">{f(-(ref_com+ref_vh))}</td></tr>
-<tr><td>Tax on these fees</td><td style="text-align:left">Placeholder, to confirm with our accountant</td><td>0.00</td></tr>
+<tr><td>VAT on our fees</td><td style="text-align:left">Not charged at the moment</td><td>0.00</td></tr>
 <tr class="tot"><td>Invoice total</td><td></td><td>{f(tot_com+tot_vh-ref_com-ref_vh)}</td></tr>
 <tr><td></td><td style="text-align:right">Already deducted from your payouts</td><td>{f(-(tot_com+tot_vh-ref_com-ref_vh))}</td></tr>
 <tr><td></td><td style="text-align:right"><b>Balance due</b></td><td><b>0.00</b></td></tr></table>

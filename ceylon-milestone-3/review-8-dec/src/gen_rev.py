@@ -18,7 +18,7 @@ q=''.join(f'<div class="qi {s}"><div class="qt"><span class="ty {TY[a]}">{a}</sp
 QUEUE=f'''<div class="pt"><h1>Changes to review</h1><p><b>7 waiting.</b> Live listings and profiles stay as they are until you approve.</p></div>
 <div class="seg" style="margin-top:16px"><span class="on">All 7</span><span>New listings 2</span><span>Listing edits 3</span><span>Profile edits 2</span></div>
 <div class="ql">{q}</div>'''
-def sec(title,state,body,acts=True,open_=True):
+def sec(title,state,body,acts=False,open_=True):
     st={'chg':'<span class="chg2">Changed</span>','new':'<span class="chg2 nw2">New</span>','risk':'<span class="chg2 rk2">Changed · high risk</span>'}[state]
     a='<div class="sa"><span class="btn sm">Send back with a note</span><span class="btn sm d">Approve section</span></div>' if acts else ''
     return f'<div class="sec2 {state}"><div class="sh2"><b>{title}</b>{st}</div>{body}{a}</div>'
@@ -31,7 +31,7 @@ POL=sec('Cancellation policy','chg','''<div class="pol2"><div class="pc"><div cl
 <div class="chk"><span class="ok4">✓ Refund goes down as the trip gets closer</span><span class="ok4">✓ 3 tiers, within the limit of 4</span><span class="ok4">✓ 12 upcoming bookings keep v1</span><span class="wn4">⚠ Stricter in the first week: cancelling 10 days before now gets 50%, not 100%</span></div>
 <div class="pn3"><small>Partner's reason</small>"Boat costs went up and we kept losing full boats to late cancellations. The 25% tier is for people who cancel because of rough seas forecasts."</div>''')
 FOLD='<div class="fold"><b>6 sections unchanged</b><span>Title and description · Itinerary · What\'s included · Meeting point · Add-ons · Availability</span><span class="link">Show the full listing</span></div>'
-LIVE='<div class="lvb"><b>The live version stays on sale until you decide.</b> Bookings made now get the live price and policy v1. Approved sections go live together when you finish.</div>'
+LIVE='<div class="lvb"><b>The live version stays on sale until you decide.</b> Bookings made now get the live price and policy v1. The changes go live together when you approve.</div>'
 G=[]
 G.append(fr('r1','A4.1 · Changes to review · one queue for new listings, listing edits and profile edits · desktop',SIDE,TB+f'''<div class="pg"><div class="rg2"><div>{QUEUE}</div>
 <div class="emp"><b>Open an item to review it</b><p>Edits open on what changed: each changed section shows the live version next to the proposed one. Unchanged sections are folded away. New listings open with every section, as today.</p>
@@ -41,9 +41,9 @@ G.append(fr('r2','A4.2 · Listing edit review · Pigeon Island snorkelling · on
 <div class="rvb">
 <div class="sum3"><b>3 of 9 sections changed</b><span class="tgs">{tags(['Price','Photos','Cancellation policy'])}</span><span class="link">Version history (2)</span></div>
 {LIVE}{PRICE}{PHOTOS}{POL}{FOLD}
-<div class="note3"><small>Note to the partner, needed if you send anything back</small><div class="ta6">They see this in Listings and by email.</div></div>
+<div class="note3"><small>Note to the partner, needed if you send it back. Say which sections to fix.</small><div class="ta6">They see this in Listings and by email.</div></div>
 </div>
-<div class="rvf"><span>0 of 3 sections decided</span><div style="display:flex;gap:10px"><span class="btn">Send back</span><span class="btn p">Approve all and go live</span></div></div></div></div></div>'''))
+<div class="rvf"><span>3 sections changed · one decision for the whole edit</span><div style="display:flex;gap:10px"><span class="btn">Send back with a note</span><span class="btn p">Approve and go live</span></div></div></div></div></div>'''))
 BANK=sec('Bank details','risk',ov('Bank','Commercial Bank of Ceylon','Sampath Bank')+ov('Account','••4471 · Hill Country Walks (Pvt) Ltd','••9902 · S. Perera')+'<div class="risk3"><b>Account name doesn\'t match the business name.</b> Payouts to Hill Country Walks are held until this is approved (LKR 512,334 due Fri 25 Sep). Call the partner on their number from before the change to confirm it was them.</div><div class="chk"><span class="ok4">✓ Airwallex verified the account exists</span><span class="wn4">⚠ Name on the account: S. Perera, business: Hill Country Walks (Pvt) Ltd</span><span class="wn4">⚠ Changed together with the phone number</span></div>')
 PHONE=sec('Phone','chg',ov('Business phone','+94 77 341 2208','+94 71 990 5531')+'<p class="sn">Travellers see this 24 hours before a trip.</p>')
 G.append(fr('r3','A4.3 · Profile edit review · Hill Country Walks · bank details changed · desktop',SIDE,TB+f'''<div class="pg"><div class="rg2"><div class="qcol2">{QUEUE.replace('class="qi sel"','class="qi"').replace('<div class="qi "><div class="qt"><span class="ty pr">','<div class="qi sel"><div class="qt"><span class="ty pr">',1)}</div>
@@ -64,8 +64,7 @@ G.append('''<div class="fig-frame doc" id="r0" data-name="A4.0 · Notes · chang
 <li><b>Changed sections only.</b> Old and new side by side, with checks for that section: tiers for a policy, the price difference for a price, added and removed photos.</li>
 <li><b>Unchanged sections fold away.</b> "Show the full listing" opens everything for a full compliance check. New listings always open in full.</li>
 <li><b>Live stays live.</b> Until the admin decides, travellers book the live version. Approved sections go live together.</li></ul></div>
-<div><h2>Per section, or all at once</h2><ul class="ul2"><li>Each changed section can be approved or sent back on its own, so good photos aren't stuck behind a policy that needs work. The partner gets one note listing what to fix.</li>
-<li>If you'd rather keep one decision for the whole edit, the section buttons go and only the footer stays.</li>
+<div><h2>One decision per edit</h2><ul class="ul2"><li>As the current code does (Akila, 9 Dec): the whole edit is approved or sent back. The note says which sections to fix.</li>
 <li><b>Bank details changed</b> holds payouts (see A6.5) until approved, and asks the admin to confirm with the partner on their old number.</li>
 <li>The list of fields that need review again stays as it is in the product today.</li></ul></div></div></div>''')
 CSSR='''<style>

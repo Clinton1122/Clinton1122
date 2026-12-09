@@ -52,3 +52,10 @@ Akila confirmed that reusing the partner booking components works for him. Admin
 - **Search and filters:** search covers the traveller, booking reference and partner. The filters are trip date, partner, type, paid-in currency and "Who" (partner, traveller, admin or system).
 - **Amounts:** in the currency the traveller paid, with the approximate LKR underneath, plus the payment state. Flags show unanswered messages, refunds, a hit to the partner's response rate, and cancellations that count towards the 3%.
 - **Pages:** 10 per page here, with numbered pages. Each row opens A8.1.
+
+## Akila's answers (9 Dec), applied
+
+- **Pay later:** there is no deposit. A booking is either paid in full or with buy now, pay later. The checkout already works this way; his sample deposit receipt (R5) doesn't apply.
+- **Currencies:** USD, GBP, EUR, CAD, AUD, JPY and CNY. LKR is not a payment currency. In A6.3 and A6.4 the seventh transfer is now CNY, and A6.0 notes that the live LKR transfer is test data or a bug.
+- **Changes to review:** one decision per edit, as the current code does. The per-section buttons are gone from A4.2 and A4.3; the note to the partner says which sections to fix.
+- **Commission invoice (P8.10):** "VAT on our fees: not charged at the moment" replaces the placeholder. If VAT starts, it will be charged on the commission and the VAT processing fee.
