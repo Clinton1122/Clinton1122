@@ -42,3 +42,13 @@ Akila confirmed that reusing the partner booking components works for him. Admin
   - cancelled by the traveller
   - cancelled by an admin
 - The same status is meant to be a column in the admin booking list.
+
+## Admin bookings list (9 Dec)
+
+**A8.0** is the admin bookings list.
+
+- **Status column:** each booking shows its status with who did it and how underneath, for example "Accepted · Arkam · manually · 17 min", "Expired, not answered · System · not answered in 24 h", or "Cancelled by the partner · Arkam asked · Priya approved".
+- **Status chips:** All, Waiting for the partner, Accepted, Declined, Expired and Cancelled, each with a count.
+- **Search and filters:** search covers the traveller, booking reference and partner. The filters are trip date, partner, type, paid-in currency and "Who" (partner, traveller, admin or system).
+- **Amounts:** in the currency the traveller paid, with the approximate LKR underneath, plus the payment state. Flags show unanswered messages, refunds, a hit to the partner's response rate, and cancellations that count towards the 3%.
+- **Pages:** 10 per page here, with numbered pages. Each row opens A8.1.
