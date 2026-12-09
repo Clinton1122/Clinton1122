@@ -95,6 +95,9 @@ money=f'''<div class="card" style="margin-top:16px"><div style="display:flex;jus
 </div></div>'''
 money=listing+money
 
+def stp(t,s_,cls):return f'<div class="sp2 {cls}"><i></i><b>{t}</b><span>{s_}</span></div>'
+STATUS=f'''<div class="stc2"><div class="stl"><small>Booking status</small><b>Accepted by the partner</b><span>Arkam accepted it himself, 17 minutes after the request. Card charged straight away.</span></div>
+<div class="sps">{stp('Requested','Mon 7 Sep, 9:14 AM · Emma','done')}{stp('Accepted','9:31 AM · by Arkam, manually','done')}{stp('Charged','9:31 AM · €360.80','done')}{stp('Trip','Sat 26 Sep, 5:30 AM','')}</div></div>'''
 side=f'''<div class="zside">
  <div class="zbox"><h3>Partner</h3><b>Arkam Sahdi Tours</b><small class="sm2">P-00418 · Sigiriya · since May 2026</small>
   <div class="kv"><span>Phone</span><b>+94 77 412 9930</b></div><div class="kv"><span>Cancellations after accepting</span><b>1.2%</b></div><div class="kv"><span>Refund requests, 90 days</span><b>6</b></div><div class="kv"><span>Reply time</span><b>48 min</b></div>
@@ -107,14 +110,15 @@ side=f'''<div class="zside">
  <div class="zbox"><h3>Admin actions</h3><div class="zrow" style="flex-direction:column;align-items:stretch"><span class="btn">Change date, pickup or guests</span><span class="btn">Refund Emma</span><span class="btn">Add an internal note</span></div>
   <div class="zcanc"><span>Partner can't run it?</span><span class="q3">Cancel for the partner</span></div></div>
 </div>'''
-side_nav=N['nav'](N['AN'],'Bookings','Admin',('AL','Akila Liyanage'),'Admin')
+AN2=[x if x!=('doc','Policies','3') else ('doc','Changes to review','7') for x in N['AN']]
+side_nav=N['nav'](AN2,'Bookings','Admin',('AL','Akila Liyanage'),'Admin')
 topb=N['topb'].format(t='12:10 PM')
 pol=Bk['policy'].replace('50% of your price back','50% of the partner\'s price back')
 body=f'''<div class="shell">{side_nav}<div class="mainc">{topb}<div class="px-p" style="padding-top:28px;padding-bottom:56px">
  <span class="zcrumb"><svg class="i s"><use href="#arrow"/></svg>Bookings</span>
- <div class="bh"><div><h1>Emma Walsh · Sat 26 Sep</h1><p>Sigiriya sunrise climb with <b>Arkam Sahdi Tours</b> · booking <b>CNE71232877</b> · booked on Mon 7 Sep 2026, 9:14 AM</p><div class="pills">{pill('Confirmed','ok')+pill('Paid in full','neu')+pill('Unanswered message','info')}</div></div>
+ <div class="bh"><div><h1>Emma Walsh · Sat 26 Sep</h1><p>Sigiriya sunrise climb with <b>Arkam Sahdi Tours</b> · booking <b>CNE71232877</b> · booked on Mon 7 Sep 2026, 9:14 AM</p><div class="pills">{pill('Accepted by the partner','ok')+pill('Paid in full','neu')+pill('Unanswered message','info')}</div></div>
  <div style="display:flex;gap:10px"><span class="btn"><svg class="i s"><use href="#dl"/></svg>Guest sheet</span><span class="btn"><svg class="i s"><use href="#chat"/></svg>Open the conversation</span></div></div>
- <div class="bg2"><div>{trip}{pol}{money}</div>{side}</div></div></div></div>'''
+ <div class="bg2"><div>{STATUS}{trip}{pol}{money}</div>{side}</div></div></div></div>'''
 OUT.append(f'<div class="fig-frame screen" id="e4" data-name="A8.1 · Bookings · booking page, admin version of P2.5 · desktop" style="width:1440px;background:var(--page)">{body}</div>\n')
 
 li2=''.join(f'<div class="li"><span>{n}<small>{k}</small></span><b>LKR {l(v)}<small>{e(v)}</small></b></div>' for n,k,v in items)
@@ -125,6 +129,22 @@ OUT.append(f'''<div class="fig-frame" id="e6" data-name="P2.11 · Booking detail
 <tr><td>Your price</td><td>{l(sub)}</td><td>{e(sub)}</td></tr><tr><td>VAT, you pay this to the IRD</td><td>+{l(vat)}</td><td>+{e(vat)}</td></tr><tr><td>Commission</td><td>−{l(com)}</td><td>−{e(com)}</td></tr><tr><td>VAT handling fee</td><td>−{l(vh)}</td><td>−{e(vh)}</td></tr>
 <tr class="t"><td>You receive, estimate</td><td>{l(part)}</td><td>{e(part)}</td></tr></table>
 <p class="fn2" style="padding:10px 0 0;font-size:12.5px;color:var(--mut)">Lines that don't apply to this booking, such as a referral share, are hidden for partners. Admin sees every line.</p></div></div>''')
+
+def stp(t,s_,cls):return f'<div class="sp2 {cls}"><i></i><b>{t}</b><span>{s_}</span></div>'
+STATUS=f'''<div class="stc2"><div class="stl"><small>Booking status</small><b>Accepted by the partner</b><span>Arkam accepted it himself, 17 minutes after the request. Card charged straight away.</span></div>
+<div class="sps">{stp('Requested','Mon 7 Sep, 9:14 AM · Emma','done')}{stp('Accepted','9:31 AM · by Arkam, manually','done')}{stp('Charged','9:31 AM · €360.80','done')}{stp('Trip','Sat 26 Sep, 5:30 AM','')}</div></div>'''
+def vr(tone,title,who,detail):return f'<div class="vr"><div class="vh"><span class="zp {tone}">{title}</span><span class="who">{who}</span></div><p>{detail}</p></div>'
+VARS=(vr('info','Waiting for the partner',"Partner hasn't answered yet",'Request sent Mon 7 Sep, 9:14 AM. Arkam has <b>14 h 20 m</b> left to accept. The card is checked, not charged.')+
+ vr('ok','Accepted by the partner','Manually · Arkam Sahdi, 9:31 AM','Accepted 17 minutes after the request. Card charged €360.80.')+
+ vr('ok','Accepted automatically','Instant booking · system','This listing uses instant booking, so it was confirmed straight away. Card charged €360.80.')+
+ vr('neu','Declined by the partner','Manually · Arkam Sahdi, Mon 7 Sep, 2:05 PM','Reason: "Guide unavailable that day." Offered Sun 27 Sep instead; Emma didn\'t take it. Card never charged. No effect on ranking.')+
+ vr('neu','Expired, not answered','Automatically · system, Tue 8 Sep, 9:14 AM','Arkam didn\'t answer within 24 hours. The request closed and the card check was released. Counts towards the partner\'s response rate.')+
+ vr('bad','Cancelled by the partner after accepting','Requested by Arkam, approved by Priya (admin), Thu 24 Sep','Reason: heavy rain closed the rock. Emma refunded in full. Counts towards the 3% cancellation rate.')+
+ vr('warn','Cancelled by the traveller','Emma, Mon 21 Sep, 6:40 PM','Inside the 50% refund period: Emma got half of €360.80 back, €171.38 after the 5% fee. Refund done automatically.')+
+ vr('warn','Cancelled by admin','Priya (admin), Wed 23 Sep, 10:02 AM','Reason recorded: "Duplicate booking, traveller asked us." Full refund.'))
+OUT.append(f'''<div class="fig-frame" id="e7" data-name="A8.2 · Booking status · accepted or not, and who declined or cancelled · every state · panel" style="width:760px;background:var(--page)"><div class="card" style="margin:0">
+<h3>Booking status on the admin booking page</h3><p class="lead">Shown at the top of A8.1 and as a column in the admin booking list. Admin doesn't answer requests; it only needs to see what happened, who did it, and whether it was automatic.</p>
+<div class="vrs">{VARS}</div></div></div>''')
 # ---- WhatsApp: price lines by pricing type ----
 def box(title,sub,lines,price,fee,vat,note):
     ln=''.join(f'<div class="pl"><span>{a}</span><b>{b}</b></div>' for a,b in lines)
@@ -151,6 +171,9 @@ table.mt tr.nm td{background:#EEF7F1;font-weight:800;color:#14532D;padding:12px 
 .mpill{display:inline-block;margin-left:8px;font-size:12px;background:#fff;border:1px solid #CBE6D5;border-radius:999px;padding:2px 9px;color:#14532D}
 .pend{font-size:12px;font-weight:800;color:#B45309;background:#FFF7ED;padding:3px 9px;border-radius:999px}
 .note2{background:var(--page);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--body);margin-top:10px}.note2 b{display:block;font-size:12.5px;color:var(--ink)}.ta5{margin-top:10px;border:1px solid var(--inp);border-radius:12px;padding:12px 14px;min-height:60px;font-size:14px;color:var(--mut)}
+.stc2{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:16px}.stl small{display:block;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}.stl b{display:block;font-size:17px;color:var(--ok);margin-top:2px}.stl span{font-size:13px;color:var(--body)}
+.sps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.sp2{position:relative;padding-top:18px;font-size:12.5px}.sp2 i{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--inp)}.sp2:not(:last-child)::after{content:"";position:absolute;top:5px;left:16px;right:4px;height:2px;background:var(--inp)}.sp2.done i{background:var(--ok);border-color:var(--ok)}.sp2.done::after{background:var(--ok)}.sp2 b{display:block;font-size:13px}.sp2 span{color:var(--mut)}
+.vrs{display:flex;flex-direction:column;gap:8px;margin-top:14px}.vr{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.vh{display:flex;justify-content:space-between;align-items:center;gap:10px}.vh .who{font-size:12.5px;font-weight:700;color:var(--ink);text-align:right}.vr p{font-size:13px;color:var(--body);margin-top:6px;line-height:1.5}
 .lend{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;background:#fff}
 .lend b{display:block;font-size:15px}.lend span{font-size:13.5px;color:var(--mut)}
 .lpg{margin-top:12px;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}.lpg b{color:var(--ink)}

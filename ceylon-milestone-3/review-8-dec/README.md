@@ -26,3 +26,19 @@ Akila explained that a policy is always part of a listing; it is never submitted
 - **A4.2**: a listing edit opens on the changed sections only. Each shows the live and proposed versions side by side, with checks: the price difference, added and removed photos, and the policy tiers, which is the old A4.1 view. Unchanged sections are folded away, with "Show the full listing". Each section can be approved or sent back on its own.
 - **A4.3**: a profile edit with changed bank details. It is flagged as high risk, payouts are held, and the admin is asked to confirm the change with the partner on their old number.
 - **A4.0**: notes, including the question for Akila: approve section by section, or make one decision per edit?
+
+## Admin booking page: booking status (9 Dec)
+
+Akila confirmed that reusing the partner booking components works for him. Admin doesn't answer booking requests; it needs to see whether a booking was accepted, and if it was declined or cancelled, who did it and whether it happened automatically.
+
+- **A8.1** now opens with a status card: "Accepted by the partner", with who did it, how long it took, and a step line (requested, accepted, charged, trip). The header pill shows the same status.
+- **A8.2** shows every status, each saying who and how:
+  - waiting for the partner, with the time left
+  - accepted by the partner, manually
+  - accepted automatically (instant booking)
+  - declined by the partner, manually, with the reason
+  - expired, not answered in time: closed automatically
+  - cancelled by the partner after accepting: requested by the partner, approved by an admin
+  - cancelled by the traveller
+  - cancelled by an admin
+- The same status is meant to be a column in the admin booking list.
