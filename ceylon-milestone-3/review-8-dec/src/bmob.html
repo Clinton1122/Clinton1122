@@ -1,0 +1,381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Admin bookings on phones</title><!--V2CSS--><!--PCSS--><style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
+.zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
+.zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
+.zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+.zneed.hot{border:2px solid var(--pri);padding:19px 21px;background:#fff}
+.zneed .k2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--pri-t)}
+.zneed h3{font-size:18px;font-weight:800;margin-top:6px}
+.zneed p{font-size:14px;color:var(--body);margin-top:4px;line-height:1.5}
+.zneed q{display:block;font-size:15px;color:var(--ink);margin-top:8px;quotes:"“" "”";line-height:1.5}
+.zneed .clk{text-align:right}
+.zneed .clk b{display:block;font-family:var(--h);font-size:30px;letter-spacing:-.6px;color:var(--bad);line-height:1}
+.zneed .clk small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 12px}
+.ztl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 22px}
+.ztl .row{display:grid;grid-template-columns:96px 64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ztl .row:last-child{border-bottom:0}
+.ztl .tm{font-family:var(--h);font-size:22px;font-weight:700;letter-spacing:-.3px}
+.ztl .tm small{display:block;font-family:var(--t);font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0}
+.ztl img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ztl b{display:block;font-size:15.5px}
+.ztl .sub2{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.ztl .row.past{opacity:.55}
+.zp{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.zp.neu{background:var(--neu-bg);color:var(--neu)}.zp.info{background:var(--info-bg);color:var(--info)}.zp.ok{background:var(--ok-bg);color:var(--ok)}.zp.warn{background:var(--warn-bg);color:var(--warn)}.zp.bad{background:var(--bad-bg);color:var(--bad)}.zp.act{background:var(--pri);color:#fff}
+.zside{display:flex;flex-direction:column;gap:14px}
+.zbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.zbox h3{font-size:15px;font-weight:800}
+.zbox .big2{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.6px;margin-top:6px}
+.zbox p{font-size:13.5px;color:var(--body);line-height:1.5;margin-top:6px}
+.zbox .kv{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--line);color:var(--body)}
+.zbox .kv b{color:var(--ink)}
+.zwx{background:var(--info-bg);border:0}
+.zwx h3{color:var(--info);display:flex;gap:8px;align-items:center}
+.zfil{display:flex;gap:8px;align-items:center;margin-top:24px}
+.zchip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:13.5px;font-weight:700;color:var(--body)}
+.zchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.zsearch{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:300px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;color:var(--mut)}
+.zday{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+.zday b{font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zday span{font-size:13.5px;color:var(--mut);font-weight:600}
+.zreq{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 20px 8px;margin-top:22px}
+.zreqh{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.zreqh b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zreqh span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.zrq{display:grid;grid-template-columns:56px 1fr 140px 130px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.zrq:last-child{border-bottom:0}
+.zrq img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zrq b{display:block;font-size:15px}
+.zrq small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrq .amt{text-align:right;font-weight:800;font-size:15px}
+.zrq .amt small{font-weight:600}
+.zct{text-align:right}.zct b{font-family:var(--h);font-size:20px;color:var(--bad)}
+.zacts{display:flex;gap:8px}
+.zcanc{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.zcanc .q3{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tcf{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#FFF1A8;color:#5C4A00;font-size:11.5px;font-weight:800;margin-left:6px;white-space:nowrap}
+.zbr{display:grid;grid-template-columns:84px 56px 1.4fr 1fr 150px 130px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:8px}
+.zbr .tm{font-family:var(--h);font-size:19px;font-weight:700}
+.zbr img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zbr b{display:block;font-size:15px}
+.zbr small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zbr .amt{text-align:right;font-weight:800;font-size:15px}
+.zbr .amt small{font-weight:600}
+.zcrumb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--body)}
+.zcrumb svg{transform:rotate(180deg)}
+.zhero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:14px}
+.zhero h1{font-family:var(--h);font-size:34px;letter-spacing:-.6px;line-height:1.1}
+.zhero p{font-size:15px;color:var(--mut);margin-top:6px}
+.zhero p b{color:var(--ink)}
+.zbg{display:grid;grid-template-columns:1fr 400px;gap:28px;margin-top:24px;align-items:start}
+.zfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.zfacts div{padding:16px 18px;border-left:1px solid var(--line)}
+.zfacts div:first-child{border-left:0}
+.zfacts small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.zfacts b{display:block;font-size:16px;margin-top:4px}
+.zfacts span{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.ztrack{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:30px}
+.ztrack i{display:block;height:6px;border-radius:3px}
+.ztrack b{display:block;font-size:13px;margin-top:8px}
+.ztrack small{display:block;font-size:12px;color:var(--mut)}
+.zmk{position:absolute;top:-26px;transform:translateX(-50%);height:22px;padding:0 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.zwho{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center}
+.zav{width:52px;height:52px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:16px}
+.zwho b{display:block;font-size:16px}.zwho small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.zquiet{margin-top:40px;padding:22px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut)}
+.zquiet b{color:var(--body);font-weight:700}
+.zquiet .q2{color:var(--body);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zalt{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:10px}
+.zalt .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--pri-t);display:grid;place-items:center}
+.zalt b{display:block;font-size:16px}
+.zalt small{display:block;font-size:13.5px;color:var(--body);margin-top:3px;line-height:1.45}
+.zlast{margin-top:28px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--body)}
+.zlast b{color:var(--ink)}
+.zform{max-width:760px}
+.zf{margin-top:22px}
+.zf label{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.zf label span{font-weight:500;color:var(--mut)}
+.zf .h{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.zsel{height:48px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}
+.zin{height:52px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:700;letter-spacing:.6px}
+.zin.ok{border:2px solid var(--ok)}
+.zta{border:1px solid var(--inp);border-radius:12px;background:#fff;padding:12px 14px;font-size:14.5px;line-height:1.55;min-height:96px;color:var(--ink)}
+.zcons{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zcons .t2{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800}
+.zcons ul{list-style:none;padding:8px 22px 14px}
+.zcons li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--body)}
+.zcons li:last-child{border-bottom:0}
+.zcons li b{color:var(--ink)}
+.zchk{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14px;line-height:1.5;color:var(--body)}
+.zchk i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.zbar{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.zlist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.zl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zl img{width:100%;height:170px;object-fit:cover;display:block}
+.zl .b2{padding:16px 18px 18px}
+.zl b{display:block;font-size:16px;line-height:1.3;margin-top:8px}
+.zl small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.zl .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--body)}
+.zl .meta b{display:inline;font-size:13.5px;margin:0}
+.zl.draft{border-style:dashed}
+.zprog{height:6px;border-radius:3px;background:var(--tray);margin-top:12px;overflow:hidden}
+.zprog i{display:block;height:100%;background:var(--ink)}
+.zmsg{display:grid;grid-template-columns:340px 1fr 320px;height:760px;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zinbox{border-right:1px solid var(--line)}
+.zinbox .it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.zinbox .it.on{background:var(--page);box-shadow:inset 3px 0 0 var(--pri)}
+.zinbox .av2{width:40px;height:40px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:13px}
+.zinbox .av2.cn{background:var(--tint);color:var(--pri-t)}
+.zinbox b{display:block;font-size:14.5px}
+.zinbox small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.zinbox p{font-size:13px;color:var(--body);margin-top:4px;line-height:1.4}
+.zinbox .tm3{font-size:12px;color:var(--mut);font-weight:700;text-align:right}
+.zinbox .tm3 em{display:block;margin-top:6px;margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.zthr{display:flex;flex-direction:column}
+.zthr .th2{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.zthr .th2 b{font-size:16px}
+.zthr .th2 small{display:block;font-size:12.5px;color:var(--mut)}
+.zbub{flex:1;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--page)}
+.zb{max-width:420px;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line)}
+.zb.me2{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}
+.zb small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}
+.zb.me2 small{color:rgba(255,255,255,.7)}
+.zsys{align-self:center;font-size:12.5px;color:var(--mut);font-weight:700}
+.zcomp{border-top:1px solid var(--line);padding:14px 18px}
+.zqr{display:flex;gap:8px;flex-wrap:wrap}
+.zqr span{height:32px;padding:0 12px;border-radius:999px;background:var(--page);border:1px solid var(--line);font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--body)}
+.zbox2{display:flex;gap:10px;margin-top:10px;align-items:flex-end}
+.zbox2 .ta3{flex:1;min-height:52px;border:1px solid var(--inp);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink)}
+.zctx{border-left:1px solid var(--line);padding:18px 20px;background:#FBFAF8}
+.zctx img{width:100%;height:130px;border-radius:14px;object-fit:cover}
+.zctx b{display:block;font-size:15px;margin-top:12px}
+.zctx small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.zctx .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--body);margin-top:6px}
+.zctx .kv b{display:inline;font-size:13.5px;margin:0}
+.zst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:28px;align-items:start}
+.zsm{display:grid;grid-template-columns:150px minmax(0,1fr) 110px 130px 96px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
+.zsm b{color:var(--ink);font-size:15px}
+.zsm .n2{text-align:right;color:var(--ink);font-weight:700}
+.zsm small{display:block;font-size:12.5px;color:var(--mut)}
+.zsm small.vt{color:var(--warn);font-weight:700;margin-top:2px}.zsm small.vt b{font-size:12.5px;color:var(--warn)}
+.zbank{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
+.zbank .bi{width:56px;height:56px;border-radius:14px;background:var(--neu-bg);display:grid;place-items:center}
+.zacc{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:28px;align-items:start}
+.zsub{display:flex;flex-direction:column;gap:2px}
+.zsub span{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body)}
+.zsub span.on{background:#fff;color:var(--ink);font-weight:800;border:1px solid var(--line)}
+.zsec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.zsec+.zsec{margin-top:16px}
+.zsec h2{font-size:18px;font-weight:800}
+.zsec .lead{font-size:14px;color:var(--mut);margin-top:4px}
+.zfg{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
+.zfg label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.zfg .v2{height:46px;border:1px solid var(--inp);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:14.5px;background:#fff}
+.zfg .v2.ro{background:var(--page);color:var(--body)}
+.ztbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ztbl th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ztbl td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body)}
+.ztbl td b{color:var(--ink)}
+.ztog{width:40px;height:24px;border-radius:999px;background:var(--ok);position:relative;display:inline-block;vertical-align:middle}
+.ztog::after{content:none}
+.ztog i{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.ztog.off{background:var(--inp)}.ztog.off i{right:auto;left:3px}
+.zmsgh{display:grid;grid-template-columns:1fr 80px 80px;gap:10px;font-size:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.zmsgh b{display:block}.zmsgh small{display:block;font-size:12.5px;color:var(--mut)}
+.zmsgh .c{text-align:center}
+.zph{padding:16px;flex:1;overflow:hidden}
+.zph .hi{font-family:var(--h);font-size:26px;font-weight:700;letter-spacing:-.4px}
+.zph .hi2{font-size:14.5px;color:var(--body);margin-top:4px}
+.zpn{background:#fff;border:2px solid var(--pri);border-radius:18px;padding:14px 16px;margin-top:14px}
+.zpn .k2{font-size:12px;font-weight:800;color:var(--pri-t)}
+.zpn b{display:block;font-size:16px;margin-top:4px}
+.zpn .r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.zpn .r2 strong{font-family:var(--h);font-size:22px;color:var(--bad)}
+.zpn2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.zpn2 .k2{font-size:12px;font-weight:800;color:var(--mut)}
+.zpn2 b{display:block;font-size:15px;margin-top:4px}
+.zpn2 p{font-size:13.5px;color:var(--body);margin-top:4px}
+.zpt{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.zpt .tm{font-family:var(--h);font-size:17px;font-weight:700}
+.zpt b{display:block;font-size:14.5px}.zpt small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+</style><style>
+.phone{height:auto!important;min-height:844px;background:#F7F5F2!important;position:relative;overflow:hidden}
+.ah{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}.ah svg{height:20px;width:auto}.mb3{display:flex;flex-direction:column;gap:4px;width:20px;margin-right:4px}.mb3 i{height:2px;background:var(--ink);border-radius:2px}
+.tag3{font-size:12px;font-weight:700;color:var(--mut);padding-left:8px;border-left:1px solid var(--line)}.sp4{flex:1}.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative}.ib em{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#D4431A}
+.pb{padding:16px}.t1{font-family:var(--h);font-size:28px;line-height:1.15;letter-spacing:-.01em}.lead2{font-size:14px;line-height:1.55;color:var(--body);margin-top:4px}.hot2{color:var(--bad)}
+.ctl{display:flex;gap:8px;margin-top:16px}.dd{flex:1;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;line-height:1.4;font-weight:700}
+.fb{min-height:44px;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;font-weight:700;white-space:nowrap}.fb.on{border:2px solid var(--ink)}
+.srch2{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:15px;line-height:1.4;color:var(--mut)}
+.cards{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.r1{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.r1 b{display:block;font-size:15px;line-height:1.4}.r1 small{display:block;font-size:12px;line-height:1.55;color:var(--mut)}.am{text-align:right;white-space:nowrap}
+.r2{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.sp3{display:inline-block;font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px}.s-wait{background:#EFF5FF;color:#1E4FA8}.s-ok{background:#E7F4EC;color:#1F6B3D}.s-neu{background:#F1EFEC;color:#44403C}.s-bad{background:#FDECEC;color:#B91C1C}.s-warn{background:#FEF3C7;color:#92400E}
+.hw2{font-size:13px;line-height:1.55;color:var(--body)}
+.r3,.r4{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.55;color:var(--body)}.r3 span:first-child{font-weight:700;color:var(--ink)}.r3 span:last-child,.r4 span:last-child{text-align:right}.r4{padding-top:8px;border-top:1px solid var(--line)}
+.fl2{display:inline-block;margin-left:4px;font-size:11px;line-height:1;font-weight:700;background:#FDF1EA;color:#C43D12;border-radius:4px;padding:4px 4px}
+.more3{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 24px;font-size:13px;color:var(--mut)}
+.btn3{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:14px;line-height:1.4;font-weight:700;color:var(--ink)}.btn3.pri{background:#D4431A;border-color:#D4431A;color:#fff;flex:1}.btn3.ghost{border-color:var(--line)}
+.dim{position:absolute;inset:0;background:rgba(20,20,20,.45)}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:8px 16px 16px;display:flex;flex-direction:column;gap:16px}
+.grab{align-self:center;width:40px;height:4px;border-radius:4px;background:var(--inp)}.sh3{display:flex;justify-content:space-between;align-items:center}.sh3 b{font-size:20px;line-height:1.4}.lnk2{font-size:14px;font-weight:700;color:#C43D12;text-decoration:underline}
+.fl3{display:block;font-size:13px;line-height:1.55;font-weight:700;color:var(--mut);margin-bottom:8px}.opts2{display:flex;flex-wrap:wrap;gap:8px}.opts2 span{min-height:36px;display:inline-flex;align-items:center;padding:4px 12px;border:1px solid var(--inp);border-radius:999px;font-size:14px;line-height:1.4}.opts2 span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sel3{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;font-size:15px;line-height:1.4}.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sbf{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.chips3{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.chips3 span:not(.lnk2){min-height:32px;display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--inp);font-size:13px;line-height:1.4;font-weight:700}
+.ph320 .t1{font-size:28px}.ph320 .bc{padding:12px}
+.ul2{margin-top:12px;padding-left:18px;font-size:15px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:10px}.ul2 b{color:var(--ink)}
+</style></head><body><!--SPRITE--><svg width="0" height="0" style="position:absolute"><symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg><div class="fig-frame phone ph390" id="m1" data-name="A8.3 · Bookings · admin list · phone 390 · each booking is a card, no sideways scrolling" style="width:390px"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="ah"><span class="mb3"><i></i><i></i><i></i></span><!--LOGO--><span class="tag3">Admin</span><span class="sp4"></span><span class="ib"><svg class="i"><use href="#search"/></svg></span><span class="ib"><svg class="i"><use href="#bell"/></svg><em></em></span></div><div class="pb"><h1 class="t1">Bookings</h1><p class="lead2"><b>6 waiting for partners</b>, the first expires <b class="hot2">in 2 h 10 m</b>.</p>
+<div class="ctl"><span class="dd">All bookings · 1,284 <svg class="i s"><use href="#chev"/></svg></span><span class="fb"><svg class="i s"><use href="#filter"/></svg>Filters</span></div>
+<div class="srch2"><svg class="i s"><use href="#search"/></svg>Traveller, reference or partner</div>
+<div class="cards"><div class="bc"><div class="r1"><div><b>Liam O'Brien</b><small>CNE71240118</small></div><div class="am"><b>€160.20</b><small>≈ LKR 56,460</small></div></div>
+<div class="r2"><span class="sp3 s-wait">Waiting for the partner</span><small class="hw2">2 h 10 m left to accept</small></div>
+<div class="r3"><span>Kandy temple and tea country</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Fri 2 Oct, 6:30 PM</span><span>Card checked</span></div></div><div class="bc"><div class="r1"><div><b>Emma Walsh</b><small>CNE71232877</small></div><div class="am"><b>€360.80</b><small>≈ LKR 127,168</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted</span><small class="hw2">Arkam · manually · 17 min</small></div>
+<div class="r3"><span>Sigiriya sunrise climb</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Sat 26 Sep, 5:30 AM</span><span>Paid in full<span class="fl2">Unanswered message</span></span></div></div><div class="bc"><div class="r1"><div><b>Kenji Mori</b><small>CNE71239902</small></div><div class="am"><b>¥31,400</b><small>≈ LKR 63,120</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted · instant</span><small class="hw2">System · instant booking</small></div>
+<div class="r3"><span>Pigeon Island snorkelling</span><span>Trinco Dive Centre</span></div>
+<div class="r4"><span>Sat 26 Sep, 8:00 AM</span><span>Paid in full</span></div></div><div class="bc"><div class="r1"><div><b>Grace Lee</b><small>CNE71237710</small></div><div class="am"><b>A$214.00</b><small>≈ LKR 42,460</small></div></div>
+<div class="r2"><span class="sp3 s-neu">Declined by the partner</span><small class="hw2">Hill Country Walks · manually · "Guide unavailable"</small></div>
+<div class="r3"><span>Ella rock sunrise hike</span><span>Hill Country Walks</span></div>
+<div class="r4"><span>Tue 29 Sep, 5:00 AM</span><span>Never charged</span></div></div><div class="bc"><div class="r1"><div><b>Tom Becker</b><small>CNE71236644</small></div><div class="am"><b>US$107.20</b><small>≈ LKR 32,290</small></div></div>
+<div class="r2"><span class="sp3 s-neu">Expired, not answered</span><small class="hw2">System · not answered in 24 h</small></div>
+<div class="r3"><span>Galle Fort walk</span><span>Old Town Walks</span></div>
+<div class="r4"><span>Mon 28 Sep, 4:00 PM</span><span>Check released<span class="fl2">Partner response</span></span></div></div><div class="bc"><div class="r1"><div><b>Noah Fernando</b><small>CNE71235521</small></div><div class="am"><b>US$300.17</b><small>≈ LKR 90,426</small></div></div>
+<div class="r2"><span class="sp3 s-bad">Cancelled by the partner</span><small class="hw2">Arkam asked · Priya approved · weather</small></div>
+<div class="r3"><span>Sigiriya sunrise climb</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Wed 23 Sep, 5:30 AM</span><span>Refunded in full<span class="fl2">Counts to 3%</span></span></div></div></div>
+<div class="more3"><span>Showing 6 of 1,284</span><span class="btn3">Show 10 more</span></div></div></div>
+<div class="fig-frame phone ph320" id="m2" data-name="A8.4 · Bookings · admin list · phone 320 · narrowest phone, same card" style="width:320px"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="ah"><span class="mb3"><i></i><i></i><i></i></span><!--LOGO--><span class="tag3">Admin</span><span class="sp4"></span><span class="ib"><svg class="i"><use href="#search"/></svg></span><span class="ib"><svg class="i"><use href="#bell"/></svg><em></em></span></div><div class="pb"><h1 class="t1">Bookings</h1><p class="lead2"><b>6 waiting for partners</b>, the first expires <b class="hot2">in 2 h 10 m</b>.</p>
+<div class="ctl"><span class="dd">All bookings · 1,284 <svg class="i s"><use href="#chev"/></svg></span><span class="fb"><svg class="i s"><use href="#filter"/></svg>Filters</span></div>
+<div class="srch2"><svg class="i s"><use href="#search"/></svg>Traveller, reference or partner</div>
+<div class="cards"><div class="bc"><div class="r1"><div><b>Liam O'Brien</b><small>CNE71240118</small></div><div class="am"><b>€160.20</b><small>≈ LKR 56,460</small></div></div>
+<div class="r2"><span class="sp3 s-wait">Waiting for the partner</span><small class="hw2">2 h 10 m left to accept</small></div>
+<div class="r3"><span>Kandy temple and tea country</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Fri 2 Oct, 6:30 PM</span><span>Card checked</span></div></div><div class="bc"><div class="r1"><div><b>Emma Walsh</b><small>CNE71232877</small></div><div class="am"><b>€360.80</b><small>≈ LKR 127,168</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted</span><small class="hw2">Arkam · manually · 17 min</small></div>
+<div class="r3"><span>Sigiriya sunrise climb</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Sat 26 Sep, 5:30 AM</span><span>Paid in full<span class="fl2">Unanswered message</span></span></div></div><div class="bc"><div class="r1"><div><b>Kenji Mori</b><small>CNE71239902</small></div><div class="am"><b>¥31,400</b><small>≈ LKR 63,120</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted · instant</span><small class="hw2">System · instant booking</small></div>
+<div class="r3"><span>Pigeon Island snorkelling</span><span>Trinco Dive Centre</span></div>
+<div class="r4"><span>Sat 26 Sep, 8:00 AM</span><span>Paid in full</span></div></div><div class="bc"><div class="r1"><div><b>Grace Lee</b><small>CNE71237710</small></div><div class="am"><b>A$214.00</b><small>≈ LKR 42,460</small></div></div>
+<div class="r2"><span class="sp3 s-neu">Declined by the partner</span><small class="hw2">Hill Country Walks · manually · "Guide unavailable"</small></div>
+<div class="r3"><span>Ella rock sunrise hike</span><span>Hill Country Walks</span></div>
+<div class="r4"><span>Tue 29 Sep, 5:00 AM</span><span>Never charged</span></div></div></div>
+<div class="more3"><span>Showing 6 of 1,284</span><span class="btn3">Show 10 more</span></div></div></div>
+<div class="fig-frame phone ph390" id="m3" data-name="A8.5 · Bookings · filters sheet · phone 390 · status, who, date, partner" style="width:390px"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="ah"><span class="mb3"><i></i><i></i><i></i></span><!--LOGO--><span class="tag3">Admin</span><span class="sp4"></span><span class="ib"><svg class="i"><use href="#search"/></svg></span><span class="ib"><svg class="i"><use href="#bell"/></svg><em></em></span></div><div class="pb"><h1 class="t1">Bookings</h1><p class="lead2"><b>6 waiting for partners</b>, the first expires <b class="hot2">in 2 h 10 m</b>.</p>
+<div class="ctl"><span class="dd">All bookings · 1,284 <svg class="i s"><use href="#chev"/></svg></span><span class="fb"><svg class="i s"><use href="#filter"/></svg>Filters</span></div>
+<div class="srch2"><svg class="i s"><use href="#search"/></svg>Traveller, reference or partner</div>
+<div class="cards"><div class="bc"><div class="r1"><div><b>Liam O'Brien</b><small>CNE71240118</small></div><div class="am"><b>€160.20</b><small>≈ LKR 56,460</small></div></div>
+<div class="r2"><span class="sp3 s-wait">Waiting for the partner</span><small class="hw2">2 h 10 m left to accept</small></div>
+<div class="r3"><span>Kandy temple and tea country</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Fri 2 Oct, 6:30 PM</span><span>Card checked</span></div></div><div class="bc"><div class="r1"><div><b>Emma Walsh</b><small>CNE71232877</small></div><div class="am"><b>€360.80</b><small>≈ LKR 127,168</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted</span><small class="hw2">Arkam · manually · 17 min</small></div>
+<div class="r3"><span>Sigiriya sunrise climb</span><span>Arkam Sahdi Tours</span></div>
+<div class="r4"><span>Sat 26 Sep, 5:30 AM</span><span>Paid in full<span class="fl2">Unanswered message</span></span></div></div><div class="bc"><div class="r1"><div><b>Kenji Mori</b><small>CNE71239902</small></div><div class="am"><b>¥31,400</b><small>≈ LKR 63,120</small></div></div>
+<div class="r2"><span class="sp3 s-ok">Accepted · instant</span><small class="hw2">System · instant booking</small></div>
+<div class="r3"><span>Pigeon Island snorkelling</span><span>Trinco Dive Centre</span></div>
+<div class="r4"><span>Sat 26 Sep, 8:00 AM</span><span>Paid in full</span></div></div></div>
+<div class="more3"><span>Showing 6 of 1,284</span><span class="btn3">Show 10 more</span></div></div><div class="dim"></div><div class="sheet"><span class="grab"></span><div class="sh3"><b>Filters</b><span class="lnk2">Reset</span></div>
+<div class="fg"><span class="fl3">Status</span><div class="opts2"><span class="on">All · 1,284</span><span>Waiting for the partner · 6</span><span>Accepted · 1,102</span><span>Declined · 38</span><span>Expired · 21</span><span>Cancelled · 117</span></div></div>
+<div class="fg"><span class="fl3">Who did it</span><div class="opts2"><span class="on">Anyone</span><span>Partner</span><span>Traveller</span><span>Admin</span><span>System</span></div></div>
+<div class="fg"><span class="fl3">Trip date</span><div class="sel3">Next 30 days <svg class="i s"><use href="#chev"/></svg></div></div>
+<div class="fg"><span class="fl3">Partner</span><div class="sel3">All partners <svg class="i s"><use href="#chev"/></svg></div></div>
+<div class="fg2"><div><span class="fl3">Type</span><div class="sel3">Experiences <svg class="i s"><use href="#chev"/></svg></div></div><div><span class="fl3">Paid in</span><div class="sel3">Any <svg class="i s"><use href="#chev"/></svg></div></div></div>
+<div class="sbf"><span class="btn3 ghost">Cancel</span><span class="btn3 pri">Show 1,284 bookings</span></div></div></div>
+<div class="fig-frame phone ph390" id="m4" data-name="A8.6 · Bookings · filtered, with chips that wrap · phone 390" style="width:390px"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="ah"><span class="mb3"><i></i><i></i><i></i></span><!--LOGO--><span class="tag3">Admin</span><span class="sp4"></span><span class="ib"><svg class="i"><use href="#search"/></svg></span><span class="ib"><svg class="i"><use href="#bell"/></svg><em></em></span></div><div class="pb"><h1 class="t1">Bookings</h1><p class="lead2"><b>21 expired</b> this month without an answer.</p>
+<div class="ctl"><span class="dd">Expired · 21 <svg class="i s"><use href="#chev"/></svg></span><span class="fb on"><svg class="i s"><use href="#filter"/></svg>Filters · 2</span></div>
+<div class="chips3"><span>Who: System ×</span><span>Partner: Old Town Walks ×</span><span class="lnk2">Clear all</span></div>
+<div class="cards"><div class="bc"><div class="r1"><div><b>Tom Becker</b><small>CNE71236644</small></div><div class="am"><b>US$107.20</b><small>≈ LKR 32,290</small></div></div>
+<div class="r2"><span class="sp3 s-neu">Expired, not answered</span><small class="hw2">System · not answered in 24 h</small></div>
+<div class="r3"><span>Galle Fort walk</span><span>Old Town Walks</span></div>
+<div class="r4"><span>Mon 28 Sep, 4:00 PM</span><span>Check released<span class="fl2">Partner response</span></span></div></div><div class="bc"><div class="r1"><div><b>Ravi Menon</b><small>CNE71230512</small></div><div class="am"><b>£62.00</b><small>≈ LKR 24,400</small></div></div>
+<div class="r2"><span class="sp3 s-neu">Expired, not answered</span><small class="hw2">System · not answered in 24 h</small></div>
+<div class="r3"><span>Galle Fort by night</span><span>Old Town Walks</span></div>
+<div class="r4"><span>Sat 3 Oct, 7:00 PM</span><span>Check released<span class="fl2">Partner response</span></span></div></div></div>
+<div class="more3"><span>Showing 2 of 2</span></div></div></div>
+<div class="fig-frame doc" id="m0" data-name="A8.7 · Notes · admin tables on phones: rows become cards" style="width:1440px">
+<div class="k">Answer to Akila · 10 Dec</div><h1 style="font-size:40px">Admin tables on phones: each row becomes a card</h1>
+<p class="lede">No sideways scrolling. On screens under 768px wide, the bookings table turns into a list of cards. Every column is still there, stacked in the order admin needs it.</p>
+<div class="c2" style="margin-top:36px;gap:48px"><div><h2>What goes where</h2><ul class="ul2">
+<li><b>Line 1:</b> traveller and reference on the left, amount paid with ≈ LKR on the right.</li>
+<li><b>Line 2:</b> status, with who did it and how underneath. This is what admin scans for.</li>
+<li><b>Line 3:</b> listing and partner. <b>Line 4:</b> trip date, payment state and any flag.</li>
+<li>Text wraps instead of cutting off; long names take a second line (checked at 320px).</li>
+<li>The whole card opens the booking page (A8.1).</li></ul></div>
+<div><h2>Controls</h2><ul class="ul2">
+<li>The status chips become one dropdown ("All bookings · 1,284") so nothing scrolls sideways.</li>
+<li>Every other filter is in a bottom sheet, with the result count on its button.</li>
+<li>Active filters show as chips that wrap onto a second line, with "Clear all".</li>
+<li>Pages become "Show 10 more".</li>
+<li>The same pattern works for the other admin tables: payouts, refunds, changes to review.</li>
+<li>Uses the 10 Dec type scale (whole sizes only) and #D4431A for white text on orange.</li></ul></div></div></div></body></html>

@@ -53,6 +53,19 @@ Akila confirmed that reusing the partner booking components works for him. Admin
 - **Amounts:** in the currency the traveller paid, with the approximate LKR underneath, plus the payment state. Flags show unanswered messages, refunds, a hit to the partner's response rate, and cancellations that count towards the 3%.
 - **Pages:** 10 per page here, with numbered pages. Each row opens A8.1.
 
+## Admin bookings list on phones (10 Dec)
+
+Akila asked how the list works on phones without sideways scrolling. **A8.3–A8.7** answer that.
+
+- **Rows become cards (A8.3, 390 wide):** each card shows the traveller and reference with the amount and approximate LKR, then the status pill with who did it and how, then the listing and partner, then the trip date, payment state and any flag. Tapping a card opens A8.1.
+- **Checked at 320 wide (A8.4):** nothing is cut off; long names and listings wrap instead.
+- **Status chips become one dropdown** ("All bookings · 1,284"), next to a **Filters** button.
+- **Filters open in a bottom sheet (A8.5):** status, who did it, trip date, partner, type and paid-in currency, with Reset and "Show 1,284 bookings".
+- **Applied filters show as chips that wrap (A8.6),** each with a remove button.
+- **Pages become "Show 10 more".**
+- Text uses the whole-pixel type scale from Akila's 9 Dec guideline. The main button uses #D4431A so its white text passes contrast.
+- The same card pattern can be used for the other admin tables (payouts, partners, changes to review).
+
 ## Akila's answers (9 Dec), applied
 
 - **Pay later:** there is no deposit. A booking is either paid in full or with buy now, pay later. The checkout already works this way; his sample deposit receipt (R5) doesn't apply.

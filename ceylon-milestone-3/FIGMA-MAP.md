@@ -46,7 +46,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A5 | Admin · automatic refund checks |
 | A6 | Admin · payouts and wallets, six-wallet table (A6.2) |
 | A7 | Admin · on a phone |
-| A8 | Admin · booking page: the partner's booking page plus admin-only panels (6 Dec) |
+| A8 | Admin · bookings list (A8.0), booking page (A8.1), status (A8.2), list on phones (A8.3–A8.7, 10 Dec) |
 | D | Dark mode examples |
 | C1 | Components with every state, and the developer read-me boards |
 | B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
