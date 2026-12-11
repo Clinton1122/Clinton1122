@@ -39,6 +39,8 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | P8 | Partner · Money: payouts, statements by year (P8.3), bank details, upcoming month (P8.7). Documents in LKR with the VAT box: monthly statement pages 1 and 2 (P8.6), payout remittance (P8.9), commission invoice (P8.10) |
 | P9 | Partner · Account |
 | P10 | Partner · Date changes: offer, tell the other side, answer (7 Dec) |
+| J | Partner joining: business setup J5–J15 (11 Dec), after submitting J0–J4 (9 Dec) |
+| L | Partner · add an experience and send it for review, L0–L10 (11 Dec) |
 | A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |

@@ -1,0 +1,465 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Add an experience</title><!--V2CSS--><!--PCSS--><style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
+.zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
+.zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
+.zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+.zneed.hot{border:2px solid var(--pri);padding:19px 21px;background:#fff}
+.zneed .k2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--pri-t)}
+.zneed h3{font-size:18px;font-weight:800;margin-top:6px}
+.zneed p{font-size:14px;color:var(--body);margin-top:4px;line-height:1.5}
+.zneed q{display:block;font-size:15px;color:var(--ink);margin-top:8px;quotes:"“" "”";line-height:1.5}
+.zneed .clk{text-align:right}
+.zneed .clk b{display:block;font-family:var(--h);font-size:30px;letter-spacing:-.6px;color:var(--bad);line-height:1}
+.zneed .clk small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 12px}
+.ztl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 22px}
+.ztl .row{display:grid;grid-template-columns:96px 64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ztl .row:last-child{border-bottom:0}
+.ztl .tm{font-family:var(--h);font-size:22px;font-weight:700;letter-spacing:-.3px}
+.ztl .tm small{display:block;font-family:var(--t);font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0}
+.ztl img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ztl b{display:block;font-size:15.5px}
+.ztl .sub2{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.ztl .row.past{opacity:.55}
+.zp{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.zp.neu{background:var(--neu-bg);color:var(--neu)}.zp.info{background:var(--info-bg);color:var(--info)}.zp.ok{background:var(--ok-bg);color:var(--ok)}.zp.warn{background:var(--warn-bg);color:var(--warn)}.zp.bad{background:var(--bad-bg);color:var(--bad)}.zp.act{background:var(--pri);color:#fff}
+.zside{display:flex;flex-direction:column;gap:14px}
+.zbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.zbox h3{font-size:15px;font-weight:800}
+.zbox .big2{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.6px;margin-top:6px}
+.zbox p{font-size:13.5px;color:var(--body);line-height:1.5;margin-top:6px}
+.zbox .kv{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--line);color:var(--body)}
+.zbox .kv b{color:var(--ink)}
+.zwx{background:var(--info-bg);border:0}
+.zwx h3{color:var(--info);display:flex;gap:8px;align-items:center}
+.zfil{display:flex;gap:8px;align-items:center;margin-top:24px}
+.zchip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:13.5px;font-weight:700;color:var(--body)}
+.zchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.zsearch{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:300px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;color:var(--mut)}
+.zday{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+.zday b{font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zday span{font-size:13.5px;color:var(--mut);font-weight:600}
+.zreq{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 20px 8px;margin-top:22px}
+.zreqh{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.zreqh b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zreqh span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.zrq{display:grid;grid-template-columns:56px 1fr 140px 130px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.zrq:last-child{border-bottom:0}
+.zrq img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zrq b{display:block;font-size:15px}
+.zrq small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrq .amt{text-align:right;font-weight:800;font-size:15px}
+.zrq .amt small{font-weight:600}
+.zct{text-align:right}.zct b{font-family:var(--h);font-size:20px;color:var(--bad)}
+.zacts{display:flex;gap:8px}
+.zcanc{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.zcanc .q3{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tcf{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#FFF1A8;color:#5C4A00;font-size:11.5px;font-weight:800;margin-left:6px;white-space:nowrap}
+.zbr{display:grid;grid-template-columns:84px 56px 1.4fr 1fr 150px 130px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:8px}
+.zbr .tm{font-family:var(--h);font-size:19px;font-weight:700}
+.zbr img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zbr b{display:block;font-size:15px}
+.zbr small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zbr .amt{text-align:right;font-weight:800;font-size:15px}
+.zbr .amt small{font-weight:600}
+.zcrumb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--body)}
+.zcrumb svg{transform:rotate(180deg)}
+.zhero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:14px}
+.zhero h1{font-family:var(--h);font-size:34px;letter-spacing:-.6px;line-height:1.1}
+.zhero p{font-size:15px;color:var(--mut);margin-top:6px}
+.zhero p b{color:var(--ink)}
+.zbg{display:grid;grid-template-columns:1fr 400px;gap:28px;margin-top:24px;align-items:start}
+.zfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.zfacts div{padding:16px 18px;border-left:1px solid var(--line)}
+.zfacts div:first-child{border-left:0}
+.zfacts small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.zfacts b{display:block;font-size:16px;margin-top:4px}
+.zfacts span{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.ztrack{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:30px}
+.ztrack i{display:block;height:6px;border-radius:3px}
+.ztrack b{display:block;font-size:13px;margin-top:8px}
+.ztrack small{display:block;font-size:12px;color:var(--mut)}
+.zmk{position:absolute;top:-26px;transform:translateX(-50%);height:22px;padding:0 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.zwho{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center}
+.zav{width:52px;height:52px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:16px}
+.zwho b{display:block;font-size:16px}.zwho small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.zquiet{margin-top:40px;padding:22px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut)}
+.zquiet b{color:var(--body);font-weight:700}
+.zquiet .q2{color:var(--body);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zalt{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:10px}
+.zalt .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--pri-t);display:grid;place-items:center}
+.zalt b{display:block;font-size:16px}
+.zalt small{display:block;font-size:13.5px;color:var(--body);margin-top:3px;line-height:1.45}
+.zlast{margin-top:28px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--body)}
+.zlast b{color:var(--ink)}
+.zform{max-width:760px}
+.zf{margin-top:22px}
+.zf label{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.zf label span{font-weight:500;color:var(--mut)}
+.zf .h{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.zsel{height:48px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}
+.zin{height:52px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:700;letter-spacing:.6px}
+.zin.ok{border:2px solid var(--ok)}
+.zta{border:1px solid var(--inp);border-radius:12px;background:#fff;padding:12px 14px;font-size:14.5px;line-height:1.55;min-height:96px;color:var(--ink)}
+.zcons{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zcons .t2{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800}
+.zcons ul{list-style:none;padding:8px 22px 14px}
+.zcons li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--body)}
+.zcons li:last-child{border-bottom:0}
+.zcons li b{color:var(--ink)}
+.zchk{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14px;line-height:1.5;color:var(--body)}
+.zchk i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.zbar{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.zlist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.zl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zl img{width:100%;height:170px;object-fit:cover;display:block}
+.zl .b2{padding:16px 18px 18px}
+.zl b{display:block;font-size:16px;line-height:1.3;margin-top:8px}
+.zl small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.zl .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--body)}
+.zl .meta b{display:inline;font-size:13.5px;margin:0}
+.zl.draft{border-style:dashed}
+.zprog{height:6px;border-radius:3px;background:var(--tray);margin-top:12px;overflow:hidden}
+.zprog i{display:block;height:100%;background:var(--ink)}
+.zmsg{display:grid;grid-template-columns:340px 1fr 320px;height:760px;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zinbox{border-right:1px solid var(--line)}
+.zinbox .it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.zinbox .it.on{background:var(--page);box-shadow:inset 3px 0 0 var(--pri)}
+.zinbox .av2{width:40px;height:40px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:13px}
+.zinbox .av2.cn{background:var(--tint);color:var(--pri-t)}
+.zinbox b{display:block;font-size:14.5px}
+.zinbox small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.zinbox p{font-size:13px;color:var(--body);margin-top:4px;line-height:1.4}
+.zinbox .tm3{font-size:12px;color:var(--mut);font-weight:700;text-align:right}
+.zinbox .tm3 em{display:block;margin-top:6px;margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.zthr{display:flex;flex-direction:column}
+.zthr .th2{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.zthr .th2 b{font-size:16px}
+.zthr .th2 small{display:block;font-size:12.5px;color:var(--mut)}
+.zbub{flex:1;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--page)}
+.zb{max-width:420px;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line)}
+.zb.me2{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}
+.zb small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}
+.zb.me2 small{color:rgba(255,255,255,.7)}
+.zsys{align-self:center;font-size:12.5px;color:var(--mut);font-weight:700}
+.zcomp{border-top:1px solid var(--line);padding:14px 18px}
+.zqr{display:flex;gap:8px;flex-wrap:wrap}
+.zqr span{height:32px;padding:0 12px;border-radius:999px;background:var(--page);border:1px solid var(--line);font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--body)}
+.zbox2{display:flex;gap:10px;margin-top:10px;align-items:flex-end}
+.zbox2 .ta3{flex:1;min-height:52px;border:1px solid var(--inp);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink)}
+.zctx{border-left:1px solid var(--line);padding:18px 20px;background:#FBFAF8}
+.zctx img{width:100%;height:130px;border-radius:14px;object-fit:cover}
+.zctx b{display:block;font-size:15px;margin-top:12px}
+.zctx small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.zctx .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--body);margin-top:6px}
+.zctx .kv b{display:inline;font-size:13.5px;margin:0}
+.zst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:28px;align-items:start}
+.zsm{display:grid;grid-template-columns:150px minmax(0,1fr) 110px 130px 96px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
+.zsm b{color:var(--ink);font-size:15px}
+.zsm .n2{text-align:right;color:var(--ink);font-weight:700}
+.zsm small{display:block;font-size:12.5px;color:var(--mut)}
+.zsm small.vt{color:var(--warn);font-weight:700;margin-top:2px}.zsm small.vt b{font-size:12.5px;color:var(--warn)}
+.zbank{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
+.zbank .bi{width:56px;height:56px;border-radius:14px;background:var(--neu-bg);display:grid;place-items:center}
+.zacc{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:28px;align-items:start}
+.zsub{display:flex;flex-direction:column;gap:2px}
+.zsub span{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body)}
+.zsub span.on{background:#fff;color:var(--ink);font-weight:800;border:1px solid var(--line)}
+.zsec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.zsec+.zsec{margin-top:16px}
+.zsec h2{font-size:18px;font-weight:800}
+.zsec .lead{font-size:14px;color:var(--mut);margin-top:4px}
+.zfg{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
+.zfg label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.zfg .v2{height:46px;border:1px solid var(--inp);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:14.5px;background:#fff}
+.zfg .v2.ro{background:var(--page);color:var(--body)}
+.ztbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ztbl th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ztbl td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body)}
+.ztbl td b{color:var(--ink)}
+.ztog{width:40px;height:24px;border-radius:999px;background:var(--ok);position:relative;display:inline-block;vertical-align:middle}
+.ztog::after{content:none}
+.ztog i{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.ztog.off{background:var(--inp)}.ztog.off i{right:auto;left:3px}
+.zmsgh{display:grid;grid-template-columns:1fr 80px 80px;gap:10px;font-size:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.zmsgh b{display:block}.zmsgh small{display:block;font-size:12.5px;color:var(--mut)}
+.zmsgh .c{text-align:center}
+.zph{padding:16px;flex:1;overflow:hidden}
+.zph .hi{font-family:var(--h);font-size:26px;font-weight:700;letter-spacing:-.4px}
+.zph .hi2{font-size:14.5px;color:var(--body);margin-top:4px}
+.zpn{background:#fff;border:2px solid var(--pri);border-radius:18px;padding:14px 16px;margin-top:14px}
+.zpn .k2{font-size:12px;font-weight:800;color:var(--pri-t)}
+.zpn b{display:block;font-size:16px;margin-top:4px}
+.zpn .r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.zpn .r2 strong{font-family:var(--h);font-size:22px;color:var(--bad)}
+.zpn2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.zpn2 .k2{font-size:12px;font-weight:800;color:var(--mut)}
+.zpn2 b{display:block;font-size:15px;margin-top:4px}
+.zpn2 p{font-size:13.5px;color:var(--body);margin-top:4px}
+.zpt{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.zpt .tm{font-family:var(--h);font-size:17px;font-weight:700}
+.zpt b{display:block;font-size:14.5px}.zpt small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+</style><style>
+.kt{display:flex;align-items:center;gap:12px;height:64px;padding:0 32px;background:#fff;border-bottom:1px solid var(--line)}.kt>svg{height:24px;width:auto}
+.kt-tag{font-size:12px;line-height:1;font-weight:700;color:var(--mut);padding-left:12px;border-left:1px solid var(--line)}.kt-ttl{font-size:15px;line-height:1.4;font-weight:700;margin-left:8px}.kt-sp{flex:1}
+.kt-sv{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.4;color:var(--ok);font-weight:700}
+.kb{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:14px;line-height:1.4;font-weight:700;color:var(--ink);white-space:nowrap}
+.kb.pri{background:#D4431A;border-color:#D4431A;color:#fff}.kb.ghost{border-color:transparent}.kb.dis{background:#E7E5E4;border-color:#E7E5E4;color:#78716C}.kb.sm{min-height:36px;padding:4px 16px;font-size:13px}.kb.blk{background:var(--ink);border-color:var(--ink);color:#fff}
+.kw{display:grid;grid-template-columns:240px minmax(0,1fr) 360px;gap:32px;padding:32px 40px 0;align-items:start}.kw.two{grid-template-columns:240px minmax(0,1fr)}
+.kh{margin-bottom:24px}.kh .k2{font-size:13px;line-height:1.4;font-weight:700;color:#C43D12;letter-spacing:.04em;text-transform:uppercase}.kh h1{font-family:var(--h);font-size:32px;line-height:1.15;letter-spacing:-.01em;margin-top:4px}.kh p{font-size:15px;line-height:1.55;color:var(--body);margin-top:8px;max-width:640px}
+.ks{display:flex;flex-direction:column;gap:4px;position:sticky;top:0}.ks-hd{font-size:13px;line-height:1.4;color:var(--mut);margin-bottom:8px}.ks-hd b{display:block;font-size:15px;color:var(--ink)}
+.ks-bar{height:6px;border-radius:3px;background:var(--tray);overflow:hidden;margin:8px 0 16px}.ks-bar i{display:block;height:100%;background:var(--ok)}
+.ks-i{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:8px 12px;border-radius:12px}.ks-i i{width:28px;height:28px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--mut);background:#fff}
+.ks-i b{display:block;font-size:14px;line-height:1.4}.ks-i small{display:block;font-size:12px;line-height:1.4;color:var(--mut)}
+.ks-i.done i{background:var(--ok);border-color:var(--ok);color:#fff}.ks-i.now{background:#fff;border:1px solid var(--line)}.ks-i.now i{border-color:#D4431A;background:#D4431A;color:#fff}.ks-i.next b{color:var(--mut)}.ks-i.err i{background:#FEF3C7;border-color:#F59E0B;color:#92400E}
+.kx{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px}.kx-h{margin-bottom:16px}.kx-h h2{font-size:20px;line-height:1.4;font-weight:800;display:flex;align-items:center;gap:8px}.kx-h p{font-size:14px;line-height:1.55;color:var(--mut);margin-top:4px}
+.ktag{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1EFEC;color:#44403C}.ktag.public{background:#EFF5FF;color:#1E4FA8}.ktag.optional{background:#F1EFEC;color:#57534E}.ktag.required{background:#FDF1EA;color:#C43D12}
+.kf{margin-top:20px}.kf:first-child{margin-top:0}.kf-l{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.kf-l label{font-size:14px;line-height:1.4;font-weight:700}.kf-o{font-style:normal;font-size:12px;line-height:1.4;color:var(--mut)}.kf-c{margin-left:auto;font-size:12px;line-height:1.4;color:var(--mut)}
+.kf-h{font-size:13px;line-height:1.55;color:var(--mut);margin-top:8px}.kf-e{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.55;color:#B45309;font-weight:700;margin-top:8px}
+.ki{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:15px;line-height:1.4;color:var(--ink)}.ki .ph{color:#78716C}.ka{align-items:flex-start;line-height:1.55}
+.kf.bad .ki{border:2px solid #F59E0B;background:#FFFDF5}.ki.fo{border:2px solid var(--ink)}.ki.ro{background:#FAFAF9;color:var(--body)}
+.kr2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.kr2 .kf,.kr3 .kf{margin-top:20px}
+.kc{display:flex;flex-wrap:wrap;gap:8px}.kc span{min-height:36px;display:inline-flex;align-items:center;padding:4px 12px;border:1px solid var(--inp);border-radius:999px;font-size:14px;line-height:1.4;background:#fff}.kc span.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.ko{display:grid;gap:12px}.ko-c{position:relative;border:1px solid var(--inp);border-radius:16px;padding:16px 16px 16px 48px;background:#fff}.ko-c.on{border:2px solid var(--ink);padding:15px 15px 15px 47px;background:#FAFAF9}
+.ko-r{position:absolute;left:16px;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid var(--inp)}.ko-c.on .ko-r{border:6px solid var(--ink)}.ko-c b{display:block;font-size:15px;line-height:1.4}.ko-c small{display:block;font-size:13px;line-height:1.55;color:var(--body);margin-top:4px}.ko-c em{display:block;font-style:normal;font-size:12px;line-height:1.4;color:var(--mut);margin-top:8px}
+.kg{display:inline-flex;border:1px solid var(--inp);border-radius:12px;overflow:hidden}.kg span{white-space:nowrap;min-height:44px;display:flex;align-items:center;padding:8px 20px;font-size:14px;line-height:1.4;font-weight:700;border-left:1px solid var(--inp)}.kg span:first-child{border-left:0}.kg span.on{background:var(--ink);color:#fff}
+.ku{border:2px dashed var(--inp);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#FAFAF9}.ku svg{width:24px;height:24px;color:var(--mut)}.ku b{font-size:14px;line-height:1.4}.ku small{font-size:13px;line-height:1.55;color:var(--mut)}
+.kfr{display:grid;grid-template-columns:24px 1fr auto auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}.kfr svg{color:var(--mut)}.kfr b{display:block;font-size:14px;line-height:1.4}.kfr small{display:block;font-size:12px;line-height:1.4;color:var(--mut)}
+.kfr-s{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#E7F4EC;color:#1F6B3D}.kfr.bad{border-color:#F59E0B;background:#FFFDF5}.kfr.bad .kfr-s{background:#FEF3C7;color:#92400E}.kfr.up .kfr-s{background:#EFF5FF;color:#1E4FA8}.kfr-x{font-size:13px;line-height:1.4;font-weight:700;text-decoration:underline}
+.kn{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:12px 16px;border-radius:12px;background:#F5F3F0;font-size:13px;line-height:1.55;color:var(--body);margin-top:16px}.kn-i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:11px;font-weight:900;font-style:normal;color:var(--mut);margin-top:1px}.kn.warn .kn-i{color:#B45309}.kn.ok .kn-i{color:var(--ok)}.kn.blue .kn-i{color:#1E4FA8}.kn b{color:var(--ink)}
+.kn.warn{background:#FFFBEB;border:1px solid #F5DFA3}.kn.warn svg{color:#B45309}.kn.ok{background:#F0F8F3;border:1px solid #CBE6D5}.kn.ok svg{color:var(--ok)}.kn.blue{background:#F3F7FF;border:1px solid #D6E3FA}.kn.blue svg{color:#1E4FA8}
+.kft{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;padding:16px 0 40px;margin-top:8px}.kft-l{flex:1;text-align:right;font-size:13px;line-height:1.55;color:var(--mut)}.kft-l b{color:var(--ink)}
+.kp{position:sticky;top:0}.kp-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;line-height:1.4;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}.kp-h span{text-transform:none;letter-spacing:0;font-weight:600}
+.kpc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.kpc .cv{height:120px;background:#EAE6E1;display:block;width:100%;object-fit:cover}.kpc .av{margin:-32px 0 0 20px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#D6D3D1;display:block}
+.kpc .bd{padding:8px 20px 20px}.kpc h3{font-size:18px;line-height:1.4;font-weight:800}.kpc .mt{font-size:13px;line-height:1.55;color:var(--mut)}.kpc p{font-size:13px;line-height:1.55;color:var(--body);margin-top:8px}
+.kbd{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.kbd span{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1EFEC;color:#44403C}.kbd span.g{background:#E7F4EC;color:#1F6B3D}
+.kpl{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.55;color:var(--mut);margin-top:12px;padding:12px 16px;border-radius:12px;background:#F5F3F0}
+.kck{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}.kck h4{font-size:15px;line-height:1.4;font-weight:800}.kck-i{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:13px;line-height:1.55;padding:8px 0;border-top:1px solid var(--line);color:var(--body)}.kck-i:first-of-type{border-top:0}
+.kck-i i{width:20px;height:20px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;color:#fff}.kck-i.ok i{background:var(--ok);border-color:var(--ok)}.kck-i.ok span{color:var(--mut)}.kck-i em{font-style:normal;font-size:12px;color:var(--mut)}.kck-i.miss em{color:#B45309;font-weight:700}
+.kcb{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.55;color:var(--body)}.kcb i{width:24px;height:24px;border-radius:6px;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;font-weight:900}.kcb.on i{background:var(--ink);border-color:var(--ink)}
+.krv{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}.krv:first-child{border-top:0;padding-top:0}.krv i{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}.krv.opt i{background:#F1EFEC;color:#57534E}
+.krv b{display:block;font-size:15px;line-height:1.4}.krv small{display:block;font-size:13px;line-height:1.55;color:var(--body);margin-top:4px}.krv .lnk{font-size:14px;font-weight:700;text-decoration:underline}
+.lnk{color:var(--ink);font-weight:700;text-decoration:underline}.lnko{color:#C43D12;font-weight:700;text-decoration:underline}
+.kerr{border:1px solid #F5DFA3;background:#FFFBEB;border-radius:16px;padding:16px 20px;margin-bottom:16px}.kerr b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.4}.kerr svg{color:#B45309}.kerr ul{margin:8px 0 0 28px;font-size:14px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:4px}.kerr li span{text-decoration:underline;font-weight:700;color:var(--ink)}
+.kdoc{padding:64px 80px 80px}.kdoc .k{font-size:13px;line-height:1.4;font-weight:700;color:#C43D12;letter-spacing:.04em;text-transform:uppercase}.kdoc h1{font-family:var(--h);font-size:40px;line-height:1.15;margin-top:8px}.kdoc .lede{font-size:18px;line-height:1.55;color:var(--body);margin-top:16px;max-width:900px}
+.kdoc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}.kdoc h2{font-size:20px;line-height:1.4;font-weight:800}.kdoc ul{margin-top:12px;padding-left:20px;font-size:15px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:8px}.kdoc ul b{color:var(--ink)}
+.kdoc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;line-height:1.55}.kdoc td,.kdoc th{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--body)}.kdoc th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;border-top:0}.kdoc td b{color:var(--ink)}
+.phone{height:auto!important;min-height:844px;background:#F7F5F2!important;position:relative;overflow:hidden}
+.mt3{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);min-height:56px}.mt3>svg{height:20px;width:auto}.mt3 .sp{flex:1}.mt3 .sv{font-size:12px;line-height:1.4;color:var(--ok);font-weight:700}
+.mst{padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}.mst b{font-size:14px;line-height:1.4}.mst small{font-size:12px;line-height:1.4;color:var(--mut);margin-left:4px}.mst .ks-bar{margin:8px 0 0}
+.mb{padding:16px}.mb .kx{padding:16px;border-radius:16px}.mb .kx-h h2{font-size:18px}.mb .kr2{grid-template-columns:1fr}
+.mfb{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px 24px;background:#fff;border-top:1px solid var(--line)}.mfb .kb{flex:1}.mfb .kb:first-child{flex:0 0 auto}
+.mpv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;background:#EFF5FF;color:#1E4FA8;font-size:14px;line-height:1.4;font-weight:700;margin-bottom:12px}
+</style><style>
+.side a.lk{color:#A1A1AA}.side a.lk svg{color:#D4D4D8}.lkm{margin-left:auto;font-size:11px;font-weight:700;color:#A1A1AA;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1fr 540px;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 32px}.hero h1{font-family:var(--h);font-size:30px;letter-spacing:-.5px;margin-top:10px;line-height:1.15}.hero p{font-size:15px;color:var(--body);margin-top:8px;line-height:1.55}
+.hero.amb{background:#FFFBEB;border-color:#F5DFA3}.hero.grn{background:#F0F8F3;border-color:#CBE6D5}
+.pill4{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#EFF5FF;color:#1E4FA8}.pill4.amb{background:#FEF3C7;color:#92400E}.pill4.grn{background:#DCF2E4;color:#1F6B3D}
+.tl2{display:grid;grid-template-columns:repeat(4,1fr)}.t{position:relative;padding-top:34px;font-size:12.5px}.t i{position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;color:#fff;z-index:1}.t:not(:last-child)::after{content:"";position:absolute;top:11px;left:24px;right:0;height:2px;background:var(--inp)}
+.t.done i{background:var(--ok);border-color:var(--ok)}.t.done::after{background:var(--ok)}.t.now i{border:6px solid var(--pri)}.t b{display:block;font-size:13.5px}.t span{color:var(--mut)}.t.next b{color:var(--mut)}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;margin-top:20px;align-items:start}
+.card2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}.ch h2{font-size:18px;font-weight:800}.ch p{font-size:13.5px;color:var(--mut);margin-top:2px}
+.prog{text-align:right;min-width:140px}.prog b{font-size:15px}.prog span{font-size:12.5px;color:var(--mut);margin-left:4px}.bar4{height:6px;background:var(--tray);border-radius:3px;overflow:hidden;margin-top:6px}.bar4 i{display:block;height:100%;background:var(--ok)}
+.tk{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.tk .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}.tk.done .ck{background:var(--ok);border-color:var(--ok)}.tk.done b{color:var(--mut);text-decoration:line-through}.tk b{font-size:15px}.tk small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.tg3{font-style:normal;font-size:11px;font-weight:800;color:var(--pri);background:#FDF1EA;border-radius:6px;padding:2px 7px;margin-left:6px;text-decoration:none;display:inline-block}
+.dr{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;border:1px dashed var(--inp);border-radius:16px;padding:14px 16px;margin-top:8px}.drp{width:52px;height:52px;border-radius:12px;background:#FDF1EA;display:grid;place-items:center;color:var(--pri)}.dr b{font-size:15px}.dr small{display:block;font-size:13px;color:var(--mut)}
+.dr.big{grid-template-columns:120px 1fr auto;border-style:solid}.dr.big img{width:120px;height:84px;object-fit:cover;border-radius:12px}
+.pp{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding-bottom:16px}.pp .cv img{width:100%;height:110px;object-fit:cover;display:block}.pp .av{margin:-30px 0 0 18px}.pp .av img{width:60px;height:60px;border-radius:50%;border:3px solid #fff;object-fit:cover}.pp b,.pp small,.pp p,.pp .link{display:block;margin:0 18px}.pp b{font-size:16px;margin-top:6px}.pp small{font-size:12.5px;color:var(--mut)}.pp p{font-size:13px;color:var(--body);margin-top:6px}.pp .link{font-size:13px;margin-top:8px}
+.okk{color:var(--ok)!important}.mut2{color:var(--mut)!important;font-weight:600}.wrn2{color:#B45309!important}.fn4{font-size:13px;color:var(--body);margin-top:10px;line-height:1.5}
+.ul3{margin:8px 0 0 18px;font-size:13.5px;color:var(--body);display:flex;flex-direction:column;gap:6px}
+.fx{border:1px solid #F5DFA3;background:#FFFDF5;border-radius:16px;padding:14px 16px;margin-top:10px}.fx.ok{border-color:#CBE6D5;background:#F7FBF8}.fxh{display:flex;gap:10px;align-items:center}.fxh b{font-size:15px}.rn{font-size:13.5px;color:var(--body);margin:8px 0 10px;font-style:italic}
+.rsb{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);font-weight:700}.btn.dis{opacity:.45}
+.ul2{margin-top:12px;padding-left:18px;font-size:15px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:10px}.ul2 b{color:var(--ink)}
+.phh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}.phh svg{height:22px;width:auto}
+.phb{padding:16px}.h2p{font-family:var(--h);font-size:22px;margin-top:8px;line-height:1.2}.pp2{font-size:14px;color:var(--body);margin-top:4px}
+.tlm{margin:14px 0;display:flex;flex-direction:column;gap:8px;font-size:13.5px}.tlm div{display:flex;align-items:center;gap:10px;color:var(--mut)}.tlm i{width:18px;height:18px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}.tlm .done{color:var(--ink)}.tlm .done i{background:var(--ok);border-color:var(--ok)}.tlm .now{color:var(--ink);font-weight:700}.tlm .now i{border:5px solid var(--pri)}
+.card2.sm2{padding:12px 14px}.ttl{font-size:14px}.sm2 .tk{grid-template-columns:24px 1fr auto;gap:10px}.sm2 .tk b{font-size:14px}.sm2 .tg3{display:none}
+.kvp{display:flex;justify-content:space-between;font-size:13.5px;margin-top:14px;color:var(--body)}
+
+.lph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lph.m{grid-template-columns:repeat(3,1fr)}.lph-i{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#EAE6E1}.lph-i img{width:100%;height:100%;object-fit:cover;display:block}
+.lph-i span{position:absolute;left:8px;top:8px;font-size:12px;line-height:1;font-weight:700;background:#fff;border-radius:999px;padding:4px 8px}.lph-i.add{border:2px dashed var(--inp);background:#FAFAF9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut)}.lph-i.add small{font-size:13px}
+.lhl{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.lhl .ki{width:100%}
+.lpr{margin-top:20px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#FAFAF9}.lpr-h{font-size:14px;line-height:1.4;font-weight:800;margin-bottom:8px}.lpr-r{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.55;color:var(--body);padding:4px 0}.lpr-r b{color:var(--ink);text-align:right}.lpr-r b small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.lpr-r.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700;color:var(--ink)}.lpr-r.g b{color:#1F6B3D}
+.lfq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:8px}.lfq b{font-size:14px;line-height:1.4}.lfq p{font-size:13px;line-height:1.55;color:var(--body);margin-top:4px}
+.ltr{margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.ltr-h,.ltr-r{display:grid;grid-template-columns:1fr 160px 64px;gap:12px;width:100%;align-items:center}.ltr-h span{font-size:13px;line-height:1.4;font-weight:700;color:var(--mut)}
+.lad{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.lad b{font-size:15px;line-height:1.4}.lad small{display:block;font-size:13px;line-height:1.55;color:var(--mut)}
+.lul{margin:0 0 0 20px;font-size:14px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:4px}
+.lr{display:grid;grid-template-columns:88px 1fr auto auto 24px;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.lr img{width:88px;height:64px;border-radius:12px;object-fit:cover}.lr b{display:block;font-size:15px;line-height:1.4}.lr small{display:block;font-size:13px;line-height:1.55;color:var(--mut)}.lr small.lr-s{color:var(--body)}
+.pill4.gry{background:#F1EFEC;color:#44403C}
+</style></head><body><!--SPRITE--><svg width="0" height="0" style="position:absolute"><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg><div class="fig-frame doc" id="l0" data-name="L0 · Notes · adding an experience and sending it for review" style="width:1440px;background:#fff"><div class="kdoc">
+<div class="k">Partner · listing submission</div><h1>Add an experience and send it for review</h1>
+<p class="lede">These screens follow the live 4-step "Add Experience" form, so the fields stay the same for development. We filled in every step on 11 Dec with our own test draft (not submitted). The changes make the requirements visible before Continue, add a review step, and cover what happens after submitting.</p>
+<div class="cols"><div><h2>Screens</h2><ul>
+<li><b>L1 Basics</b>: title, type, description, highlights, search words, start and meeting point, photos.</li>
+<li><b>L2 Itinerary and price</b>: private or group, format, start and length, who can join, price with what travellers pay and what you receive.</li>
+<li><b>L3 What's included</b>: how guests join, inclusions, fitness, insurance, FAQs.</li>
+<li><b>L4 Policies and booking</b>: instant or accept each one, booking cutoff, cancellation (presets or your own tiers), add-ons, terms.</li>
+<li><b>L5 Review and submit</b>, <b>L6 With our team</b>, <b>L7 Needs changes</b>, <b>L8 Live</b>.</li>
+<li><b>L9, L10 Phone</b>: basics with photos, and price.</li></ul></div>
+<div><h2>What changes from the live form</h2><ul>
+<li><b>Limits shown up front.</b> Live says "Minimum 5 photos recommended", then blocks with "Upload at least 5 files"; the 400-character description minimum only appears as an error.</li>
+<li><b>Price in the price step.</b> Live sets the price in Itinerary, then currency and payment in "Pricing". Currency now sits next to the price, with "Travellers pay" and "You receive".</li>
+<li><b>Step 4 is renamed</b> "Policies and booking", and the custom cancellation tiers sit inside "Your own" instead of a text box plus a separate card.</li>
+<li><b>Booking cutoff</b> (from P7.2) next to the approval choice; "accept each one" needs 24 h.</li>
+<li><b>A review step</b> with a preview, what our team checks and a decision date. Live submits straight from step 4.</li>
+<li><b>Paid promotion</b> ("Highlight this listing for $20/month") moves out of the form to after the listing is live.</li></ul></div>
+<div><h2>Questions for Akila</h2><ul>
+<li><b>LKR as a listing currency.</b> Travellers can't pay in LKR. Should partners still be able to price in LKR (shown converted)?</li>
+<li><b>Editing while in review.</b> The design keeps the place in the queue. Does the backend allow edits to a submitted listing?</li>
+<li><b>Editing a live listing.</b> Which changes need review? Suggested: price, policy and itinerary.</li>
+<li><b>Review time.</b> "Within 1 business day" is assumed.</li>
+<li><b>Admin side.</b> The new-listing review can reuse Changes to review (A4.2) with the whole listing marked as new.</li></ul></div></div></div></div><div class="fig-frame screen" id="l1" data-name="L1 · Add an experience · step 1 basics · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved 1 min ago</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>0 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:0%"></i></div><div class="ks-i now"><i>1</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i next"><i>2</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i next"><i>3</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i next"><i>4</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kh"><div class="k2">Step 1 of 5</div><h1>Basics</h1><p>What travellers see first in search: the title, the story, where it happens and the photos.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Title and type</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Title</label><span class="kf-c">56 / 80</span></div><div class="ki ">Tea country walk from Hatton, with breakfast on an estate</div><p class="kf-h">Say what it is and where. Example: "Sunrise safari in Yala National Park".</p></div><div class="kf"><div class="kf-l"><label>Type of experience</label></div><div class="ki ksl">Tours and walks<svg class="i s"><use href="#dn"/></svg></div><p class="kf-h">Choose the closest match. Travellers browse by type.</p></div><div class="kf"><div class="kf-l"><label>Description</label><span class="kf-c"><b style="color:#1F6B3D">612</b> of 400 minimum ✓</span></div><div class="ki ka " style="min-height:140px">Start in Hatton at 7 AM and walk up through the Dunkeld estate with a guide who grew up here. Stop at a tea pickers' line house for a cup and a chat, then walk the ridge with views over Castlereagh reservoir. Breakfast is served on the estate bungalow's veranda…</div><p class="kf-h">What will guests see, do and taste? What makes it different?</p></div><div class="kf"><div class="kf-l"><label>Highlights</label></div><div class="lhl"><div class="ki">Walk through a working tea estate with a local guide <svg class="i s"><use href="#x"/></svg></div><div class="ki">Breakfast on a planter's bungalow veranda <svg class="i s"><use href="#x"/></svg></div><div class="ki">Views over Castlereagh reservoir <svg class="i s"><use href="#x"/></svg></div><span class="kb sm"><svg class="i s"><use href="#plus"/></svg>Add a highlight</span></div><p class="kf-h">3 to 6 short lines, shown as bullet points.</p></div><div class="kf"><div class="kf-l"><label>Search words</label></div><div class="kc"><span class="on">✓ tea</span><span class="on">✓ hiking</span><span class="on">✓ breakfast</span><span class="on">✓ Hatton</span><span class="">+ Add</span></div><p class="kf-h">Words travellers might search for. At least one.</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Where it happens</h2><p></p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>Starts at</label></div><div class="ki ">Hatton railway station <svg class="i s"><use href="#compass"/></svg></div></div><div class="kf"><div class="kf-l"><label>Ends at</label></div><div class="ki ro">Hatton railway station <svg class="i s"><use href="#compass"/></svg></div></div></div><div class="kcb on" style="margin-top:12px"><i>✓</i><span>Ends where it starts</span></div><div class="kf"><div class="kf-l"><label>Meeting point</label><span class="kf-c">118 / 500</span></div><div class="ki ka " style="min-height:80px">Outside the station ticket office. Your guide wears a green Hill Country Walks shirt and holds a sign with your name.</div><p class="kf-h">What guests look for when they arrive.</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Photos</h2><p>At least 5. The first one is the cover in search.</p></div></div><div class="lph"><div class="lph-i"><img src="@img:pidurangala:300" alt=""><span>Cover</span></div><div class="lph-i"><img src="@img:ella-nine-arch:300" alt=""></div><div class="lph-i"><img src="@img:kandy-temple:300" alt=""></div><div class="lph-i"><img src="@img:adams-peak:300" alt=""></div><div class="lph-i"><img src="@img:sigiriya:300" alt=""></div><div class="lph-i"><img src="@img:galle-fort:300" alt=""></div><div class="lph-i add"><svg class="i"><use href="#plus"/></svg><small>Add more</small></div></div><p class="kf-h"><b style="color:#1F6B3D">6 photos ✓</b> · Drag to reorder. JPG, PNG, WEBP or MP4, up to 50 MB each. Bright, wide photos of the real experience get the most bookings.</p></div>
+<div class="kft"><span></span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to itinerary and price</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>This step</h4><div class="kck-i ok"><i>✓</i><span>Title</span><em>56 / 80</em></div><div class="kck-i ok"><i>✓</i><span>Type</span><em></em></div><div class="kck-i ok"><i>✓</i><span>Description</span><em>612 / 400 min</em></div><div class="kck-i ok"><i>✓</i><span>Highlights</span><em>3</em></div><div class="kck-i ok"><i>✓</i><span>Search words</span><em>4</em></div><div class="kck-i ok"><i>✓</i><span>Start and meeting point</span><em></em></div><div class="kck-i ok"><i>✓</i><span>Photos</span><em>6 / 5 min</em></div></div></div></div></div>
+<div class="fig-frame screen" id="l2" data-name="L2 · Add an experience · step 2 itinerary and price · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved 1 min ago</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>1 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:20%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i now"><i>2</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i next"><i>3</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i next"><i>4</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kh"><div class="k2">Step 2 of 5</div><h1>Itinerary and price</h1><p>How the experience runs, who can join and what it costs.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Private or group?</h2><p></p></div></div><div class="ko" style="grid-template-columns:repeat(2,1fr)"><div class="ko-c on"><span class="ko-r"></span><b>Private</b><small>Only the traveller's party. One price for the whole group.</small><em>Example: US$200 for up to 6 people</em></div><div class="ko-c"><span class="ko-r"></span><b>Group</b><small>Travellers join others on a set departure. Priced per person.</small><em>Example: US$40 per person</em></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Format</h2><p></p></div></div><div class="ko" style="grid-template-columns:repeat(3,1fr)"><div class="ko-c on"><span class="ko-r"></span><b>One session</b><small>A set start time and length.</small><em>6-hour city tour at 9 AM</em></div><div class="ko-c"><span class="ko-r"></span><b>Several options</b><small>The same experience at different times or lengths.</small><em>Safari: 4, 6 or 8 hours</em></div><div class="ko-c"><span class="ko-r"></span><b>Day by day</b><small>Stop by stop, or several days with overnight stays.</small><em>5-day cultural tour</em></div></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Starts at</label></div><div class="kg"><span class="">Sunrise</span><span class="on">7:00 AM</span><span class="">Noon</span><span class="">Custom</span></div></div><div class="kf"><div class="kf-l"><label>Length</label></div><div class="ki ">4 hours</div><p class="kf-h">Ends at 11:00 AM.</p></div></div><div class="kf"><div class="kf-l"><label>What happens</label><span class="kf-c">164 / 1000</span></div><div class="ki ka " style="min-height:88px">7:00 Meet at Hatton station · 7:30 Walk through Dunkeld estate · 8:30 Tea at a line house · 9:30 Ridge walk · 10:15 Breakfast on the veranda · 11:00 Back at the station</div></div><div class="kf"><div class="kf-l"><label>Food included</label><em class="kf-o">Optional</em></div><div class="kc"><span class="on">✓ Breakfast</span><span class="">Lunch</span><span class="">Dinner</span><span class="">Snacks</span></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Who can join</h2><p></p></div></div><div class="kc"><span class="on">✓ Adults 13+</span><span class="on">✓ Children 5 to 12</span><span class="">Infants under 5</span></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Smallest group</label></div><div class="ki ">1</div></div><div class="kf"><div class="kf-l"><label>Largest group</label></div><div class="ki ">6</div></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Your price</h2><p>Enter what you want to earn before our commission. Don't include VAT.</p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>Price for the whole group</label></div><div class="ki ">200.00</div><p class="kf-h">One price for 1 to 6 people.</p></div><div class="kf"><div class="kf-l"><label>Currency</label></div><div class="ki ksl">US$ · US dollar<svg class="i s"><use href="#dn"/></svg></div><p class="kf-h">Travellers see prices in their own currency.</p></div></div><div class="kf"><div class="kf-l"><label>Price changes with group size?</label></div><div class="kg"><span class="on">Same price for any size</span><span class="">Changes with group size</span></div></div><div class="lpr"><div class="lpr-h">How this price works</div><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee, paid by the traveller (10%)</span><b>+ US$20.00</b></div><div class="lpr-r"><span>VAT</span><b>Not registered</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div><div class="lpr-r"><span>Your commission (10%)</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00 <small>≈ LKR 54,180</small></b></div><p class="kf-h">Paid in LKR at the rate on payout day. Your commission rate is set in your partner agreement.</p></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to what's included</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>This step</h4><div class="kck-i ok"><i>✓</i><span>Private or group</span><em>Private</em></div><div class="kck-i ok"><i>✓</i><span>Format and times</span><em>7 AM · 4 h</em></div><div class="kck-i ok"><i>✓</i><span>Who can join</span><em>1 to 6</em></div><div class="kck-i ok"><i>✓</i><span>Price</span><em>US$200</em></div></div></div></div></div>
+<div class="fig-frame screen" id="l3" data-name="L3 · Add an experience · step 3 what's included · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved 1 min ago</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>2 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:40%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i done"><i>✓</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i now"><i>3</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i next"><i>4</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kh"><div class="k2">Step 3 of 5</div><h1>What's included</h1><p>Set expectations: how guests join, what the price covers, and anything they should know first.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>How guests join you</h2><p>Choose every option you offer. Guests pick one when they book.</p></div></div><div class="kc"><span class="on">✓ Meeting point</span><span class="on">✓ Hotel pickup</span><span class="">Airport pickup</span></div><div class="kf"><div class="kf-l"><label>Hotel pickup area</label></div><div class="ki ">Hotels in Hatton and Dickoya, up to 10 km</div><p class="kf-h">Shown at checkout. Guests give their hotel name.</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>In the price, and not</h2><p>Anything not listed, guests will assume they pay for.</p></div></div><div class="kf"><div class="kf-l"><label>Included</label></div><div class="kc"><span class="on">✓ Guide</span><span class="on">✓ Breakfast</span><span class="on">✓ Tea tasting</span><span class="">Entry fees</span><span class="">Transport</span><span class="">+ Add your own</span></div></div><div class="kf"><div class="kf-l"><label>Not included</label></div><div class="kc"><span class="on">✓ Tips</span><span class="on">✓ Personal expenses</span><span class="">Travel insurance</span><span class="">Airfare</span><span class="">+ Add your own</span></div></div><div class="kf"><div class="kf-l"><label>What to bring</label><em class="kf-o">Optional</em><span class="kf-c">58 / 500</span></div><div class="ki ka " style="min-height:64px">Walking shoes with grip, a light rain jacket, a water bottle.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Safety</h2><p>Be honest here. Mismatches lead to refund requests.</p></div></div><div class="kf"><div class="kf-l"><label>Fitness level</label></div><div class="ko" style="grid-template-columns:repeat(4,1fr)"><div class="ko-c"><span class="ko-r"></span><b>Easy</b><small>Little walking</small></div><div class="ko-c on"><span class="ko-r"></span><b>Moderate</b><small>Some walking on uneven ground</small></div><div class="ko-c"><span class="ko-r"></span><b>Hard</b><small>Steady effort for hours</small></div><div class="ko-c"><span class="ko-r"></span><b>Very hard</b><small>Training or experience needed</small></div></div></div><div class="kf"><div class="kf-l"><label>Public liability insurance for this experience?</label></div><div class="kg"><span class="on">Yes, I'm covered</span><span class="">No, not right now</span></div><p class="kf-h">Shown on your listing. Answering no won't stop it going live.</p></div><div class="kf"><div class="kf-l"><label>Restrictions</label><em class="kf-o">Optional</em><span class="kf-c">94 / 500</span></div><div class="ki ka " style="min-height:64px">Not suitable for wheelchairs. Not recommended in the third trimester of pregnancy.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Questions travellers ask</h2><p>Optional. Answer them once here, rather than in messages.</p></div></div><div class="lfq"><b>What if it rains?</b><p>We walk in light rain; the estate path is safe. In heavy rain we move breakfast earlier and shorten the ridge walk.</p></div><div class="lfq"><b>Can children join?</b><p>Yes, from 5 years. The walk is about 6 km with gentle climbs.</p></div><span class="kb sm" style="margin-top:12px"><svg class="i s"><use href="#plus"/></svg>Add a question</span></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to policies and booking</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>This step</h4><div class="kck-i ok"><i>✓</i><span>How guests join</span><em>2 ways</em></div><div class="kck-i ok"><i>✓</i><span>Included and not</span><em></em></div><div class="kck-i ok"><i>✓</i><span>Fitness and insurance</span><em></em></div><div class="kck-i ok"><i>✓</i><span>FAQs</span><em>2 · optional</em></div></div></div></div></div>
+<div class="fig-frame screen" id="l4" data-name="L4 · Add an experience · step 4 policies and booking · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved 1 min ago</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>3 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:60%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i done"><i>✓</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i done"><i>✓</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i now"><i>4</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kh"><div class="k2">Step 4 of 5</div><h1>Policies and booking</h1><p>How bookings are confirmed, how late guests can book, and what happens if they cancel.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>How bookings are confirmed</h2><p></p></div></div><div class="ko" style="grid-template-columns:repeat(2,1fr)"><div class="ko-c on"><span class="ko-r"></span><b>Instant</b><small>Bookings are confirmed as soon as they're paid or held. You do nothing.</small><em>Guests book more often with instant confirmation</em></div><div class="ko-c"><span class="ko-r"></span><b>You accept each one</b><small>You have 24 hours to accept or decline. Guests are charged only once you accept.</small><em>Needs a booking cutoff of at least 24 hours</em></div></div><div class="kf"><div class="kf-l"><label>Booking cutoff</label></div><div class="kg"><span class="">3 h</span><span class="">6 h</span><span class="">12 h</span><span class="on">24 h</span><span class="">48 h</span></div><p class="kf-h">How close to the start guests can still book, in Sri Lanka time. Shown as "Book at least 24 hours ahead".</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Cancellation policy</h2><p>What guests get back if they cancel. Shown as real dates on the listing and at checkout.</p></div></div><div class="ko" style="grid-template-columns:repeat(4,1fr)"><div class="ko-c"><span class="ko-r"></span><b>Flexible</b><small>Full refund up to 48 hours before. No refund after.</small></div><div class="ko-c"><span class="ko-r"></span><b>Moderate</b><small>Full refund up to 7 days before, 50% up to 3 days.</small></div><div class="ko-c"><span class="ko-r"></span><b>Strict</b><small>Full refund up to 14 days before, 50% up to 7 days.</small></div><div class="ko-c on"><span class="ko-r"></span><b>Your own</b><small>Set your own tiers below. Our team checks it.</small></div></div><div class="ltr"><div class="ltr-h"><span>If guests cancel at least</span><span>They get back</span><span></span></div><div class="ltr-r"><div class="ki">7 days before</div><div class="ki">100%</div><span class="lnk" style="font-size:13px">Remove</span></div><div class="ltr-r"><div class="ki">3 days before</div><div class="ki">50%</div><span class="lnk" style="font-size:13px">Remove</span></div><div class="ltr-r"><div class="ki">Less than 3 days</div><div class="ki">No refund</div><span class="lnk" style="font-size:13px">Remove</span></div><span class="kb sm" style="margin-top:8px"><svg class="i s"><use href="#plus"/></svg>Add a tier</span></div><div class="kn blue"><span class="kn-i">i</span><div><b>Custom policies are checked by our team</b> with this listing. Ceylon Nooks' standard terms still apply, including refunds when you cancel.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Add-ons<span class="ktag optional">Optional</span></h2><p>Optional extras guests can add at checkout.</p></div></div><div class="lad"><div><b>Private transfer from Kandy</b><small>Per vehicle · up to 6 guests</small></div><b>US$45.00</b><span class="lnk" style="font-size:13px">Edit</span></div><span class="kb sm" style="margin-top:12px"><svg class="i s"><use href="#plus"/></svg>Add an add-on</span><p class="kf-h">Enter your price before VAT. The platform fee and any VAT are added the same way as your main price.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Your own booking terms</h2><p>Only what isn't covered by Ceylon Nooks' standard terms.</p></div></div><div class="kf"><div class="kf-l"><label>Terms</label><em class="kf-o">Optional</em><span class="kf-c">0 / 300</span></div><div class="ki ka " style="min-height:64px"><span class=ph>Example: guests must be able to walk 6 km on uneven paths.</span></div></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to review</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>This step</h4><div class="kck-i ok"><i>✓</i><span>Confirmation</span><em>Instant</em></div><div class="kck-i ok"><i>✓</i><span>Booking cutoff</span><em>24 h</em></div><div class="kck-i ok"><i>✓</i><span>Cancellation policy</span><em>Your own</em></div><div class="kck-i ok"><i>✓</i><span>Add-ons</span><em>1 · optional</em></div></div></div></div></div>
+<div class="fig-frame screen" id="l5" data-name="L5 · Add an experience · step 5 review and submit · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>4 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:80%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i done"><i>✓</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i done"><i>✓</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i done"><i>✓</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i now"><i>5</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kh"><div class="k2">Step 5 of 5</div><h1>Review and submit</h1><p>Check it once as a traveller would, then send it to our team.</p></div>
+<div class="kx"><div class="krv "><i>✓</i><div><b>Basics</b><small>Tea country walk from Hatton, with breakfast on an estate · Tours and walks · 612-word description · 3 highlights · starts and ends at Hatton railway station · 6 photos</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>Itinerary and price</b><small>Private · one session at 7:00 AM, 4 hours · adults and children 5+ · 1 to 6 people · US$200 for the group (travellers pay US$220)</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>What's included</b><small>Meeting point or hotel pickup · guide, breakfast, tea tasting · moderate fitness · insured · 2 FAQs</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>Policies and booking</b><small>Instant confirmation · book 24 h ahead · your own cancellation policy (7 days 100%, 3 days 50%) · 1 add-on</small></div><span class="lnk">Edit</span></div></div>
+<div class="kx"><div class="kx-h" style="margin-bottom:8px"><h2>What our team checks</h2><p>Usually within 1 business day. Decision by <b style="color:var(--ink)">Fri 12 Dec</b>; we email you either way.</p></div>
+<ul class="lul"><li>Photos are your own and show the real experience</li><li>The price, what's included and the meeting point are clear</li><li>Your own cancellation policy is fair to guests</li><li>Nothing asks guests to pay or talk outside Ceylon Nooks</li></ul></div>
+<div class="kcb on"><i>✓</i><span>This experience is run by Hill Country Walks, and the details are accurate. I agree to the <span class="lnk">listing rules</span>.</span></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">You can still edit it while it's with our team.</span><span class="kb pri">Submit for review</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>Before you submit</h4><div class="kck-i ok"><i>✓</i><span>All 4 steps done</span><em></em></div><div class="kck-i ok"><i>✓</i><span>Your profile is approved</span><em></em></div><div class="kck-i"><i></i><span style="color:var(--body)">Bank details</span><em class="lnko" style="font-style:normal">Add</em></div></div><span class="kb" style="width:100%;margin-top:16px"><svg class="i s"><use href="#compass"/></svg>Open full preview</span></div></div></div>
+<div class="fig-frame screen" id="l6" data-name="L6 · Experience sent · with our team · listings · desktop" style="width:1440px;background:var(--page)"><div class="shell"><div class="side"><div class="lg2"><!--LOGO--><span>Partner</span></div><a><svg class="i"><use href="#today"/></svg>Today</a><div class="grp">Work</div><a><svg class="i"><use href="#cal"/></svg>Bookings</a><a><svg class="i"><use href="#back"/></svg>Refunds</a><a><svg class="i"><use href="#chat"/></svg>Messages</a><div class="grp">Your business</div><a class="on"><svg class="i"><use href="#compass"/></svg>Listings</a><a><svg class="i"><use href="#wallet"/></svg>Money</a><a><svg class="i"><use href="#user"/></svg>Account</a><div class="who4"><span class="me">HW</span><div><b>Hill Country Walks</b><small>Business partner</small></div></div></div><div class="mainc"><div class="topb"><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>5:20 PM</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg></span></div><div class="px-p" style="padding-top:28px;padding-bottom:56px">
+<div class="hero"><div><span class="pill4">With our team</span><h1>Sent. We'll check your experience by Fri 12 Dec.</h1><p>"Tea country walk from Hatton" is with our team. We'll email you when it's live, or if anything needs a change. You can still edit it; edits don't move it back in the queue.</p></div>
+<div class="tl2"><div class="t done"><i>✓</i><b>Submitted</b><span>Thu 11 Dec, 2:40 PM</span></div><div class="t now"><i></i><b>In review</b><span>By Fri 12 Dec</span></div><div class="t next"><i></i><b>Live</b><span>Travellers can book</span></div></div></div>
+<div class="card2" style="margin-top:20px"><div class="ch"><div><h2>Your experiences</h2><p>3 experiences · 1 live · 1 with our team · 1 draft</p></div><span class="kb pri sm"><svg class="i s"><use href="#plus"/></svg>New experience</span></div>
+<div class="lr"><img src="@img:pidurangala:200" alt=""><div><b>Tea country walk from Hatton, with breakfast on an estate</b><small>Private · 4 hours · US$200 per group</small><small class=lr-s>Submitted Thu 11 Dec · decision by Fri 12 Dec</small></div><span class="pill4 ">With our team</span><span class="kb sm">Edit</span><svg class="i"><use href="#more"/></svg></div>
+<div class="lr"><img src="@img:kandy-temple:200" alt=""><div><b>Kandy temple and tea country</b><small>Group · full day · US$75 per person</small><small class=lr-s>42 bookings · 4.9 ★</small></div><span class="pill4 grn">Live</span><span class="kb sm">Edit</span><svg class="i"><use href="#more"/></svg></div>
+<div class="lr"><img src="@img:adams-peak:200" alt=""><div><b>Adam's Peak night climb</b><small>Private · 9 hours</small><small class=lr-s>Step 2 of 5 · last edited Mon 8 Dec</small></div><span class="pill4 gry">Draft</span><span class="kb sm">Continue</span><svg class="i"><use href="#more"/></svg></div>
+</div></div></div></div></div>
+<div class="fig-frame screen" id="l7" data-name="L7 · Experience needs changes · reviewer notes · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">New experience · Tea country walk from Hatton</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and exit</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>3 of 5 done</b>Saved as a draft as you go. Travellers can't see it yet.</div><div class="ks-bar"><i style="width:60%"></i></div><div class="ks-i err"><i>!</i><div><b>Basics</b><small>Title, story, place, photos</small></div></div><div class="ks-i done"><i>✓</i><div><b>Itinerary and price</b><small>Format, guests, your price</small></div></div><div class="ks-i done"><i>✓</i><div><b>What's included</b><small>Inclusions, safety, FAQs</small></div></div><div class="ks-i err"><i>!</i><div><b>Policies and booking</b><small>Cancellation, approval, add-ons</small></div></div><div class="ks-i done"><i>✓</i><div><b>Review and submit</b><small>Send to our team</small></div></div></div><div><div class="kerr" style="border-color:#F5DFA3"><b><svg class="i"><use href="#alert"/></svg>Our team asked for 2 changes · Fri 12 Dec</b><ul><li><span>Photos</span>: "Photo 4 is a stock image of Adam's Peak. Please use your own photos of this walk." · Priya</li><li><span>Cancellation policy</span>: "Less than 3 days gives no refund. Please give 25% back up to 24 hours before, to match similar walks." · Priya</li></ul>
+<p class="kf-h" style="margin-left:28px">Everything else is approved. Fix these two and send it back; resubmitted experiences are checked first.</p></div>
+<div class="kh"><div class="k2">Step 1 of 5</div><h1>Basics</h1></div>
+<div class="kx"><div class="kx-h"><div><h2>Photos</h2><p>At least 5. The first one is the cover in search.</p></div></div><div class="lph"><div class="lph-i"><img src="@img:pidurangala:300" alt=""><span>Cover</span></div><div class="lph-i"><img src="@img:ella-nine-arch:300" alt=""></div><div class="lph-i"><img src="@img:kandy-temple:300" alt=""></div><div class="lph-i"><img src="@img:adams-peak:300" alt=""></div><div class="lph-i"><img src="@img:sigiriya:300" alt=""></div><div class="lph-i"><img src="@img:galle-fort:300" alt=""></div><div class="lph-i add"><svg class="i"><use href="#plus"/></svg><small>Add more</small></div></div><div class="kfr bad" style="margin-top:12px"><svg class="i"><use href="#alert"/></svg><div><b>Photo 4 · adams-peak.jpg</b><small>"Please use your own photos of this walk." · Priya, partner team</small></div><span class="kfr-s">Needs a change</span><span class="kfr-x">Replace</span></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l"><b>0 of 2 fixed</b></span><span class="kb pri dis">Send back for review</span></div></div><div class="kp"><div class="kp-h">Preview<span>As travellers see it</span></div><div class="kpc"><img class="cv" style="height:180px" src="@img:pidurangala:720" alt=""><div class="bd" style="padding-top:12px">
+<div class="mt">Hatton · 4 hours · Private · English, Sinhala</div><h3 style="margin-top:4px">Tea country walk from Hatton, with breakfast on an estate</h3>
+<div class="kbd"><span class="g">Free cancellation up to 7 days before</span><span>Pay later</span></div>
+<p style="margin-top:12px"><b style="font-size:18px;color:var(--ink)">US$220</b> for up to 6 people · private</p></div></div><div class="kck"><h4>To fix</h4><div class="kck-i miss"><i></i><span style="color:var(--body)">Photo 4</span><em>Step 1</em></div><div class="kck-i miss"><i></i><span style="color:var(--body)">Cancellation policy</span><em>Step 4</em></div></div><div class="kck"><h4>Questions?</h4><p class="kf-h" style="margin-top:4px">Reply to Priya about this experience.</p><span class="kb sm" style="width:100%;margin-top:12px">Message Priya</span></div></div></div></div>
+<div class="fig-frame screen" id="l8" data-name="L8 · Experience approved · live · desktop" style="width:1440px;background:var(--page)"><div class="shell"><div class="side"><div class="lg2"><!--LOGO--><span>Partner</span></div><a><svg class="i"><use href="#today"/></svg>Today</a><div class="grp">Work</div><a><svg class="i"><use href="#cal"/></svg>Bookings</a><a><svg class="i"><use href="#back"/></svg>Refunds</a><a><svg class="i"><use href="#chat"/></svg>Messages</a><div class="grp">Your business</div><a class="on"><svg class="i"><use href="#compass"/></svg>Listings</a><a><svg class="i"><use href="#wallet"/></svg>Money</a><a><svg class="i"><use href="#user"/></svg>Account</a><div class="who4"><span class="me">HW</span><div><b>Hill Country Walks</b><small>Business partner</small></div></div></div><div class="mainc"><div class="topb"><span class="sp" style="flex:1"></span><span class="slt"><svg class="i s"><use href="#clock"/></svg>Sri Lanka <b>5:20 PM</b></span><span class="icb"><svg class="i"><use href="#help"/></svg></span><span class="icb"><svg class="i"><use href="#bell"/></svg></span></div><div class="px-p" style="padding-top:28px;padding-bottom:56px">
+<div class="hero grn"><div><span class="pill4 grn">Live</span><h1>Your experience is live. Travellers can book it now.</h1><p>Approved Fri 12 Dec, 10:05 AM. It shows in search for Hatton, Nuwara Eliya and tea walks. New bookings appear in Bookings, and we email you each one.</p></div>
+<div class="tl2"><div class="t done"><i>✓</i><b>Submitted</b><span>Thu 11 Dec</span></div><div class="t done"><i>✓</i><b>Approved</b><span>Fri 12 Dec</span></div><div class="t done"><i>✓</i><b>Live</b><span>Since 10:05 AM</span></div></div></div>
+<div class="wg"><div><div class="card2"><div class="ch"><div><h2>Tea country walk from Hatton</h2><p>Private · 4 hours · US$200 per group · instant confirmation</p></div></div>
+<div class="dr big"><img src="@img:pidurangala:300" alt=""><div><b>ceylonnooks.com/e/tea-walk-hatton</b><small>Share it with past guests, or on your own site and social media.</small></div><span class="kb sm">Copy link</span></div>
+<div style="display:flex;gap:8px;margin-top:16px"><span class="kb">View as a traveller</span><span class="kb">Edit</span><span class="kb">Pause</span></div>
+<div class="kn "><span class="kn-i">i</span><div><b>Editing a live experience.</b> Small changes (photos order, FAQs, what to bring) go live straight away. Changes to the price, policy or itinerary are checked by our team first; the current version stays bookable meanwhile.</div></div></div></div>
+<div class="zside"><div class="zbox"><h3>Next steps</h3><div class="kck-i ok" style="grid-template-columns:20px 1fr"><i>✓</i><span>Profile approved</span></div><div class="kck-i ok" style="grid-template-columns:20px 1fr"><i>✓</i><span>First experience live</span></div><div class="kck-i" style="grid-template-columns:20px 1fr auto"><i></i><span style="color:var(--body)">Add bank details</span><em class="lnko" style="font-style:normal">Add</em></div><div class="kck-i" style="grid-template-columns:20px 1fr auto"><i></i><span style="color:var(--body)">Add a second experience</span><em class="lnko" style="font-style:normal">Start</em></div></div></div></div></div></div></div></div>
+<div class="fig-frame phone" id="l9" data-name="L9 · Add an experience · basics and photos · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="mt3"><!--LOGO--><span class="sp"></span><span class="sv">✓ Saved</span><span class="kb sm">Save and exit</span></div><div class="mst"><b>Step 1 of 5 · Basics</b><small>0 of 5 done</small><div class="ks-bar"><i style="width:0%"></i></div></div><div class="mb"><div class="mpv"><svg class="i s"><use href="#compass"/></svg>See it as travellers do<span>Preview</span></div>
+<div class="kx"><div class="kx-h"><div><h2>Title and type</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Title</label><span class="kf-c">56 / 80</span></div><div class="ki ka " style="min-height:64px">Tea country walk from Hatton, with breakfast on an estate</div></div><div class="kf"><div class="kf-l"><label>Type</label></div><div class="ki ksl">Tours and walks<svg class="i s"><use href="#dn"/></svg></div></div><div class="kf"><div class="kf-l"><label>Description</label><span class="kf-c"><b style="color:#1F6B3D">612</b> / 400 min ✓</span></div><div class="ki ka " style="min-height:96px">Start in Hatton at 7 AM and walk up through the Dunkeld estate with a guide who grew up here…</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Photos</h2><p>At least 5. The first is the cover.</p></div></div><div class="lph m"><div class="lph-i"><img src="@img:pidurangala:200" alt=""><span>Cover</span></div><div class="lph-i"><img src="@img:ella-nine-arch:200" alt=""></div><div class="lph-i"><img src="@img:kandy-temple:200" alt=""></div><div class="lph-i"><img src="@img:sigiriya:200" alt=""></div><div class="lph-i add"><svg class="i"><use href="#plus"/></svg><small>Add</small></div></div><p class="kf-h"><b style="color:#B45309">4 of 5 photos.</b> Add 1 more.</p><div class="kr2" style="grid-template-columns:1fr 1fr;margin-top:12px"><span class="kb sm">Take photo</span><span class="kb sm">Choose photos</span></div></div></div>
+<div class="mfb"><span class="kb">Back</span><span class="kb pri">Continue</span></div></div>
+<div class="fig-frame phone" id="l10" data-name="L10 · Add an experience · price · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="mt3"><!--LOGO--><span class="sp"></span><span class="sv">✓ Saved</span><span class="kb sm">Save and exit</span></div><div class="mst"><b>Step 2 of 5 · Itinerary and price</b><small>1 of 5 done</small><div class="ks-bar"><i style="width:20%"></i></div></div><div class="mb">
+<div class="kx"><div class="kx-h"><div><h2>Private or group?</h2><p></p></div></div><div class="ko" style="grid-template-columns:repeat(1,1fr)"><div class="ko-c on"><span class="ko-r"></span><b>Private</b><small>One price for the whole group.</small></div><div class="ko-c"><span class="ko-r"></span><b>Group</b><small>Priced per person.</small></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Your price</h2><p>Before our commission. No VAT.</p></div></div><div class="kf"><div class="kf-l"><label>Price for the whole group</label></div><div class="ki ">200.00</div></div><div class="kf"><div class="kf-l"><label>Currency</label></div><div class="ki ksl">US$ · US dollar<svg class="i s"><use href="#dn"/></svg></div></div><div class="lpr"><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee (10%)</span><b>+ US$20.00</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div><div class="lpr-r"><span>Commission (10%)</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00</b></div><p class="kf-h">≈ LKR 54,180, paid in LKR on payout day.</p></div></div></div>
+<div class="mfb"><span class="kb">Back</span><span class="kb pri">Continue</span></div></div>
+</body></html>

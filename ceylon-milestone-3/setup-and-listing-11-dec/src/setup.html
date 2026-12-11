@@ -1,0 +1,418 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Business setup</title><!--V2CSS--><!--PCSS--><style>
+.phone{position:relative}
+.scrim{position:absolute;inset:0;background:rgba(28,26,23,.45);z-index:8}
+.msheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -8px 24px rgba(28,26,23,.12)}
+.msheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.msheet .mi{display:flex;align-items:center;gap:14px;height:54px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.msheet .mi svg{color:var(--mut)}.msheet .mi small{margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}
+.msheet .mi.so{color:var(--bad);border-bottom:0}
+.msheet .who5{display:flex;align-items:center;gap:12px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.msheet .who5 b{display:block;font-size:15px}.msheet .who5 small{font-size:12.5px;color:var(--mut)}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bcard .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .r1 b{font-size:15px}.bcard .who6{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bcard .who6 img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.bcard .who6 b{display:block;font-size:15px}.bcard .who6 small{display:block;font-size:12.5px;color:var(--mut)}
+.bcard .r3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--body)}
+.bcard .r3 b{font-size:14px;color:var(--ink);display:block;text-align:right}.bcard .r3 small{display:block;text-align:right;color:var(--mut)}
+.bcard.req{border:2px solid var(--ink)}
+.bcard .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bcard .acts3 .btn{width:100%}
+.pchips{display:flex;gap:6px;overflow:hidden;margin-top:12px}
+.pchips span{flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--inp);font-size:13px;font-weight:700;display:flex;align-items:center;background:#fff}
+.pchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.vatbox2{display:flex;gap:10px;padding:14px 16px;border-radius:14px;background:var(--warn-bg);border:1px solid #F1D79A;font-size:13.5px;line-height:1.5;color:var(--body);margin-top:12px}.vatbox2 b{display:block;color:var(--ink)}.vatbox2 svg{color:var(--warn);flex:none}
+.zl .imgw{position:relative}
+.zl .ttag{position:absolute;left:12px;top:12px;height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center}
+.zl .kebab{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.94);display:grid;place-items:center;color:var(--ink)}
+.zl .kebab.on{outline:2px solid var(--ink)}
+.kmenu{position:absolute;right:10px;top:52px;z-index:5;width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(28,26,23,.16);padding:6px;display:flex;flex-direction:column}
+.kmenu span{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink)}
+.kmenu span:first-child{background:var(--tray)}
+.kmenu span.dz{color:var(--bad);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.ztype{display:flex;gap:8px;align-items:center;margin-top:20px}
+.ztype .zchip small{font-weight:700;color:var(--mut);margin-left:4px}
+.tp{width:720px;background:#fff;border-radius:22px;padding:28px 30px}
+.tp h2{font-family:var(--h);font-size:26px}.tp>p{color:var(--body);margin-top:6px}
+.tp .tc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.tp .tc>div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.tp .tc>div.on{border:2px solid var(--pri);padding:17px;background:var(--tint)}
+.tp .tc>div.off{opacity:.55}
+.tp .tc b{display:block;font-size:16px;margin-top:10px}.tp .tc small{display:block;font-size:13px;color:var(--body);margin-top:4px;line-height:1.45}
+.tp .tc em{display:inline-flex;margin-top:10px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--neu-bg);font-style:normal;font-size:11.5px;font-weight:800;color:var(--body)}
+.tp .tc .ic{width:40px;height:40px;border-radius:12px;background:var(--tray);display:grid;place-items:center}
+.tp .acts2{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.kms{display:flex;gap:20px;padding:28px;background:var(--page);align-items:flex-start}
+.kms>div{width:220px}.kms .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
+.kms .kmenu{position:static;width:auto}
+
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.side{background:#fff;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .lg2{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+.side .lg2 svg{height:24px;width:auto}
+.side .lg2 span{font-size:12.5px;font-weight:700;color:var(--mut);padding-left:10px;border-left:1px solid var(--line)}
+.side .grp{font-size:11.5px;font-weight:800;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none}
+.side a svg{color:var(--mut)}
+.side a.on{background:var(--tray);color:var(--ink);font-weight:800}
+.side a.on svg{color:var(--pri)}
+.side a em{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pri);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.side .who4{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.side .who4 b{display:block}.side .who4 small{display:block;color:var(--mut);font-size:12px}
+.mainc{background:var(--page);min-width:0}
+.topb{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+.topb .srch{display:flex;align-items:center;gap:8px;height:40px;width:420px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;font-size:14px;color:var(--mut)}
+.mainc .px-p{padding-left:40px!important;padding-right:40px!important}
+.mainc .seg{flex:none;white-space:nowrap}
+.bars{margin-bottom:10px}
+
+.zg{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:start}
+.zh2{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.2px;margin:0 0 10px}
+.zneed{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:12px}
+.zneed.hot{border:2px solid var(--pri);padding:19px 21px;background:#fff}
+.zneed .k2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--pri-t)}
+.zneed h3{font-size:18px;font-weight:800;margin-top:6px}
+.zneed p{font-size:14px;color:var(--body);margin-top:4px;line-height:1.5}
+.zneed q{display:block;font-size:15px;color:var(--ink);margin-top:8px;quotes:"“" "”";line-height:1.5}
+.zneed .clk{text-align:right}
+.zneed .clk b{display:block;font-family:var(--h);font-size:30px;letter-spacing:-.6px;color:var(--bad);line-height:1}
+.zneed .clk small{display:block;font-size:12.5px;color:var(--mut);margin:4px 0 12px}
+.ztl{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 22px}
+.ztl .row{display:grid;grid-template-columns:96px 64px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ztl .row:last-child{border-bottom:0}
+.ztl .tm{font-family:var(--h);font-size:22px;font-weight:700;letter-spacing:-.3px}
+.ztl .tm small{display:block;font-family:var(--t);font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0}
+.ztl img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.ztl b{display:block;font-size:15.5px}
+.ztl .sub2{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.ztl .row.past{opacity:.55}
+.zp{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.zp.neu{background:var(--neu-bg);color:var(--neu)}.zp.info{background:var(--info-bg);color:var(--info)}.zp.ok{background:var(--ok-bg);color:var(--ok)}.zp.warn{background:var(--warn-bg);color:var(--warn)}.zp.bad{background:var(--bad-bg);color:var(--bad)}.zp.act{background:var(--pri);color:#fff}
+.zside{display:flex;flex-direction:column;gap:14px}
+.zbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.zbox h3{font-size:15px;font-weight:800}
+.zbox .big2{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.6px;margin-top:6px}
+.zbox p{font-size:13.5px;color:var(--body);line-height:1.5;margin-top:6px}
+.zbox .kv{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-top:1px solid var(--line);color:var(--body)}
+.zbox .kv b{color:var(--ink)}
+.zwx{background:var(--info-bg);border:0}
+.zwx h3{color:var(--info);display:flex;gap:8px;align-items:center}
+.zfil{display:flex;gap:8px;align-items:center;margin-top:24px}
+.zchip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:13.5px;font-weight:700;color:var(--body)}
+.zchip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.zsearch{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:300px;padding:0 14px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:14px;color:var(--mut)}
+.zday{display:flex;align-items:baseline;gap:10px;margin:26px 0 8px}
+.zday b{font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zday span{font-size:13.5px;color:var(--mut);font-weight:600}
+.zreq{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 20px 8px;margin-top:22px}
+.zreqh{padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.zreqh b{display:block;font-family:var(--h);font-size:20px;letter-spacing:-.2px}
+.zreqh span{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.zrq{display:grid;grid-template-columns:56px 1fr 140px 130px auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.zrq:last-child{border-bottom:0}
+.zrq img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zrq b{display:block;font-size:15px}
+.zrq small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrq .amt{text-align:right;font-weight:800;font-size:15px}
+.zrq .amt small{font-weight:600}
+.zct{text-align:right}.zct b{font-family:var(--h);font-size:20px;color:var(--bad)}
+.zacts{display:flex;gap:8px}
+.zcanc{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.zcanc .q3{color:var(--bad);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tcf{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:#FFF1A8;color:#5C4A00;font-size:11.5px;font-weight:800;margin-left:6px;white-space:nowrap}
+.zbr{display:grid;grid-template-columns:84px 56px 1.4fr 1fr 150px 130px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;margin-top:8px}
+.zbr .tm{font-family:var(--h);font-size:19px;font-weight:700}
+.zbr img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.zbr b{display:block;font-size:15px}
+.zbr small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zbr .amt{text-align:right;font-weight:800;font-size:15px}
+.zbr .amt small{font-weight:600}
+.zcrumb{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--body)}
+.zcrumb svg{transform:rotate(180deg)}
+.zhero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-top:14px}
+.zhero h1{font-family:var(--h);font-size:34px;letter-spacing:-.6px;line-height:1.1}
+.zhero p{font-size:15px;color:var(--mut);margin-top:6px}
+.zhero p b{color:var(--ink)}
+.zbg{display:grid;grid-template-columns:1fr 400px;gap:28px;margin-top:24px;align-items:start}
+.zfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.zfacts div{padding:16px 18px;border-left:1px solid var(--line)}
+.zfacts div:first-child{border-left:0}
+.zfacts small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.zfacts b{display:block;font-size:16px;margin-top:4px}
+.zfacts span{display:block;font-size:13px;color:var(--body);margin-top:2px}
+.ztrack{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:30px}
+.ztrack i{display:block;height:6px;border-radius:3px}
+.ztrack b{display:block;font-size:13px;margin-top:8px}
+.ztrack small{display:block;font-size:12px;color:var(--mut)}
+.zmk{position:absolute;top:-26px;transform:translateX(-50%);height:22px;padding:0 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.zwho{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center}
+.zav{width:52px;height:52px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:16px}
+.zwho b{display:block;font-size:16px}.zwho small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.zrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.zquiet{margin-top:40px;padding:22px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut)}
+.zquiet b{color:var(--body);font-weight:700}
+.zquiet .q2{color:var(--body);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zalt{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:10px}
+.zalt .ic{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--pri-t);display:grid;place-items:center}
+.zalt b{display:block;font-size:16px}
+.zalt small{display:block;font-size:13.5px;color:var(--body);margin-top:3px;line-height:1.45}
+.zlast{margin-top:28px;padding:18px 20px;border:1px dashed var(--inp);border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--body)}
+.zlast b{color:var(--ink)}
+.zform{max-width:760px}
+.zf{margin-top:22px}
+.zf label{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.zf label span{font-weight:500;color:var(--mut)}
+.zf .h{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+.zsel{height:48px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}
+.zin{height:52px;border:1px solid var(--inp);border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:700;letter-spacing:.6px}
+.zin.ok{border:2px solid var(--ok)}
+.zta{border:1px solid var(--inp);border-radius:12px;background:#fff;padding:12px 14px;font-size:14.5px;line-height:1.55;min-height:96px;color:var(--ink)}
+.zcons{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zcons .t2{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15px;font-weight:800}
+.zcons ul{list-style:none;padding:8px 22px 14px}
+.zcons li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--body)}
+.zcons li:last-child{border-bottom:0}
+.zcons li b{color:var(--ink)}
+.zchk{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;margin-top:18px;font-size:14px;line-height:1.5;color:var(--body)}
+.zchk i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.zbar{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.zlist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.zl{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zl img{width:100%;height:170px;object-fit:cover;display:block}
+.zl .b2{padding:16px 18px 18px}
+.zl b{display:block;font-size:16px;line-height:1.3;margin-top:8px}
+.zl small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.zl .meta{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--body)}
+.zl .meta b{display:inline;font-size:13.5px;margin:0}
+.zl.draft{border-style:dashed}
+.zprog{height:6px;border-radius:3px;background:var(--tray);margin-top:12px;overflow:hidden}
+.zprog i{display:block;height:100%;background:var(--ink)}
+.zmsg{display:grid;grid-template-columns:340px 1fr 320px;height:760px;margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.zinbox{border-right:1px solid var(--line)}
+.zinbox .it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.zinbox .it.on{background:var(--page);box-shadow:inset 3px 0 0 var(--pri)}
+.zinbox .av2{width:40px;height:40px;border-radius:50%;background:#E9EEF6;color:var(--info);display:grid;place-items:center;font-weight:800;font-size:13px}
+.zinbox .av2.cn{background:var(--tint);color:var(--pri-t)}
+.zinbox b{display:block;font-size:14.5px}
+.zinbox small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.zinbox p{font-size:13px;color:var(--body);margin-top:4px;line-height:1.4}
+.zinbox .tm3{font-size:12px;color:var(--mut);font-weight:700;text-align:right}
+.zinbox .tm3 em{display:block;margin-top:6px;margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.zthr{display:flex;flex-direction:column}
+.zthr .th2{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.zthr .th2 b{font-size:16px}
+.zthr .th2 small{display:block;font-size:12.5px;color:var(--mut)}
+.zbub{flex:1;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--page)}
+.zb{max-width:420px;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line)}
+.zb.me2{align-self:flex-end;background:var(--ink);color:#fff;border-color:var(--ink)}
+.zb small{display:block;font-size:11.5px;color:var(--mut);margin-top:6px}
+.zb.me2 small{color:rgba(255,255,255,.7)}
+.zsys{align-self:center;font-size:12.5px;color:var(--mut);font-weight:700}
+.zcomp{border-top:1px solid var(--line);padding:14px 18px}
+.zqr{display:flex;gap:8px;flex-wrap:wrap}
+.zqr span{height:32px;padding:0 12px;border-radius:999px;background:var(--page);border:1px solid var(--line);font-size:13px;font-weight:700;display:flex;align-items:center;color:var(--body)}
+.zbox2{display:flex;gap:10px;margin-top:10px;align-items:flex-end}
+.zbox2 .ta3{flex:1;min-height:52px;border:1px solid var(--inp);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink)}
+.zctx{border-left:1px solid var(--line);padding:18px 20px;background:#FBFAF8}
+.zctx img{width:100%;height:130px;border-radius:14px;object-fit:cover}
+.zctx b{display:block;font-size:15px;margin-top:12px}
+.zctx small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.zctx .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-top:1px solid var(--line);color:var(--body);margin-top:6px}
+.zctx .kv b{display:inline;font-size:13.5px;margin:0}
+.zst{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:28px;align-items:start}
+.zsm{display:grid;grid-template-columns:150px minmax(0,1fr) 110px 130px 96px;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:8px;font-size:14px;color:var(--body)}
+.zsm b{color:var(--ink);font-size:15px}
+.zsm .n2{text-align:right;color:var(--ink);font-weight:700}
+.zsm small{display:block;font-size:12.5px;color:var(--mut)}
+.zsm small.vt{color:var(--warn);font-weight:700;margin-top:2px}.zsm small.vt b{font-size:12.5px;color:var(--warn)}
+.zbank{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center}
+.zbank .bi{width:56px;height:56px;border-radius:14px;background:var(--neu-bg);display:grid;place-items:center}
+.zacc{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-top:28px;align-items:start}
+.zsub{display:flex;flex-direction:column;gap:2px}
+.zsub span{height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--body)}
+.zsub span.on{background:#fff;color:var(--ink);font-weight:800;border:1px solid var(--line)}
+.zsec{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.zsec+.zsec{margin-top:16px}
+.zsec h2{font-size:18px;font-weight:800}
+.zsec .lead{font-size:14px;color:var(--mut);margin-top:4px}
+.zfg{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:18px}
+.zfg label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.zfg .v2{height:46px;border:1px solid var(--inp);border-radius:12px;display:flex;align-items:center;padding:0 14px;font-size:14.5px;background:#fff}
+.zfg .v2.ro{background:var(--page);color:var(--body)}
+.ztbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ztbl th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.ztbl td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--body)}
+.ztbl td b{color:var(--ink)}
+.ztog{width:40px;height:24px;border-radius:999px;background:var(--ok);position:relative;display:inline-block;vertical-align:middle}
+.ztog::after{content:none}
+.ztog i{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.ztog.off{background:var(--inp)}.ztog.off i{right:auto;left:3px}
+.zmsgh{display:grid;grid-template-columns:1fr 80px 80px;gap:10px;font-size:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.zmsgh b{display:block}.zmsgh small{display:block;font-size:12.5px;color:var(--mut)}
+.zmsgh .c{text-align:center}
+.zph{padding:16px;flex:1;overflow:hidden}
+.zph .hi{font-family:var(--h);font-size:26px;font-weight:700;letter-spacing:-.4px}
+.zph .hi2{font-size:14.5px;color:var(--body);margin-top:4px}
+.zpn{background:#fff;border:2px solid var(--pri);border-radius:18px;padding:14px 16px;margin-top:14px}
+.zpn .k2{font-size:12px;font-weight:800;color:var(--pri-t)}
+.zpn b{display:block;font-size:16px;margin-top:4px}
+.zpn .r2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.zpn .r2 strong{font-family:var(--h);font-size:22px;color:var(--bad)}
+.zpn2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.zpn2 .k2{font-size:12px;font-weight:800;color:var(--mut)}
+.zpn2 b{display:block;font-size:15px;margin-top:4px}
+.zpn2 p{font-size:13.5px;color:var(--body);margin-top:4px}
+.zpt{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.zpt .tm{font-family:var(--h);font-size:17px;font-weight:700}
+.zpt b{display:block;font-size:14.5px}.zpt small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+</style><style>
+.kt{display:flex;align-items:center;gap:12px;height:64px;padding:0 32px;background:#fff;border-bottom:1px solid var(--line)}.kt>svg{height:24px;width:auto}
+.kt-tag{font-size:12px;line-height:1;font-weight:700;color:var(--mut);padding-left:12px;border-left:1px solid var(--line)}.kt-ttl{font-size:15px;line-height:1.4;font-weight:700;margin-left:8px}.kt-sp{flex:1}
+.kt-sv{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.4;color:var(--ok);font-weight:700}
+.kb{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 20px;border-radius:999px;border:1px solid var(--inp);background:#fff;font-size:14px;line-height:1.4;font-weight:700;color:var(--ink);white-space:nowrap}
+.kb.pri{background:#D4431A;border-color:#D4431A;color:#fff}.kb.ghost{border-color:transparent}.kb.dis{background:#E7E5E4;border-color:#E7E5E4;color:#78716C}.kb.sm{min-height:36px;padding:4px 16px;font-size:13px}.kb.blk{background:var(--ink);border-color:var(--ink);color:#fff}
+.kw{display:grid;grid-template-columns:240px minmax(0,1fr) 360px;gap:32px;padding:32px 40px 0;align-items:start}.kw.two{grid-template-columns:240px minmax(0,1fr)}
+.kh{margin-bottom:24px}.kh .k2{font-size:13px;line-height:1.4;font-weight:700;color:#C43D12;letter-spacing:.04em;text-transform:uppercase}.kh h1{font-family:var(--h);font-size:32px;line-height:1.15;letter-spacing:-.01em;margin-top:4px}.kh p{font-size:15px;line-height:1.55;color:var(--body);margin-top:8px;max-width:640px}
+.ks{display:flex;flex-direction:column;gap:4px;position:sticky;top:0}.ks-hd{font-size:13px;line-height:1.4;color:var(--mut);margin-bottom:8px}.ks-hd b{display:block;font-size:15px;color:var(--ink)}
+.ks-bar{height:6px;border-radius:3px;background:var(--tray);overflow:hidden;margin:8px 0 16px}.ks-bar i{display:block;height:100%;background:var(--ok)}
+.ks-i{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:8px 12px;border-radius:12px}.ks-i i{width:28px;height:28px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--mut);background:#fff}
+.ks-i b{display:block;font-size:14px;line-height:1.4}.ks-i small{display:block;font-size:12px;line-height:1.4;color:var(--mut)}
+.ks-i.done i{background:var(--ok);border-color:var(--ok);color:#fff}.ks-i.now{background:#fff;border:1px solid var(--line)}.ks-i.now i{border-color:#D4431A;background:#D4431A;color:#fff}.ks-i.next b{color:var(--mut)}.ks-i.err i{background:#FEF3C7;border-color:#F59E0B;color:#92400E}
+.kx{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px}.kx-h{margin-bottom:16px}.kx-h h2{font-size:20px;line-height:1.4;font-weight:800;display:flex;align-items:center;gap:8px}.kx-h p{font-size:14px;line-height:1.55;color:var(--mut);margin-top:4px}
+.ktag{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1EFEC;color:#44403C}.ktag.public{background:#EFF5FF;color:#1E4FA8}.ktag.optional{background:#F1EFEC;color:#57534E}.ktag.required{background:#FDF1EA;color:#C43D12}
+.kf{margin-top:20px}.kf:first-child{margin-top:0}.kf-l{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.kf-l label{font-size:14px;line-height:1.4;font-weight:700}.kf-o{font-style:normal;font-size:12px;line-height:1.4;color:var(--mut)}.kf-c{margin-left:auto;font-size:12px;line-height:1.4;color:var(--mut)}
+.kf-h{font-size:13px;line-height:1.55;color:var(--mut);margin-top:8px}.kf-e{display:flex;align-items:center;gap:4px;font-size:13px;line-height:1.55;color:#B45309;font-weight:700;margin-top:8px}
+.ki{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;background:#fff;font-size:15px;line-height:1.4;color:var(--ink)}.ki .ph{color:#78716C}.ka{align-items:flex-start;line-height:1.55}
+.kf.bad .ki{border:2px solid #F59E0B;background:#FFFDF5}.ki.fo{border:2px solid var(--ink)}.ki.ro{background:#FAFAF9;color:var(--body)}
+.kr2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.kr2 .kf,.kr3 .kf{margin-top:20px}
+.kc{display:flex;flex-wrap:wrap;gap:8px}.kc span{min-height:36px;display:inline-flex;align-items:center;padding:4px 12px;border:1px solid var(--inp);border-radius:999px;font-size:14px;line-height:1.4;background:#fff}.kc span.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.ko{display:grid;gap:12px}.ko-c{position:relative;border:1px solid var(--inp);border-radius:16px;padding:16px 16px 16px 48px;background:#fff}.ko-c.on{border:2px solid var(--ink);padding:15px 15px 15px 47px;background:#FAFAF9}
+.ko-r{position:absolute;left:16px;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid var(--inp)}.ko-c.on .ko-r{border:6px solid var(--ink)}.ko-c b{display:block;font-size:15px;line-height:1.4}.ko-c small{display:block;font-size:13px;line-height:1.55;color:var(--body);margin-top:4px}.ko-c em{display:block;font-style:normal;font-size:12px;line-height:1.4;color:var(--mut);margin-top:8px}
+.kg{display:inline-flex;border:1px solid var(--inp);border-radius:12px;overflow:hidden}.kg span{white-space:nowrap;min-height:44px;display:flex;align-items:center;padding:8px 20px;font-size:14px;line-height:1.4;font-weight:700;border-left:1px solid var(--inp)}.kg span:first-child{border-left:0}.kg span.on{background:var(--ink);color:#fff}
+.ku{border:2px dashed var(--inp);border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:#FAFAF9}.ku svg{width:24px;height:24px;color:var(--mut)}.ku b{font-size:14px;line-height:1.4}.ku small{font-size:13px;line-height:1.55;color:var(--mut)}
+.kfr{display:grid;grid-template-columns:24px 1fr auto auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}.kfr svg{color:var(--mut)}.kfr b{display:block;font-size:14px;line-height:1.4}.kfr small{display:block;font-size:12px;line-height:1.4;color:var(--mut)}
+.kfr-s{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#E7F4EC;color:#1F6B3D}.kfr.bad{border-color:#F59E0B;background:#FFFDF5}.kfr.bad .kfr-s{background:#FEF3C7;color:#92400E}.kfr.up .kfr-s{background:#EFF5FF;color:#1E4FA8}.kfr-x{font-size:13px;line-height:1.4;font-weight:700;text-decoration:underline}
+.kn{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:12px 16px;border-radius:12px;background:#F5F3F0;font-size:13px;line-height:1.55;color:var(--body);margin-top:16px}.kn-i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:11px;font-weight:900;font-style:normal;color:var(--mut);margin-top:1px}.kn.warn .kn-i{color:#B45309}.kn.ok .kn-i{color:var(--ok)}.kn.blue .kn-i{color:#1E4FA8}.kn b{color:var(--ink)}
+.kn.warn{background:#FFFBEB;border:1px solid #F5DFA3}.kn.warn svg{color:#B45309}.kn.ok{background:#F0F8F3;border:1px solid #CBE6D5}.kn.ok svg{color:var(--ok)}.kn.blue{background:#F3F7FF;border:1px solid #D6E3FA}.kn.blue svg{color:#1E4FA8}
+.kft{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;padding:16px 0 40px;margin-top:8px}.kft-l{flex:1;text-align:right;font-size:13px;line-height:1.55;color:var(--mut)}.kft-l b{color:var(--ink)}
+.kp{position:sticky;top:0}.kp-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;line-height:1.4;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}.kp-h span{text-transform:none;letter-spacing:0;font-weight:600}
+.kpc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.kpc .cv{height:120px;background:#EAE6E1;display:block;width:100%;object-fit:cover}.kpc .av{margin:-32px 0 0 20px;width:64px;height:64px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#D6D3D1;display:block}
+.kpc .bd{padding:8px 20px 20px}.kpc h3{font-size:18px;line-height:1.4;font-weight:800}.kpc .mt{font-size:13px;line-height:1.55;color:var(--mut)}.kpc p{font-size:13px;line-height:1.55;color:var(--body);margin-top:8px}
+.kbd{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.kbd span{font-size:12px;line-height:1;font-weight:700;padding:4px 8px;border-radius:999px;background:#F1EFEC;color:#44403C}.kbd span.g{background:#E7F4EC;color:#1F6B3D}
+.kpl{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.55;color:var(--mut);margin-top:12px;padding:12px 16px;border-radius:12px;background:#F5F3F0}
+.kck{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}.kck h4{font-size:15px;line-height:1.4;font-weight:800}.kck-i{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:13px;line-height:1.55;padding:8px 0;border-top:1px solid var(--line);color:var(--body)}.kck-i:first-of-type{border-top:0}
+.kck-i i{width:20px;height:20px;border-radius:50%;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;color:#fff}.kck-i.ok i{background:var(--ok);border-color:var(--ok)}.kck-i.ok span{color:var(--mut)}.kck-i em{font-style:normal;font-size:12px;color:var(--mut)}.kck-i.miss em{color:#B45309;font-weight:700}
+.kcb{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.55;color:var(--body)}.kcb i{width:24px;height:24px;border-radius:6px;border:2px solid var(--inp);display:grid;place-items:center;font-style:normal;color:#fff;font-size:13px;font-weight:900}.kcb.on i{background:var(--ink);border-color:var(--ink)}
+.krv{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}.krv:first-child{border-top:0;padding-top:0}.krv i{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}.krv.opt i{background:#F1EFEC;color:#57534E}
+.krv b{display:block;font-size:15px;line-height:1.4}.krv small{display:block;font-size:13px;line-height:1.55;color:var(--body);margin-top:4px}.krv .lnk{font-size:14px;font-weight:700;text-decoration:underline}
+.lnk{color:var(--ink);font-weight:700;text-decoration:underline}.lnko{color:#C43D12;font-weight:700;text-decoration:underline}
+.kerr{border:1px solid #F5DFA3;background:#FFFBEB;border-radius:16px;padding:16px 20px;margin-bottom:16px}.kerr b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.4}.kerr svg{color:#B45309}.kerr ul{margin:8px 0 0 28px;font-size:14px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:4px}.kerr li span{text-decoration:underline;font-weight:700;color:var(--ink)}
+.kdoc{padding:64px 80px 80px}.kdoc .k{font-size:13px;line-height:1.4;font-weight:700;color:#C43D12;letter-spacing:.04em;text-transform:uppercase}.kdoc h1{font-family:var(--h);font-size:40px;line-height:1.15;margin-top:8px}.kdoc .lede{font-size:18px;line-height:1.55;color:var(--body);margin-top:16px;max-width:900px}
+.kdoc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px}.kdoc h2{font-size:20px;line-height:1.4;font-weight:800}.kdoc ul{margin-top:12px;padding-left:20px;font-size:15px;line-height:1.55;color:var(--body);display:flex;flex-direction:column;gap:8px}.kdoc ul b{color:var(--ink)}
+.kdoc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;line-height:1.55}.kdoc td,.kdoc th{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--body)}.kdoc th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;border-top:0}.kdoc td b{color:var(--ink)}
+.phone{height:auto!important;min-height:844px;background:#F7F5F2!important;position:relative;overflow:hidden}
+.mt3{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);min-height:56px}.mt3>svg{height:20px;width:auto}.mt3 .sp{flex:1}.mt3 .sv{font-size:12px;line-height:1.4;color:var(--ok);font-weight:700}
+.mst{padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}.mst b{font-size:14px;line-height:1.4}.mst small{font-size:12px;line-height:1.4;color:var(--mut);margin-left:4px}.mst .ks-bar{margin:8px 0 0}
+.mb{padding:16px}.mb .kx{padding:16px;border-radius:16px}.mb .kx-h h2{font-size:18px}.mb .kr2{grid-template-columns:1fr}
+.mfb{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px 24px;background:#fff;border-top:1px solid var(--line)}.mfb .kb{flex:1}.mfb .kb:first-child{flex:0 0 auto}
+.mpv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;background:#EFF5FF;color:#1E4FA8;font-size:14px;line-height:1.4;font-weight:700;margin-bottom:12px}
+</style><style>.cur{display:inline-block;width:2px;height:16px;background:#D4431A;vertical-align:-3px;margin-left:2px}</style></head><body><!--SPRITE--><svg width="0" height="0" style="position:absolute"><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg><div class="fig-frame doc" id="s0" data-name="J5 · Notes · business setup, before submitting" style="width:1440px;background:#fff"><div class="kdoc">
+<div class="k">Partner joining · business setup</div><h1>Business setup: from sign-up to "Submit for review"</h1>
+<p class="lede">These screens follow the live 5-step flow on app2, so the fields and order stay the same for development. We went through it with an individual and a company test account on 9 Dec. The changes fix what got in the way, and the last step hands over to J1 (under review).</p>
+<div class="cols"><div><h2>Screens</h2><ul>
+<li><b>J6 Welcome</b>: individual or company, what you'll offer, and what to have ready.</li>
+<li><b>J7 Basic information</b> (private), with a "who sees this" panel.</li>
+<li><b>J8 Business details</b> (public), with a live profile preview.</li>
+<li><b>J9 Documents, company</b>: BR, SLTDA (Yes or Not yet), VAT and TIN, insurance.</li>
+<li><b>J10 ID, individual</b>: name as on the ID, NIC or passport, a photo that can't be read.</li>
+<li><b>J11 Payout details</b> (optional), <b>J12 Review and submit</b>.</li>
+<li><b>J13 What's missing</b>: the state after pressing Continue with gaps.</li>
+<li><b>J14, J15 Phone</b>: business details and documents.</li></ul></div>
+<div><h2>What changes from the live flow</h2><ul>
+<li><b>Progress counts steps done</b> ("3 of 5 done"). Live shows 75% on the last step even when everything is filled in.</li>
+<li><b>"Not yet" for SLTDA works.</b> Live returns "Could not save profile" because <i>sltda_registration_number</i> can't be empty in <i>tour_agency_profiles</i>. Needs a backend fix.</li>
+<li><b>Limits shown before, not after</b>: "164 of 150 minimum ✓" while typing, instead of red errors after pressing Continue.</li>
+<li><b>One summary of what's missing</b> at the top, with links to each field, and "save and finish later".</li>
+<li><b>SWIFT filled in from the bank</b>; the account number is typed twice; the account name must match the BR or ID.</li>
+<li><b>Expiry dates</b> for SLTDA and insurance, with reminders.</li>
+<li><b>"Saved just now"</b> in the header instead of a separate save button.</li></ul></div>
+<div><h2>Questions for Akila</h2><ul>
+<li><b>Payout days.</b> Live onboarding says Monday and Thursday; the admin payouts page says Tuesday and Friday. The design says "after the experience" until this is settled.</li>
+<li><b>Role and team size</b> (step 1 and 2) are new and optional. Keep or drop?</li>
+<li><b>Date of birth</b> for individuals: useful for ID checks. Do you collect it?</li>
+<li><b>Decision date.</b> "By Mon 15 Dec" assumes 2 business days. Is that the target?</li></ul></div></div></div></div><div class="fig-frame screen" id="s1" data-name="J6 · Business setup · welcome · how you operate · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div style="max-width:960px;margin:0 auto;padding:48px 40px 64px">
+<div class="kh"><div class="k2">Welcome, Dilani</div><h1>Let's set up your business on Ceylon Nooks</h1><p>Our team checks every partner before they go live. It takes about 10 minutes, everything saves as you go, and you can start drafting your first experience while we review.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>How do you operate?</h2><p>This decides which documents we ask for. You can't change it later without our team.</p></div></div><div class="ko" style="grid-template-columns:repeat(2,1fr)"><div class="ko-c"><span class="ko-r"></span><b>Individual operator</b><small>You run experiences yourself, without a registered company. For independent guides, drivers and freelancers.</small><em>You'll need: your NIC or passport</em></div><div class="ko-c on"><span class="ko-r"></span><b>Business or company</b><small>You operate as a registered business, from a small team to a tour company, safari operator or boat charter.</small><em>You'll need: your business registration (BR) certificate</em></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>What will you offer?</h2><p>Choose all that apply.</p></div></div><div class="ko" style="grid-template-columns:repeat(3,1fr)"><div class="ko-c on"><span class="ko-r" style="border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center">✓</span><b>Experiences</b><small>Tours, safaris, boat trips, classes and more</small><em style="color:#1F6B3D;font-weight:700">Open now</em></div><div class="ko-c"><span class="ko-r" style="border-radius:6px"></span><b>Stays</b><small>Hotels, villas, guesthouses and homestays</small><em>Coming soon · we'll tell you when</em></div><div class="ko-c"><span class="ko-r" style="border-radius:6px"></span><b>Transport</b><small>Vehicle hire, with or without a driver</small><em>Coming soon · we'll tell you when</em></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Have these ready</h2><p>You can upload photos of documents from your phone.</p></div></div><div class="kr3" style="margin-top:0"><div class="kck" style="margin-top:0"><h4>1 · Your details</h4><p class="kf-h">Mobile number and business address</p></div><div class="kck" style="margin-top:0"><h4>2 · Documents</h4><p class="kf-h">BR certificate. SLTDA licence and insurance if you have them.</p></div><div class="kck" style="margin-top:0"><h4>3 · Bank details</h4><p class="kf-h">Optional now. Needed before your first payout.</p></div></div></div>
+<div class="kft" style="padding-bottom:0"><span class="kft-l" style="text-align:left">Already started? Everything you entered is saved. <span class="lnk">Continue where you left off</span></span><span class="kb pri">Start setup</span></div></div></div>
+<div class="fig-frame screen" id="s2" data-name="J7 · Business setup · step 1 basic information · private · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>0 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:0%"></i></div><div class="ks-i now"><i>1</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i next"><i>2</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i next"><i>3</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i next"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 1 of 5 · Private</div><h1>Basic information</h1><p>Used for your account and to reach you about bookings. Travellers never see this.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>About you</h2><p>The person we contact about this account.</p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>First name</label></div><div class="ki ">Dilani</div></div><div class="kf"><div class="kf-l"><label>Last name</label></div><div class="ki ">Fernando</div></div></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Your role</label></div><div class="ki ksl">Owner<svg class="i s"><use href="#dn"/></svg></div><p class="kf-h">So we know who we're talking to.</p></div><div class="kf"><div class="kf-l"><label>Mobile number</label></div><div class="ki" style="justify-content:flex-start"><b style="font-weight:700">+94</b><span style="color:var(--line)">|</span>77 123 4567</div><p class="kf-h">For account security and urgent booking issues only. Travellers message you in Ceylon Nooks.</p></div></div><div class="kf"><div class="kf-l"><label>Email</label></div><div class="ki ro">dilani@hillcountrywalks.lk <span class="kfr-s" style="margin-left:auto">✓ Verified</span></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Business address</h2><p>Where your business is based. Used for invoices and bank payouts.</p></div></div><div class="kf"><div class="kf-l"><label>Street address</label></div><div class="ki ">42 Peradeniya Road</div></div><div class="kr3"><div class="kf"><div class="kf-l"><label>City or town</label></div><div class="ki ">Kandy</div></div><div class="kf"><div class="kf-l"><label>Postal code</label></div><div class="ki ">20000</div><p class="kf-h">5 digits</p></div><div class="kf"><div class="kf-l"><label>District</label></div><div class="ki ksl">Kandy<svg class="i s"><use href="#dn"/></svg></div><p class="kf-h">Central Province</p></div></div></div>
+<div class="kft"><span></span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to business details</span></div></div><div class="kp"><div class="kp-h">Who sees this</div><div class="kpc"><div class="bd" style="padding-top:20px"><h3 style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#lock"/></svg>Only you and our team</h3>
+<p>Nothing on this step is shown to travellers.</p></div></div><div class="kck"><h4>Why we ask</h4><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">Your mobile is for urgent booking issues and account security</span><em></em></div><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">Your address goes on your monthly statement and invoices</span><em></em></div><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">Your postal code is needed for bank payouts</span><em></em></div></div></div></div></div>
+<div class="fig-frame screen" id="s3" data-name="J8 · Business setup · step 2 business details · public, live preview · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>1 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:20%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i now"><i>2</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i next"><i>3</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i next"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 2 of 5 · Public</div><h1>Business details</h1><p>This is your public profile. Watch the preview on the right as you type.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Your public profile</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Business name</label><span class="kf-c">18 / 60</span></div><div class="ki ">Hill Country Walks</div><p class="kf-h">As travellers should see it. Your registered name goes in documents.</p></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Logo or your photo</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>logo-hcw.png</b><small>PNG · 240 KB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kf"><div class="kf-l"><label>Cover photo</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>knuckles-ridge.jpg</b><small>JPG · 2.1 MB · 2400 × 1350</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div><p class="kf-h">Wide and bright. At least 1600 pixels across.</p></div></div><div class="kf"><div class="kf-l"><label>About your business</label><span class="kf-c"><b style="color:#1F6B3D">164</b> of 150 minimum ✓</span></div><div class="ki ka fo" style="min-height:120px">Small-group walks through tea estates, villages and the Knuckles range, led by guides who grew up here. Hotel pickup in Kandy and Ella.</div><p class="kf-h">Who you are, what you specialise in, why travellers should book you. Each experience has its own description.</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Where and how you host</h2><p>Travellers filter on these.</p></div></div><div class="kf"><div class="kf-l"><label>Languages you host in</label></div><div class="kc"><span class="on">✓ English</span><span class="on">✓ Sinhala</span><span class="">Tamil</span><span class="on">✓ German</span><span class="">French</span><span class="">Chinese</span><span class="">Russian</span><span class="">Hindi</span><span class="">Japanese</span><span class="">Italian</span><span class="">Spanish</span></div><p class="kf-h">One of the strongest booking signals. Only choose languages your guides speak well.</p></div><div class="kf"><div class="kf-l"><label>Where you operate</label></div><div class="kc"><span class="">All island</span><span class="">Colombo</span><span class="">Negombo</span><span class="">Sigiriya</span><span class="">Anuradhapura</span><span class="on">✓ Kandy</span><span class="on">✓ Nuwara Eliya</span><span class="on">✓ Ella</span><span class="">Yala</span><span class="">Mirissa</span><span class="">Galle</span><span class="">Trincomalee</span><span class="">Arugam Bay</span><span class="">Jaffna</span></div></div><div class="kr2"><div class="kf"><div class="kf-l"><label>When did you start?</label></div><div class="kr2" style="margin:0;gap:8px"><div class="ki ksl">March<svg class="i s"><use href="#dn"/></svg></div><div class="ki ksl">2017<svg class="i s"><use href="#dn"/></svg></div></div><p class="kf-h">Shown as "5 to 10 years".</p></div><div class="kf"><div class="kf-l"><label>Team size</label><em class="kf-o">Optional</em></div><div class="ki ksl">2 to 5 people<svg class="i s"><use href="#dn"/></svg></div></div></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All done on this step</span><span class="kb pri">Continue to documents</span></div></div><div class="kp"><div class="kp-h">What travellers see<span>Updates as you type</span></div><div class="kpc"><img class="cv" src="@img:ella-nine-arch:720" alt=""><img class="av" src="@img:kandy-temple:160" alt=""><div class="bd">
+<h3>Hill Country Walks</h3><div class="mt">Tour company · Kandy · 5 to 10 years</div><p>Small-group walks through tea estates, villages and the Knuckles range, led by guides who grew up here. Hotel pickup in Kandy and Ella.<span class="cur"></span></p><div class="kbd"><span>Speaks English, Sinhala, German</span><span>Kandy · Ella · Nuwara Eliya</span></div></div></div>
+<div class="kpl"><svg class="i s"><use href="#lock"/></svg>Your phone, address, documents and bank details are never shown to travellers.</div></div></div></div>
+<div class="fig-frame screen" id="s4" data-name="J9 · Business setup · step 3 documents · company · BR, SLTDA, VAT, insurance · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>2 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:40%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i done"><i>✓</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i now"><i>3</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i next"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 3 of 5 · Private</div><h1>Business documents</h1><p>So we can check your business is real. Only our team sees these.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Business registration<span class="ktag required">Required</span></h2><p>Required for companies.</p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>Registered business name</label></div><div class="ki ">Hill Country Walks (Pvt) Ltd</div><p class="kf-h">Exactly as on your BR certificate.</p></div><div class="kf"><div class="kf-l"><label>BR number</label></div><div class="ki ">PV 00241517</div></div></div><div class="kf"><div class="kf-l"><label>BR certificate</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>BR-certificate.pdf</b><small>PDF · 1 page · 860 KB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>SLTDA registration</h2><p>Sri Lanka Tourism Development Authority.</p></div></div><div class="kf"><div class="kf-l"><label>Are you registered with the SLTDA?</label></div><div class="kg"><span class="on">Yes</span><span class="">Not yet</span></div></div><div class="kr2"><div class="kf"><div class="kf-l"><label>SLTDA registration number</label></div><div class="ki ">SLTDA/TA/2019/0418</div></div><div class="kf"><div class="kf-l"><label>Expiry date</label></div><div class="ki ">31 Mar 2027</div><p class="kf-h">We'll remind you 30, 14 and 3 days before.</p></div></div><div class="kf"><div class="kf-l"><label>SLTDA licence</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>SLTDA-licence-2026.jpg</b><small>JPG · 1.4 MB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kn "><span class="kn-i">i</span><div><b>Choosing "Not yet" is fine.</b> You can still join. Some experience types need SLTDA registration, and we'll tell you if yours does when you add it.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Tax</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Are you registered for VAT in Sri Lanka?</label></div><div class="kg"><span class="">Yes</span><span class="on">No</span></div><p class="kf-h">If you register later, update it in Account. VAT is then added to your prices for travellers.</p></div><div class="kf"><div class="kf-l"><label>Taxpayer Identification Number (TIN)</label><em class="kf-o">Optional</em></div><div class="ki "><span class=ph>9 digits</span></div><p class="kf-h">Needed only if you're VAT registered. It's free to get online from the Inland Revenue Department.</p></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Insurance<span class="ktag optional">Optional</span></h2><p>Recommended. Shown to travellers as a badge.</p></div></div><div class="kf"><div class="kf-l"><label>Public liability or agency travel insurance</label><em class="kf-o">Recommended</em></div><div class="ku"><svg class="i"><use href="#plus"/></svg><b>Upload your policy</b><small>PDF or photo, up to 20 MB</small></div><p class="kf-h">Add the expiry date after uploading and we'll remind you before it runs out.</p></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All required documents added</span><span class="kb pri">Continue to payout details</span></div></div><div class="kp"><div class="kp-h">What travellers see<span>Updates as you type</span></div><div class="kpc"><img class="cv" src="@img:ella-nine-arch:720" alt=""><img class="av" src="@img:kandy-temple:160" alt=""><div class="bd">
+<h3>Hill Country Walks</h3><div class="mt">Tour company · Kandy · 5 to 10 years</div><p>Small-group walks through tea estates, villages and the Knuckles range, led by guides who grew up here. Hotel pickup in Kandy and Ella.</p><div class="kbd"><span>Speaks English, Sinhala, German</span><span>Kandy · Ella · Nuwara Eliya</span></div><div class="kbd"><span class="g">✓ Registered business</span><span>SLTDA licensed</span></div></div></div>
+<div class="kpl"><svg class="i s"><use href="#lock"/></svg>Your phone, address, documents and bank details are never shown to travellers.</div></div></div></div>
+<div class="fig-frame screen" id="s5" data-name="J10 · Business setup · step 3 ID · individual · photo can't be read · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>2 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:40%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i done"><i>✓</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i err"><i>!</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i next"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 3 of 5 · Private</div><h1>Your ID</h1><p>So we can check you are who you say you are. Only our team sees these.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Your legal name</h2><p></p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>Full name on your ID</label></div><div class="ki ">Kasun Bandara Jayasuriya</div><p class="kf-h">Exactly as printed, including middle names. It can be different from the name travellers see.</p></div><div class="kf"><div class="kf-l"><label>Date of birth</label></div><div class="ki ">14 Jun 1991</div></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Your ID document<span class="ktag required">Required</span></h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Which ID?</label></div><div class="kg"><span class="on">NIC</span><span class="">Passport</span></div></div><div class="kf"><div class="kf-l"><label>NIC number</label></div><div class="ki ">199116504312</div><p class="kf-h">12 digits, or 9 digits and a V on older cards.</p></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Front of your NIC</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>nic-front.jpg</b><small>JPG · 1.1 MB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kf bad"><div class="kf-l"><label>Back of your NIC</label></div><div class="kfr bad"><svg class="i"><use href="#doc"/></svg><div><b>nic-back.jpg</b><small>JPG · 0.9 MB</small></div><span class="kfr-s">Can't be read</span><span class="kfr-x">Replace</span></div><p class="kf-e"><svg class="i s"><use href="#alert"/></svg>We can't read the number. Retake it in good light, flat, with all four corners showing.</p></div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Guide licence<span class="ktag optional">Optional</span></h2><p>Registered SLTDA national or area guides get a badge on their profile.</p></div></div><div class="kf"><div class="kf-l"><label>Are you an SLTDA licensed guide?</label></div><div class="kg"><span class="">Yes</span><span class="on">Not yet</span></div></div><div class="kn "><span class="kn-i">i</span><div><b>That's fine.</b> You can still join. Some experience types need a licensed guide, and we'll tell you if yours does when you add it.</div></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l"><b>1 thing left:</b> a readable photo of the back of your NIC</span><span class="kb pri">Continue to payout details</span></div></div><div class="kp"><div class="kp-h">What travellers see<span>Updates as you type</span></div><div class="kpc"><img class="cv" src="@img:ella-nine-arch:720" alt=""><img class="av" src="@img:kandy-temple:160" alt=""><div class="bd">
+<h3>Kasun Jayasuriya</h3><div class="mt">Independent guide · Kandy · 3 to 5 years</div><p>I grew up in the hills above Kandy and have guided walkers through the tea country for five years. Small groups, slow pace, lots of tea.</p><div class="kbd"><span>Speaks English, Sinhala</span><span>Kandy · Hatton</span></div></div></div>
+<div class="kpl"><svg class="i s"><use href="#lock"/></svg>Your phone, address, documents and bank details are never shown to travellers.</div></div></div></div>
+<div class="fig-frame screen" id="s6" data-name="J11 · Business setup · step 4 payout details · optional · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>3 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:60%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i done"><i>✓</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i done"><i>✓</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i now"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 4 of 5 · Optional</div><h1>Payout details</h1><p>Where we send your earnings. You can add this later, but your first payout waits until you do.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Bank account</h2><p>Payouts are always in Sri Lankan rupees (LKR), sent by SLIPS.</p></div></div><div class="kr2" style="margin-top:0"><div class="kf"><div class="kf-l"><label>Bank</label></div><div class="ki ksl">Commercial Bank<svg class="i s"><use href="#dn"/></svg></div></div><div class="kf"><div class="kf-l"><label>Branch</label><em class="kf-o">Optional</em></div><div class="ki ksl">Kandy City<svg class="i s"><use href="#dn"/></svg></div><p class="kf-h">Helps our team trace a payout.</p></div></div><div class="kf"><div class="kf-l"><label>Account holder name</label></div><div class="ki ">Hill Country Walks (Pvt) Ltd</div><p class="kf-h">Must match the name on your BR certificate. A different name is the most common reason payouts fail.</p></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Account number</label></div><div class="ki ">8001 2345 6789</div></div><div class="kf"><div class="kf-l"><label>Confirm account number</label></div><div class="ki ">8001 2345 6789 <span class="kfr-s" style="margin-left:auto">✓ Matches</span></div></div></div><div class="kf"><div class="kf-l"><label>SWIFT code</label></div><div class="ki ro">CCEYLKLX</div><p class="kf-h">Filled in from your bank. Change it only if your bank tells you to.</p></div><div class="kf"><div class="kf-l"><label>Bank passbook or statement</label><em class="kf-o">Optional</em></div><div class="ku"><svg class="i"><use href="#plus"/></svg><b>Upload a photo of the first page</b><small>Speeds up our check. JPG, PNG or PDF.</small></div></div><div class="kn blue"><span class="kn-i">i</span><div><b>How you get paid.</b> Travellers pay in their own currency. We convert to LKR when we pay you, after the experience has taken place. Each payout comes with a statement showing our commission and any VAT.</div></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l">All done on this step</span><span class="kb ghost">Add later</span><span class="kb pri">Continue to review</span></div></div><div class="kp"><div class="kp-h">Who sees this</div><div class="kpc"><div class="bd" style="padding-top:20px"><h3 style="display:flex;gap:8px;align-items:center"><svg class="i"><use href="#lock"/></svg>Only you and our team</h3>
+<p>Nothing on this step is shown to travellers.</p></div></div><div class="kck"><h4>Why we ask</h4><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">We only send money to an account in your business's name</span><em></em></div><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">Adding it now means your first payout isn't delayed</span><em></em></div><div class="kck-i ok"><i>✓</i><span style="color:var(--body)">You can change it later in Money, with a check by our team</span><em></em></div></div></div></div></div>
+<div class="fig-frame screen" id="s7" data-name="J12 · Business setup · step 5 review and submit · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>4 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:80%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i done"><i>✓</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i done"><i>✓</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i done"><i>✓</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i now"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 5 of 5 · Final check</div><h1>Review and submit</h1><p>Check everything once, then send it to our team.</p></div>
+<div class="kx"><div class="krv "><i>✓</i><div><b>Basic information</b><small>Dilani Fernando · Owner · +94 77 123 4567 · dilani@hillcountrywalks.lk · 42 Peradeniya Road, Kandy 20000</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>Business details</b><small>Hill Country Walks · logo and cover photo · 164-word introduction · English, Sinhala, German · Kandy, Nuwara Eliya, Ella · since 2017</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>Documents</b><small>BR PV 00241517 (certificate added) · SLTDA SLTDA/TA/2019/0418, expires 31 Mar 2027 · Not VAT registered</small></div><span class="lnk">Edit</span></div>
+<div class="krv opt"><i>–</i><div><b>Insurance</b><small>Not added. Recommended: it shows as a badge on your profile.</small></div><span class="lnk">Edit</span></div>
+<div class="krv "><i>✓</i><div><b>Payout details</b><small>Commercial Bank · Hill Country Walks (Pvt) Ltd · account ending 6789</small></div><span class="lnk">Edit</span></div></div>
+<div class="kx"><div class="kx-h" style="margin-bottom:12px"><h2>What happens next</h2></div>
+<div class="kck-i ok" style="grid-template-columns:20px 1fr"><i>1</i><span style="color:var(--body)"><b style="color:var(--ink)">Our team checks your profile by Mon 15 Dec.</b> We email you either way.</span></div>
+<div class="kck-i ok" style="grid-template-columns:20px 1fr"><i>2</i><span style="color:var(--body)"><b style="color:var(--ink)">Meanwhile, draft your first experience.</b> It stays private until you're approved.</span></div>
+<div class="kck-i ok" style="grid-template-columns:20px 1fr"><i>3</i><span style="color:var(--body)"><b style="color:var(--ink)">Once approved, publish it.</b> Our team checks each new experience before it goes live.</span></div></div>
+<div class="kcb on"><i>✓</i><span>I confirm these details are accurate and I agree to the <span class="lnk">Partner Terms</span>, including the <span class="lnk">commission</span> and the <span class="lnk">standard cancellation policy</span>.</span></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l"></span><span class="kb pri">Submit for review</span></div></div><div class="kp"><div class="kp-h">What travellers see<span>Updates as you type</span></div><div class="kpc"><img class="cv" src="@img:ella-nine-arch:720" alt=""><img class="av" src="@img:kandy-temple:160" alt=""><div class="bd">
+<h3>Hill Country Walks</h3><div class="mt">Tour company · Kandy · 5 to 10 years</div><p>Small-group walks through tea estates, villages and the Knuckles range, led by guides who grew up here. Hotel pickup in Kandy and Ella.</p><div class="kbd"><span>Speaks English, Sinhala, German</span><span>Kandy · Ella · Nuwara Eliya</span></div><div class="kbd"><span class="g">✓ Registered business</span><span>SLTDA licensed</span></div></div></div>
+<div class="kpl"><svg class="i s"><use href="#lock"/></svg>Your phone, address, documents and bank details are never shown to travellers.</div></div></div></div>
+<div class="fig-frame screen" id="s8" data-name="J13 · Business setup · what's missing after Continue · desktop" style="width:1440px;background:var(--page)"><div class="kt"><!--LOGO--><span class="kt-tag">Partner</span><span class="kt-ttl">Set up your business</span><span class="kt-sp"></span>
+<span class=kt-sv><svg class="i s"><use href="#check"/></svg>Saved just now</span><span class="kb ghost"><svg class="i s"><use href="#help"/></svg>Help</span><span class="kb">Save and finish later</span></div><div class="kw"><div class="ks"><div class="ks-hd"><b>1 of 5 done</b>About 10 minutes in all. Everything saves as you go.</div><div class="ks-bar"><i style="width:20%"></i></div><div class="ks-i done"><i>✓</i><div><b>Basic information</b><small>Private</small></div></div><div class="ks-i now"><i>2</i><div><b>Business details</b><small>Public</small></div></div><div class="ks-i next"><i>3</i><div><b>Documents</b><small>Private</small></div></div><div class="ks-i next"><i>4</i><div><b>Payout details</b><small>Optional</small></div></div><div class="ks-i next"><i>5</i><div><b>Review and submit</b><small>Final check</small></div></div></div><div><div class="kh"><div class="k2">Step 2 of 5 · Public</div><h1>Business details</h1><p>This is your public profile. Watch the preview on the right as you type.</p></div>
+<div class="kerr"><b><svg class="i"><use href="#alert"/></svg>2 things to finish before you continue</b><ul><li><span>Cover photo</span>: add one wide photo</li><li><span>About your business</span>: 38 more characters</li></ul><p class="kf-h" style="margin-left:28px">Or <span class="lnk">save and finish later</span>. Nothing you entered is lost.</p></div>
+<div class="kx"><div class="kx-h"><div><h2>Your public profile</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Business name</label><span class="kf-c">18 / 60</span></div><div class="ki ">Hill Country Walks</div></div><div class="kr2"><div class="kf"><div class="kf-l"><label>Logo or your photo</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>logo-hcw.png</b><small>PNG · 240 KB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kf bad"><div class="kf-l"><label>Cover photo</label></div><div class="ku"><svg class="i"><use href="#plus"/></svg><b>Add a cover photo</b><small>Wide and bright, at least 1600 pixels across</small></div><p class="kf-e"><svg class="i s"><use href="#alert"/></svg>Add a cover photo</p></div></div><div class="kf bad"><div class="kf-l"><label>About your business</label><span class="kf-c">112 of 150 minimum</span></div><div class="ki ka " style="min-height:120px">Small-group walks through tea estates, villages and the Knuckles range.</div><p class="kf-e"><svg class="i s"><use href="#alert"/></svg>Write at least 150 characters. 38 to go.</p><p class="kf-h">Who you are, what you specialise in, why travellers should book you.</p></div></div>
+<div class="kft"><span class="kb">Back</span><span class="kft-l"><b>2 left:</b> cover photo, about your business</span><span class="kb pri">Continue to documents</span></div></div><div class="kp"><div class="kp-h">What travellers see<span>Updates as you type</span></div><div class="kpc"><img class="cv" src="@img:ella-nine-arch:720" alt=""><img class="av" src="@img:kandy-temple:160" alt=""><div class="bd">
+<h3>Hill Country Walks</h3><div class="mt">Tour company · Kandy · 5 to 10 years</div><p>Small-group walks through tea estates, villages and the Knuckles range.</p><div class="kbd"><span>Speaks English, Sinhala, German</span><span>Kandy · Ella · Nuwara Eliya</span></div></div></div>
+<div class="kpl"><svg class="i s"><use href="#lock"/></svg>Your phone, address, documents and bank details are never shown to travellers.</div></div></div></div>
+<div class="fig-frame phone" id="s9" data-name="J14 · Business setup · step 2 business details · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="mt3"><!--LOGO--><span class="sp"></span><span class="sv">✓ Saved</span><span class="kb sm">Finish later</span></div><div class="mst"><b>Step 2 of 5 · Business details</b><small>1 of 5 done</small><div class="ks-bar"><i style="width:20%"></i></div></div><div class="mb"><div class="mpv"><svg class="i s"><use href="#user"/></svg>See what travellers see<span>Preview</span></div>
+<div class="kx"><div class="kx-h"><div><h2>Your public profile</h2><p>This is what travellers see.</p></div></div><div class="kf"><div class="kf-l"><label>Business name</label><span class="kf-c">18 / 60</span></div><div class="ki ">Hill Country Walks</div></div><div class="kf"><div class="kf-l"><label>Logo or your photo</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>logo-hcw.png</b><small>PNG · 240 KB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kf"><div class="kf-l"><label>Cover photo</label></div><div class="ku"><svg class="i"><use href="#plus"/></svg><b>Add a cover photo</b><small>Wide, at least 1600 px</small></div></div><div class="kf"><div class="kf-l"><label>About your business</label><span class="kf-c">128 of 150 min</span></div><div class="ki ka " style="min-height:120px">Small-group walks through tea estates, villages and the Knuckles range, led by guides who grew up here.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Where and how you host</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Languages</label></div><div class="kc"><span class="on">✓ English</span><span class="on">✓ Sinhala</span><span class="">Tamil</span><span class="on">✓ German</span><span class="">French</span><span class="">More</span></div></div><div class="kf"><div class="kf-l"><label>Where you operate</label></div><div class="kc"><span class="">All island</span><span class="on">✓ Kandy</span><span class="on">✓ Ella</span><span class="on">✓ Nuwara Eliya</span><span class="">Galle</span><span class="">More</span></div></div></div></div>
+<div class="mfb"><span class="kb">Back</span><span class="kb pri">Continue</span></div></div>
+<div class="fig-frame phone" id="s10" data-name="J15 · Business setup · step 3 documents · phone"><div class="sb"><span>9:41</span><span>●●● 4G</span></div><div class="mt3"><!--LOGO--><span class="sp"></span><span class="sv">✓ Saved</span><span class="kb sm">Finish later</span></div><div class="mst"><b>Step 3 of 5 · Documents</b><small>2 of 5 done</small><div class="ks-bar"><i style="width:40%"></i></div></div><div class="mb">
+<div class="kx"><div class="kx-h"><div><h2>Business registration<span class="ktag required">Required</span></h2><p>Required for companies.</p></div></div><div class="kf"><div class="kf-l"><label>Registered business name</label></div><div class="ki ">Hill Country Walks (Pvt) Ltd</div></div><div class="kf"><div class="kf-l"><label>BR number</label></div><div class="ki ">PV 00241517</div></div><div class="kf"><div class="kf-l"><label>BR certificate</label></div><div class="kfr ok"><svg class="i"><use href="#doc"/></svg><div><b>BR-certificate.pdf</b><small>PDF · 860 KB</small></div><span class="kfr-s">Uploaded</span><span class="kfr-x">Replace</span></div></div><div class="kr2" style="grid-template-columns:1fr 1fr"><span class="kb sm"><svg class="i s"><use href="#plus"/></svg>Take photo</span><span class="kb sm">Choose file</span></div></div>
+<div class="kx"><div class="kx-h"><div><h2>SLTDA registration</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Registered with the SLTDA?</label></div><div class="kg"><span class="">Yes</span><span class="on">Not yet</span></div></div><div class="kn "><span class="kn-i">i</span><div><b>That's fine.</b> Some experience types need it, and we'll tell you if yours does.</div></div></div>
+<div class="kx"><div class="kx-h"><div><h2>Tax</h2><p></p></div></div><div class="kf"><div class="kf-l"><label>Registered for VAT?</label></div><div class="kg"><span class="">Yes</span><span class="on">No</span></div></div><div class="kf"><div class="kf-l"><label>TIN</label><em class="kf-o">Optional</em></div><div class="ki "><span class=ph>9 digits</span></div></div></div></div>
+<div class="mfb"><span class="kb">Back</span><span class="kb pri">Continue</span></div></div>
+</body></html>
