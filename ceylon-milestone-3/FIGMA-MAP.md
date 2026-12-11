@@ -29,6 +29,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | T4 | Traveller · request a refund (T4.3 ask here, not your bank) |
 | T5 | Traveller · request tracker, every state |
 | T6 | Traveller · a new date offered by the host (7 Dec) |
+| T7 | Traveller · review your trip (12 Dec) |
 | P1 | Partner · Today, loading, empty, and the phone More sheet (P1.7). All partner desktop screens use the sidebar (decided 4 Dec). |
 | P2 | Partner · Bookings (P2.1: next 7 days, end of list, no Calendar until transport), booking requests, booking page, phone bookings (P2.7), guest sheet (P2.8), contact before/inside 24 h (P2.9) |
 | P3 | Partner · cancelling an accepted booking (hard to reach), cancel a day |
@@ -41,6 +42,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | P10 | Partner · Date changes: offer, tell the other side, answer (7 Dec) |
 | J | Partner joining: business setup J5–J15 (11 Dec), after submitting J0–J4 (9 Dec) |
 | L | Partner · add an experience and send it for review, L0–L10 (11 Dec) |
+| P11 | Partner · Reviews: reply, ask us to remove, decisions (12 Dec) |
 | A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
@@ -49,6 +51,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A6 | Admin · payouts and wallets, six-wallet table (A6.2) |
 | A7 | Admin · on a phone |
 | A8 | Admin · bookings list (A8.0), booking page (A8.1), status (A8.2), list on phones (A8.3–A8.7, 10 Dec) |
+| A9 | Admin · Reviews: all reviews, removal requests, held replies (12 Dec) |
 | D | Dark mode examples |
 | C1 | Components with every state, and the developer read-me boards |
 | B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
