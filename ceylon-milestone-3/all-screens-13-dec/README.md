@@ -1,19 +1,15 @@
 # Milestone 3: every screen, on desktop and phone, in light and dark (13 Dec)
 
-Everything is on the Figma page **Milestone 3 · All designs (start here)**, top to bottom:
+Everything is on the Figma page **Milestone 3 · All designs (start here)**, in four areas: web on the left, phone on the right, light mode on top and dark mode below.
 
-| Group | What's in it |
+| Area | What's in it |
 |---|---|
-| 0 · Start here | The whole flow and every notes board |
-| 1 · Traveller (T0–T7) · light mode | Listing, booking sheet, checkout, cancel, refund requests, tracker, date changes, reviews |
-| 2 · Partner (P1–P11, J, L) · light mode | Today, bookings, cancelling, refunds, messages, listings, money, account, date changes, joining, adding an experience, reviews |
-| 3 · Admin (A1–A14) · light mode | Overview, finance, refunds, changes to review, payouts, bookings, reviews, partners, listings, travellers, coupons, settings |
-| 4, 5, 6 · dark mode | The same screens in dark mode, same section names with "· dark" |
-| 7 · Components and tokens | C1 |
-| 8 · Planning boards | B1–B3 |
-| 9 · Archive | Superseded, do not build: the old A7 admin phone screens (old bottom bar) and the early dark samples D1–D4 |
+| A · Web (desktop) · light mode | 148 frames: Traveller, Partner (P, J joining, L listings), Admin |
+| C · Phone · light mode | 148 phone frames, same rows |
+| B · Web (desktop) · dark mode | 130 frames |
+| D · Phone · dark mode | 148 frames |
 
-In every section the first row is desktop screens, panels and notes, and the row below is the phone screens. Each phone screen has the same code as its desktop screen. Dark screens have the same name with "· dark" at the end.
+Each area has a row per user, and each row has its flow sections side by side, named "<flow> · web|phone · light|dark". Start here, components (C1), planning boards (B1–B3) and the archive sit above the four areas. Each phone screen has the same code as its web screen. Dark screens have the same name with "· dark" at the end.
 
 ## New in this update
 
@@ -26,6 +22,10 @@ In every section the first row is desktop screens, panels and notes, and the row
   - A14 Settings: lists partners choose from (listing types, experience types, tour categories, vehicle types, languages, areas), team and roles.
 - **Partner phones:** 47 screens for P2–P11, joining (J) and adding an experience (L).
 - **Traveller phones:** 29 screens for T0–T5.
+- **Clickable prototype in all four areas** (web light, web dark, phone light, phone dark). There's one named starting point per flow (132 in total), and every screen can be reached. Main buttons go to the next screen; Back, Cancel and Close go back; the sidebar, phone tab bar and admin menu (A1.5) open their sections. Screens that only show a state move on with a click anywhere.
+- **T0.7–T0.10 phone screens rebuilt** as real 390-wide screens in light and dark; they used to be cropped screenshots. T0.8 (sign in) uses the real Google, Apple and email marks.
+- **P1.5** (two phones in one frame) is split into P1.3 loading and P1.4 nothing needs you.
+- **T0.5 and T0.6 phone footers** now match their mode: light footer in light mode, dark in dark.
 - **Dark mode for every screen:** 277 dark screens. Colours bound to the file's colour variables use their Dark mode; other colours are converted to the dark palette. Every text was then checked for at least 3:1 contrast against its background. Card and wallet logos keep their brand colours on white badges.
 
 ## Fixes made along the way
@@ -36,11 +36,11 @@ In every section the first row is desktop screens, panels and notes, and the row
 ## Not covered, on purpose
 
 - No phone or dark versions of notes boards, PDFs (statement, remittance, invoice), the printable guest sheet or emails.
-- The clickable prototype links are on the light desktop flows. Phone and dark screens aren't linked yet.
+- Web dark links to PDFs and the printable guest sheet open the light versions, as those documents have no dark version.
 - Older admin desktop sidebars (A1–A6) don't list the new items (Reviews, Partners count, Coupons). The new screens and the phone menu (A1.5) show the full menu.
 
 ## Files
 
-- `src/`: the generators for each batch (`gen_aph.py`, `gen_adm2.py`, `gen_pph1–3.py`, `gen_tph.py`, `gen_a12.py`), the shared form kit and the checks (`chk.js` finds anything wider than its frame).
-- `figma-scripts/`: the layout routine and the dark mode conversion used in Figma.
+- `src/`: the generators for each batch (`gen_aph.py`, `gen_adm2.py`, `gen_pph1–3.py`, `gen_tph.py`, `gen_a12.py`, `gen_ask.py` for T0.7–T0.10), the shared form kit and the checks (`chk.js` finds anything wider than its frame).
+- `figma-scripts/`: the layout routine, the dark mode conversion and the prototype wiring (`proto.js`) used in Figma.
 - `screens/`: an image of every new screen.

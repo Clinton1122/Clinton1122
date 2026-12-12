@@ -1,19 +1,26 @@
 # Where everything is in Figma (updated 13 Dec)
 
-Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. Light mode first, then the same screens in dark mode:
+Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. The page has four areas. Web is on the left, phone on the right; light mode on top, dark mode below:
+
+| Area | Where | Contains |
+|---|---|---|
+| A · Web (desktop) · light mode | top left | 148 frames |
+| C · Phone · light mode | top right | 148 frames |
+| B · Web (desktop) · dark mode | bottom left | 130 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 148 frames |
+
+Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
 | Group | Contains |
 |---|---|
 | 0 · Start here | 00 (flow and notes) |
-| 1 · Traveller · light | T0–T7 |
-| 2 · Partner · light | P1–P11, J joining, L listings |
-| 3 · Admin · light | A1–A14 |
-| 4, 5, 6 · dark | The same screens in dark mode |
 | 7 · Components and tokens | C1 |
 | 8 · Planning boards | B1–B3 |
 | 9 · Archive: superseded, do not build | A7 (old admin phones), D1–D4 (early dark samples) |
 
-In each section, the first row is desktop, panels and notes; the row below is phone. A phone screen has the same code as its desktop screen; a dark screen has the same name ending in "· dark". Details: `all-screens-13-dec/README.md`.
+A phone screen has the same code as its web screen. A phone screen's name ends in "· phone", and a dark screen's name ends in "· dark". Details: `all-screens-13-dec/README.md`.
+
+**Prototype:** all four areas are clickable. In Present mode the flow list has one starting point per flow, named "Web · light · …", "Web · dark · …", "Phone · light · …" and "Phone · dark · …" (132 in total). Main buttons go to the next screen, Back, Cancel and Close go back, and sidebar, tab bar and admin menu items open their section. State screens without a button move on with a click anywhere. Links stay inside their own area. The only exceptions: web T6.1 (email) opens the T6.2 phone dashboard, and web dark links to PDFs and the guest sheet open the light versions, because those documents only exist in light.
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
@@ -59,7 +66,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A12 | Admin · Travellers: all, watch, blocked (13 Dec) |
 | A13 | Admin · Coupons (13 Dec) |
 | A14 | Admin · Settings: lists and team roles (13 Dec) |
-| D | Early dark mode examples (archived 13 Dec; groups 4 to 6 have every screen in dark) |
+| D | Early dark mode examples (archived 13 Dec; areas B and D have every screen in dark) |
 | C1 | Components with every state, and the developer read-me boards |
 | B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
 | X1–X2 | Early boards and plan v1, superseded |
