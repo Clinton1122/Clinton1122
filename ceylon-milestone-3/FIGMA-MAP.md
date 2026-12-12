@@ -1,17 +1,19 @@
-# Where everything is in Figma (from 30 Nov)
+# Where everything is in Figma (updated 13 Dec)
 
-Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. That includes screens, notes, components, planning boards and the archive. The page is split into eight grouped sections, top to bottom:
+Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. Light mode first, then the same screens in dark mode:
 
 | Group | Contains |
 |---|---|
 | 0 · Start here | 00 (flow and notes) |
-| 1 · Traveller | T1–T5 |
-| 2 · Partner dashboard | P1–P9 |
-| 3 · Admin dashboard | A1–A8 (all desktop screens use the sidebar, 6 Dec) |
-| 4 · Dark mode | D |
-| 5 · Components and tokens | C1 |
-| 6 · Planning boards | B1–B3 |
-| 7 · Archive: superseded, do not build | X1–X2 |
+| 1 · Traveller · light | T0–T7 |
+| 2 · Partner · light | P1–P11, J joining, L listings |
+| 3 · Admin · light | A1–A14 |
+| 4, 5, 6 · dark | The same screens in dark mode |
+| 7 · Components and tokens | C1 |
+| 8 · Planning boards | B1–B3 |
+| 9 · Archive: superseded, do not build | A7 (old admin phones), D1–D4 (early dark samples) |
+
+In each section, the first row is desktop, panels and notes; the row below is phone. A phone screen has the same code as its desktop screen; a dark screen has the same name ending in "· dark". Details: `all-screens-13-dec/README.md`.
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
@@ -49,10 +51,15 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | A4 | Admin · custom policy approval |
 | A5 | Admin · automatic refund checks |
 | A6 | Admin · payouts and wallets, six-wallet table (A6.2) |
-| A7 | Admin · on a phone |
+| A7 | Admin · on a phone (archived 13 Dec: every admin section now has its own phone screens) |
 | A8 | Admin · bookings list (A8.0), booking page (A8.1), status (A8.2), list on phones (A8.3–A8.7, 10 Dec) |
 | A9 | Admin · Reviews: all reviews, removal requests, held replies (12 Dec) |
-| D | Dark mode examples |
+| A10 | Admin · Partners: applications, partner page, suspend (13 Dec) |
+| A11 | Admin · Listings: every listing by status (13 Dec) |
+| A12 | Admin · Travellers: all, watch, blocked (13 Dec) |
+| A13 | Admin · Coupons (13 Dec) |
+| A14 | Admin · Settings: lists and team roles (13 Dec) |
+| D | Early dark mode examples (archived 13 Dec; groups 4 to 6 have every screen in dark) |
 | C1 | Components with every state, and the developer read-me boards |
 | B1–B3 | Planning boards: why the dashboards change, the system, screen inventory |
 | X1–X2 | Early boards and plan v1, superseded |

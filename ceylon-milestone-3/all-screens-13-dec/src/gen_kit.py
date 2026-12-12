@@ -107,9 +107,9 @@ CSSK='''<style>
 .mt3{display:flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line);min-height:56px}.mt3>svg{height:20px;width:auto}.mt3 .sp{flex:1}.mt3 .sv{font-size:12px;line-height:1.4;color:var(--ok);font-weight:700}
 .mst{padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}.mst b{font-size:14px;line-height:1.4}.mst small{font-size:12px;line-height:1.4;color:var(--mut);margin-left:4px}.mst .ks-bar{margin:8px 0 0}
 .mb{padding:16px}.mb .kx{padding:16px;border-radius:16px}.mb .kx-h h2{font-size:18px}.mb .kr2{grid-template-columns:1fr}
-.mfb{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px 24px;background:#fff;border-top:1px solid var(--line)}.mfb .kb{flex:1}.mfb .kb:first-child{flex:0 0 auto}
+.mfb{position:static;margin-top:auto;display:flex;gap:8px;padding:12px 16px 24px;background:#fff;border-top:1px solid var(--line)}.mfb .kb{flex:1}.mfb .kb:first-child{flex:0 0 auto}
 .mpv{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;background:#EFF5FF;color:#1E4FA8;font-size:14px;line-height:1.4;font-weight:700;margin-bottom:12px}
 </style>'''
-UPI='<svg width="0" height="0" style="position:absolute"><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></svg>'
+UPI='<svg width="0" height="0" style="position:absolute"><symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="lft" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol></svg>'
 def page(title,F,extra=''):
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+title+'</title><!--V2CSS--><!--PCSS-->'+A['CSS']+CSSK+extra+'</head><body><!--SPRITE-->'+UPI+''.join(F)+'</body></html>'

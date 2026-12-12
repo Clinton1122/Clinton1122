@@ -8,7 +8,7 @@ field,inp,area,sel,chips,cards,seg,upload,filerow,note,ic,phone=[g(x) for x in '
 CSSM=open(os.path.join(D,'gen_bmob.py')).read().split("CSSM='''")[1].split("'''")[0]
 
 HD='<div class="ah"><span class="mb3"><i></i><i></i><i></i></span><!--LOGO--><span class="tag3">Admin</span><span class="sp4"></span><span class="ib"><svg class="i"><use href="#search"/></svg></span><span class="ib"><svg class="i"><use href="#bell"/></svg><em></em></span></div>'
-def back(t):return f'<div class="xb">{ic("back","i s")}<span>{t}</span></div>'
+def back(t):return f'<div class="xb">{ic("lft","i s")}<span>{t}</span></div>'
 def T(t,lead=''):return f'<h1 class="t1">{t}</h1>'+(f'<p class="lead2">{lead}</p>' if lead else '')
 def dd(t):return f'<div class="dd">{t}{ic("dn","i s")}</div>'
 def card(body,cls=''):return f'<div class="xc {cls}">{body}</div>'

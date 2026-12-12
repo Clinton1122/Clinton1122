@@ -1,0 +1,106 @@
+# Partner phones, batch 2 (13 Dec): P6 Messages, P7 Listings, P8 Money, P9 Account, P10 Date changes.
+import os
+D=os.path.dirname(os.path.abspath(__file__))
+Q={'__file__':os.path.join(D,'gen_pph1.py')};exec(open(os.path.join(D,'gen_pph1.py')).read().split('# P2.2')[0],Q)
+for k in 'field inp area sel chips cards seg upload filerow note ic phone T dd card kv pp stats h2 bar B money back scr task add segs steps F'.split():globals()[k]=Q[k]
+src1=open(os.path.join(D,'gen_pph1.py')).read();CSSP=src1.split("CSSP='''")[1].split("'''")[0]
+exec("def write"+src1.split("def write")[1].split("if __name__")[0],globals())
+K=Q['K'];A=Q['A'];P=Q['P'];CSSX=Q['CSSX'];STAR=src1.split("STAR='")[1].split("'\n")[0]
+
+# P6.1 conversations
+def conv(ini,n,t,li,last,unread=False):return f'<div class="cv2{" un" if unread else ""}"><span class="av3">{ini}</span><div><div class="r1"><b>{n}</b><small>{t}</small></div><small class="li">{li}</small><p>{last}</p></div></div>'
+P61=scr(T('Messages','1 waiting for you. Travellers see your usual reply time on your listings.')+'<div class="cvl">'+\
+conv('EW','Emma Walsh','7:18 AM','Sigiriya sunrise climb · Sat 26 Sep','Could you pick us up from our hotel in Dambulla instead…',True)+conv('DO','Daniel Okafor','Mon','Pidurangala sunset hike · Wed 23 Sep','Thanks, I\'ve sent the doctor\'s note with my request.')+\
+conv('CN','Ceylon Nooks partner team','Mon','Your Galle Fort policy','We\'ve received your new policy and will check it by Wed.')+conv('LF','Lena Fischer','Sun','Pidurangala sunset hike · today','Great, see you at 3:15!')+conv('HS','Hiro Sato','Sat','Sigiriya sunrise climb · Wed 23 Sep','Do we need to bring water?')+'</div>','Messages')
+add('d1','P6.1 · Messages · conversations',P61)
+def msg(who,t,meta,mine=False):return f'<div class="mg2{" me2" if mine else ""}"><small>{who}</small><p>{t}</p><small>{meta}</small></div>'
+P62=f'<div class="ph3">{ic("lft","i")}<div style="flex:1"><b style="font-size:15px">Emma Walsh</b><small style="display:block;font-size:12px;color:var(--mut)">Sigiriya sunrise climb · Sat 26 Sep · 2 adults</small></div><span class="kb sm">Booking</span></div><div class="pb">'+\
+'<div class="bkst"><span>Pickup · Sigiriya Village, 4:45 AM</span><span>You receive USD 300.17</span></div>'+'<div class="dsep">Mon 7 Sep</div>'+\
+msg('Emma Walsh · traveller','Hi Arkam, we\'re so excited for the sunrise climb! 🌅','6:02 PM')+msg('You · Arkam Sahdi Tours','Hi Emma, thanks for booking! Pickup is at 4:45 AM from your hotel. Bring a light jacket, it\'s cool before sunrise.','6:40 PM · ✓✓ Read 6:52 PM',True)+\
+'<div class="dsep">Today</div>'+msg('Emma Walsh · traveller','Hi! Could you pick us up from our hotel in Dambulla instead of Sigiriya? We\'ve changed our plans. It\'s the Amaya Lake hotel. Sorry for the late change!','7:18 AM')+\
+msg('You · Arkam Sahdi Tours','Let me check with Nuwan, our guide. I\'ll confirm in 10 minutes.','7:25 AM · ✓ Delivered',True)+'<p class="xn" style="text-align:center">Keep messages here. Payments or contact details shared outside Ceylon Nooks aren\'t protected.</p></div>'+\
+'<div class="cmpz"><div class="qrep"><span>Yes, pickup changed</span><span>There\'s an extra charge</span><span>Sorry, we can\'t</span></div><div class="cmp-i"><div class="ki" style="flex:1;min-width:0"><span class="ph">Write a message…</span></div><span class="kb pri" style="min-width:44px;padding:8px 12px">'+ic('send','i s')+'</span></div></div>'
+add('d2','P6.1 · Messages · Emma\'s conversation, read receipts',P62)
+
+# P7.1 listings
+def li(img,t,st,cls,sub,nxt,act):return card(f'<div class="r1" style="align-items:center"><div style="display:flex;gap:12px;align-items:center"><img src="@img:{img}:160" class="thm" alt=""><div><b>{t}</b><small>{sub}</small></div></div><span class="ract-m2">{ic("more")}</span></div><div class="r2">{pp(st,cls)}<small class="hw2">{nxt}</small></div>')
+P71=scr(T('Listings','4 live, 1 waiting for our team, 1 draft, 1 paused.')+'<div class="ctl">'+dd('All · 6')+'<span class="kb pri sm" style="min-height:44px">'+ic('plus','i s')+'New</span></div><div class="cards">'+\
+li('sigiriya','Sigiriya sunrise climb','Live','s-ok','USD 140 per adult · Moderate','4.9 · 51 reviews · next Wed 23 Sep','')+li('galle-fort','Galle Fort walk','Changes with our team','s-wait','Custom policy sent Mon 21 Sep','Live with the old policy','')+\
+li('kandy-temple','5-Day Cultural Triangle and Hill Country','Draft, step 4 of 6','s-neu','Next: cancellation policy','Last edited Sun 20 Sep','')+li('pidurangala','Pidurangala sunset hike','Live','s-ok','USD 50 per adult · Moderate','4.8 · 22 reviews · next today, 4 PM','')+\
+li('kandy-temple','Kandy temple and tea country','Live','s-ok','USD 140 per adult · Flexible','5.0 · 13 reviews · next today, 6:30 PM','')+li('mirissa-whale','Mirissa whale watching','Paused by you','s-neu','Paused until Sat 1 Nov, outside the season','No bookings','')+'</div><p class="xn">Stays and transport listings will appear here too when they open.</p>','More')
+add('d3','P7.1 · Listings',P71)
+
+# P7.2 listing form: booking cutoff and custom policy
+P72=task('<p class="xn" style="margin:0">Sigiriya sunrise climb · draft · saved 10:02 AM</p>'+T('Pricing and policy','Step 4 of 4')+\
+card(field('Booking cutoff',seg(['3 h','6 h','12 h','24 h','48 h'],on=3),'How close to the start time travellers can still book, in Sri Lanka time (GMT+5:30). 24 hours is the default. If you confirm each booking yourself you need at least 24 hours.')+'<div class="kn blue"><span class="kn-i">i</span><div>Travellers see: "Book at least 24 hours ahead. Sri Lanka time (GMT+5:30)."</div></div>')+\
+card(field('Cancellation policy',cards([('Flexible','Full refund up to 2 days before'),('Moderate','Full up to 7 days, half up to 3 days'),('Strict','Full up to 14 days, half up to 7 days'),('Non-refundable','No refunds and no pay later'),('Custom','Your own tiers, up to 4. Checked by our team')],on=4,cols=1))+\
+'<div class="tier"><span>Tier 1</span><b>14 days before</b><b>100% back</b></div><div class="tier"><span>Tier 2</span><b>7 days before</b><b>50% back</b></div><div class="tier"><span>Tier 3</span><b>2 days before</b><b>25% back</b></div><span class="kb sm">'+ic('plus','i s')+'Add a tier</span>')+\
+h2('What travellers will see','For a trip on Sat 26 Sep, 6:00 AM, booked today')+card(kv([('Full refund','until Sat 12 Sep, 6:00 AM'),('50% back','until Sat 19 Sep, 6:00 AM'),('25% back','until Thu 24 Sep, 6:00 AM'),('No refund','after that')]))+\
+h2('Price check, per adult')+card(money([('Your price','USD 140.00'),('VAT, you pay this to the IRD','+USD 25.20'),('Platform fee','+USD 14.00'),('Traveller pays','USD 179.20','tot'),('You receive','USD 150.09','tot g')])+'<p class="xn">After commission and the VAT handling fee. Pay later: travellers who choose it are charged on Thu 10 Sep.</p>'),bar([B('Back'),B('Send to our team','pri')]))
+add('d4','P7.2 · Listing form · booking cutoff and custom cancellation policy',P72)
+
+P73=scr(T('Listings','')+card('<div class="r1"><div><b>Sigiriya sunrise climb</b><small>Live</small></div></div>'),'More')+f'''<div class="dim"></div><div class="sheet"><span class="grab"></span><div class="sh3"><b>What would you like to list?</b></div><p class="xn" style="margin-top:-8px">Each type has its own form. You can save and finish later.</p>
+{cards([('Experience','Tours, safaris, boat trips, classes and more.'),('Stay','Hotels, villas, guesthouses and homestays. Coming soon'),('Transport','Vehicle hire, with or without a driver. Coming soon')],on=0,cols=1)}<div class="sbf"><span class="btn3">Cancel</span><span class="btn3 pri">Start an experience</span></div></div>'''
+add('d5','P7.3 · New listing · choose a type · sheet',P73)
+def menu(title,items):return f'<div class="dim"></div><div class="sheet"><span class="grab"></span><div class="sh3"><b>{title}</b></div><div class="mnu">'+''.join(f'<div class="{"bad" if x=="Delete" else ""}">{x}</div>' for x in items)+'</div><div class="sbf"><span class="btn3" style="flex:1">Close</span></div></div>'
+P74=scr(T('Listings','')+li('sigiriya','Sigiriya sunrise climb','Live','s-ok','USD 140 per adult · Moderate','4.9 · 51 reviews',''),'More')+menu('Sigiriya sunrise climb · Live',['Pause','Duplicate','Edit','Open live listing']).replace('<div class="sbf">','<p class="xn">Other statuses show their own actions: Paused (Re-activate, Duplicate, Edit, Delete) · With our team (Open to edit, Duplicate, Delete) · Draft (Continue, Delete).</p><div class="sbf">')
+add('d6','P7.4 · Listing actions · by status · sheet',P74)
+
+# P8
+MT='<div class="opts2" style="margin-top:12px">'+''.join(f'<span class="{"on" if a==o else ""}">{a}</span>' for a in ['Payouts','Statements','Bank details'] for o in ['{on}'])+'</div>'
+def mt(on):return '<div class="opts2" style="margin-top:12px">'+''.join(f'<span class="{"on" if a==on else ""}">{a}</span>' for a in ['Payouts','Statements','Bank details'])+'</div>'
+def stm(m,bk,ref,paid,vat,st=''):return card(f'<div class="r1"><div><b>{m}</b><small>{bk}</small></div><div class="am"><b>LKR {paid}</b><small>paid to you</small></div></div><div class="r4"><span>VAT to pay the IRD: LKR {vat} · refunds {ref}</span><span>{st or "PDF"}</span></div>')
+P83=scr(T('Money','Monthly statements for your records and your accountant.')+mt('Statements')+'<div class="ctl">'+dd('2026')+'</div>'+card('<small class="xhs" style="margin:0">2026 so far</small><b style="font-family:var(--h);font-size:28px">LKR 3,170,340</b><p class="xn" style="margin-top:0">Paid to your bank from 1 January to today.</p>'+money([('VAT you pay to the IRD','LKR 543,551'),('Commission','LKR 301,973'),('VAT handling fee','LKR 24,025')]))+'<div class="cards" style="margin-top:12px">'+\
+stm('September 2026','26 bookings · 61 guests','−159,858','250,500.14','45,301','Not final yet')+stm('August 2026','31 bookings · 70 guests','−32,294','1,021,446.80','184,500')+stm('July 2026','28 bookings · 66 guests','0.00','944,102.37','170,600')+stm('June 2026','19 bookings · 41 guests','−16,147','601,880.12','108,800')+stm('May 2026','12 bookings · 25 guests','0.00','352,410.66','34,350')+'</div>'+\
+note('<b>Your VAT to pay the IRD.</b> The VAT on each month\'s bookings is included in your payouts. You\'re responsible for paying it to the Inland Revenue Department. Statements aren\'t tax invoices; we send a separate monthly invoice for commission and the VAT handling fee.')+'<span class="kb" style="width:100%;margin-top:12px">Download the year as CSV</span>','More')
+add('e1','P8.3 · Money · statements, one year at a time',P83)
+P84=scr(T('Money','Where your payouts go, every Tuesday and Friday.')+mt('Bank details')+card('<div class="r1"><div><b>Commercial Bank, ending 3307</b><small>LKR account · Arkam Sahdi Tours (Pvt) Ltd · Dambulla branch</small></div>'+pp('Checked','s-ok')+'</div>'+kv([('Account name','Arkam Sahdi Tours (Pvt) Ltd'),('Account number','•••• •••• 3307'),('Bank','Commercial Bank of Ceylon'),('Branch','Dambulla')])+B('Change bank account'))+\
+note('<b>Changing your bank account.</b> For your safety, our team checks a new account before it\'s used. Payouts keep going to the old one until then, usually within 1 working day. We\'ll email and WhatsApp you when it\'s done; if you didn\'t make the change, call us straight away.','warn')+\
+h2('Payout schedule')+card('<p class="xn" style="margin:0">Bookings are paid on the first Tuesday or Friday after the trip starts. Each currency is sent to you as LKR in its own transfer, with its own reference on your bank statement.</p>'+kv([('Next payout','Fri 25 Sep · about LKR 373,012'),('After that','Tue 29 Sep')])),'More')
+add('e2','P8.4 · Money · bank details',P84)
+P87=scr(T('Money','Showing October: payouts created as these trips start. Every amount is an estimate until it\'s released.')+mt('Payouts')+stats([('Paid to you in September','LKR 106,786','3 payouts so far'),('Next payout · Fri 25 Sep','LKR 373,012','Estimate until released')])+\
+h2('Coming up','From confirmed bookings · tap a month')+card('<div class="xbars">'+''.join(f'<div><i style="height:{h}px;{"background:#2B1A10" if l=="Oct" else "background:#D6D3D1"}"></i><small>{l}</small></div>' for h,l in [(100,'Oct'),(80,'Nov'),(52,'Dec'),(26,'Jan'),(10,'Feb')])+'</div><p class="xn">October selected · LKR 1,184k</p>')+\
+h2('October payouts','Every Tuesday and Friday')+''.join(card(f'<div class="r1"><div><b>{d}</b><small>{b}</small></div><div class="am"><b>{a}</b><small>estimate</small></div></div>','tight') for d,b,a in [('Fri 2 Oct','4 bookings · trips Tue 29 Sep to Thu 1 Oct','LKR 186,104'),('Tue 6 Oct','6 bookings','LKR 271,278'),('Fri 9 Oct','3 bookings','LKR 135,639'),('Tue 13 Oct','5 bookings','LKR 226,065')])+\
+h2('Fri 2 Oct · bookings expected')+card(''.join(f'<div class="xr"><div><b>{n}</b><small>{t} · {d} · paid in {c}</small></div><b>{a}</b></div>' for n,t,d,c,a in [('Sophie Martin','Pidurangala sunset hike · 2 adults','Tue 29 Sep','EUR','LKR 30,213'),('Arjun Mehta','Sigiriya sunrise climb · 2 adults','Wed 30 Sep','USD','LKR 90,426'),('Chloe Dubois','Kandy temple and tea country · 1 adult','Wed 30 Sep','EUR','LKR 45,215'),('Noah Williams','Pidurangala sunset hike · 1 adult','Thu 1 Oct','AUD','LKR 20,250')])+'<div class="xr tot"><div><b>Expected total</b></div><b>LKR 186,104</b></div>')+\
+'<p class="xn">Estimates change if a booking is cancelled or refunded before its trip starts.</p>','More')
+add('e3','P8.7 · Money · upcoming payouts, October selected',P87)
+
+# P9.1
+P91=scr(T('Account','Your business details, team and how we reach you.')+'<div class="opts2" style="margin-top:12px"><span class="on">Business</span><span>Notifications</span><span>Team</span><span>Sign-in</span></div>'+\
+card(kv([('Trading name','Arkam Sahdi Tours'),('Registered name','Arkam Sahdi Tours (Pvt) Ltd'),('Business registration','PV 00248117'),('VAT registration','Registered · 114 228 900 7000'),('Phone for our team','+94 77 555 0142'),('Email','bookings@arkamtours.lk')])+'<p class="xn">Travellers see your trading name and photo on every listing. You\'re VAT registered, so 18% VAT is added to your prices and paid to you. To change this, message our team.</p>')+\
+h2('Notifications','Refund requests and cancellations always come by WhatsApp and email.')+card(''.join(f'<div class="xr"><div><b>{a}</b><small>{b}</small></div><b class="mut3">{c}</b></div>' for a,b,c in [('Refund requests','Always on: they have a reply deadline','All'),('New bookings','Including pay-later bookings','WhatsApp, email'),('Messages from travellers','After 10 minutes unread','WhatsApp'),('Payouts and statements','When a payout is sent','Email'),('Reviews','When a traveller leaves a review','Email')]))+\
+h2('Team','Guides only see their own trips.')+card(''.join(f'<div class="xr"><div><b>{a}</b><small>{b}</small></div><b class="mut3">{c}</b></div>' for a,b,c in [('Arkam Sahdi (you)','Owner','Sees money'),('Nuwan Perera','Guide','No money'),('Shalini Fernando','Bookings manager','No money')])+B('Invite someone')),'More')
+add('e4','P9.1 · Account · business, notifications, team',P91)
+
+# P10
+P101=task(T('Offer Emma another date','Step 1 of 2 · talk to Emma')+card('<b class="hw2" style="color:var(--ink);font-weight:700;font-size:15px">Have you talked to Emma about this?</b><p class="xn" style="margin-top:0">Travellers accept a new date far more often when they hear why first. Send a quick message, then choose the dates once you\'ve agreed what works.</p>')+\
+card(field('Why does the date need to move?',chips(['Weather','Guide or driver unwell','Vehicle problem','Road or site closed','Other'],on=('Weather',)))+field('Message to Emma',area('Hi Emma, heavy rain is forecast for Saturday morning, so the sunrise won\'t be visible from the rock. Could we move your climb to Sunday 27 or Monday 28 Sep, same time? Let me know what suits you.',h=150))),bar([B('Already talked'),B('Send to Emma','pri')]))
+add('f1','P10.1 · Offer another date · talk to Emma first',P101)
+P102=task(T('Offer Emma another date','Step 2 of 2 · choose dates')+card(kv([('Booked for','Sat 26 Sep, 5:30 AM · 2 adults')]))+\
+card(field('Dates to offer, up to 3','<div class="opts2"><span class="on">Sun 27 Sep · 5:30 AM · 4 seats left</span><span class="on">Mon 28 Sep · 5:30 AM · 6 seats left</span><span>+ Add a date</span></div>')+field('Reason',sel('Weather'))+field('Note to Emma, shown with the offer',area('As we discussed, Sunday or Monday should be clear. Same pickup and time.',h=72)))+\
+note('Emma has until Thu 24 Sep, 10:20 AM to answer. Same price, no fee for either of you. If she says no or doesn\'t answer, the booking stays on Saturday.','blue'),bar([B('Back'),B('Send the offer','pri')]))
+add('f2','P10.2 · Offer another date · choose up to 3 dates and send',P102)
+def ban(st,cls,t,s,b):return card(f'{pp(st,cls)}<b class="hw2" style="color:var(--ink);font-weight:700;font-size:15px;margin-top:4px">{t}</b><p class="xn" style="margin-top:0">{s}</p>{B(b)}','tight')
+P103=task(T('Date change banner','Shown at the top of the booking page and in the Today list. Every state:')+'<div class="cards" style="margin-top:12px">'+\
+ban('Waiting','s-wait','New date offered · waiting for Emma','You offered Sun 27 or Mon 28 Sep. Emma answers by Thu 24 Sep, 10:20 AM.','Withdraw offer')+ban('Accepted','s-ok','Emma accepted Sun 27 Sep, 5:30 AM','The booking has moved. Your guide, vehicle and payout moved with it. We emailed you both.','View booking')+\
+ban('Declined','s-neu','Emma said no to the new dates','"We fly out on Sunday, so Saturday is our only day." The booking stays on Sat 26 Sep.','Message Emma')+ban('No answer','s-warn','Emma didn\'t answer in time','The booking stays on Sat 26 Sep. If you really can\'t run it, use "Can\'t run this booking?" and our team takes over.','Get help')+'</div>')
+add('f3','P10.3 · Booking page · date change banner, every state',P103)
+P104=task(T('Hiro asked to change the date','Sigiriya sunrise climb · 2 adults')+'<div class="clk"><small>To answer</small><b>18 h 40 m</b><span>By 5:00 AM Wed 23 Sep</span></div>'+\
+card(kv([('Booked for','Wed 23 Sep, 5:30 AM'),('Hiro would like','Fri 25 Sep, 5:30 AM · 3 seats left')])+'<p class="xq">"Our train from Kandy is delayed by a day. Could we come on Friday instead? Sorry for the trouble!"</p>')+\
+cards([('Accept Fri 25 Sep','The booking moves. Hiro gets a confirmation email.'),('Suggest another date','Pick up to 3 dates. Hiro accepts or declines.'),('Can\'t move it','The booking stays on Wed 23 Sep. Tell Hiro why. It doesn\'t affect your ranking.')],on=0,cols=1)+\
+'<p class="xn">If you don\'t answer in time, the booking stays on its date and Hiro can still cancel under your policy.</p>',bar([B('Message Hiro'),B('Accept Fri 25 Sep','pri')]))
+add('f4','P10.4 · Traveller asked to change the date · partner answers',P104)
+
+CSS2='''<style>
+.cvl{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.cv2{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}.cv2:first-child{border-top:0}.cv2.un{background:#FDF6F1}.cv2 .r1 b{font-size:15px}.cv2 .r1 small{font-size:12px;color:var(--mut)}.cv2 .li{display:block;font-size:12px;color:var(--mut)}.cv2 p{font-size:14px;line-height:1.4;color:var(--body);margin-top:2px}.cv2.un p{color:var(--ink);font-weight:700}
+.bkst{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--body);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dsep{text-align:center;font-size:12px;color:var(--mut);margin:16px 0 8px}.mg2{max-width:84%;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px;margin-top:8px}.mg2.me2{margin-left:auto;background:#2B1A10;border-color:#2B1A10;border-radius:16px 16px 4px 16px}.mg2.me2 p,.mg2.me2 small{color:#fff}.mg2 small{display:block;font-size:12px;color:var(--mut)}.mg2 p{font-size:14px;line-height:1.5;margin:2px 0}
+.qrep{display:flex;flex-wrap:wrap;gap:8px}.qrep span{font-size:13px;line-height:1.4;padding:6px 12px;border:1px solid var(--inp);border-radius:999px;background:#fff}.cmpz{display:block;margin:0;width:100%;box-sizing:border-box;background:#fff;border-top:1px solid var(--line);padding:8px 16px 24px}.cmpz .opts2{flex-wrap:wrap!important}.cmpz .opts2 span{white-space:nowrap;font-size:13px;min-height:32px}.cmp-i{width:100%;box-sizing:border-box;display:flex;gap:8px;margin-top:8px}
+.thm{width:64px;height:48px;border-radius:8px;object-fit:cover}.ract-m2{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.tier{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;font-size:14px;padding:8px 12px;border:1px solid var(--inp);border-radius:12px;margin-top:8px}.tier span{font-size:12px;color:var(--mut)}
+.mnu div{min-height:48px;display:flex;align-items:center;font-size:16px;border-top:1px solid var(--line)}.mnu div:first-child{border-top:0}.mnu .bad{color:#B91C1C}
+.mnote{position:absolute;left:16px;right:16px;top:150px;font-size:12px;color:#fff;line-height:1.5}
+.mut3{color:var(--mut)!important;font-weight:600;font-size:13px!important;white-space:normal!important;max-width:120px}
+</style>'''
+CSSP=CSSP+CSS2
+write('pph2',F);print('ok',len(F))
