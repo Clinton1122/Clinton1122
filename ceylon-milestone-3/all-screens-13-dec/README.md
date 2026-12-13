@@ -30,6 +30,8 @@ Each area has a row per user, and each row has its flow sections side by side, n
 
 ## Fixes made along the way
 
+- 13 Dec, fonts (Akila): every screen on the Milestone 3 page now uses Inter, like the traveller dashboard. Manrope body text and Bricolage Grotesque headings were replaced in the partner and admin screens (and the few traveller screens that had them), web and phone, light and dark, plus the Dashboard text styles. Weights: Regular, Medium, Semi Bold and Bold stay the same; Manrope ExtraBold became Inter Bold; headings are Inter Bold at −2% letter spacing, like the traveller headings. Sizes are unchanged. Rows, cards and boxes that no longer fitted were refitted. The older HTML prototypes in this repo still name Manrope and Bricolage; Figma is the reference.
+
 - 13 Dec: L4 (web and phone, light and dark) now uses the approved P7.2 booking cutoff and cancellation policy components unchanged; L5's summary matches. L2 and L10 price checks show amounts only, no rates (Akila's comment 17, 5 Dec).
 
 - T2.2 confirmation now says the host confirms the pickup "in Ceylon Nooks messages", not WhatsApp, as agreed on 5 Dec.
