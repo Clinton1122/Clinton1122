@@ -23,12 +23,14 @@ Each area has a row per user, and each row has its flow sections side by side, n
 - **Partner phones:** 47 screens for P2–P11, joining (J) and adding an experience (L).
 - **Traveller phones:** 29 screens for T0–T5.
 - **Clickable prototype in all four areas** (web light, web dark, phone light, phone dark). There's one named starting point per flow (132 in total), and every screen can be reached. Main buttons go to the next screen; Back, Cancel and Close go back; the sidebar, phone tab bar and admin menu (A1.5) open their sections. Screens that only show a state move on with a click anywhere.
-- **T0.7–T0.10 phone screens rebuilt** as real 390-wide screens in light and dark; they used to be cropped screenshots. T0.8 (sign in) uses the real Google, Apple and email marks.
+- **T0.7–T0.10 phone screens rebuilt** as real 390-wide screens in light and dark; they used to be cropped screenshots. T0.7 is the approved T0.5 booking sheet with the "Ask Aravinda a question" link (corrected 13 Dec). T0.8 (sign in) uses the real Google, Apple and email marks.
 - **P1.5** (two phones in one frame) is split into P1.3 loading and P1.4 nothing needs you.
 - **T0.5 and T0.6 phone footers** now match their mode: light footer in light mode, dark in dark.
 - **Dark mode for every screen:** 277 dark screens. Colours bound to the file's colour variables use their Dark mode; other colours are converted to the dark palette. Every text was then checked for at least 3:1 contrast against its background. Card and wallet logos keep their brand colours on white badges.
 
 ## Fixes made along the way
+
+- 13 Dec: L4 (web and phone, light and dark) now uses the approved P7.2 booking cutoff and cancellation policy components unchanged; L5's summary matches. L2 and L10 price checks show amounts only, no rates (Akila's comment 17, 5 Dec).
 
 - T2.2 confirmation now says the host confirms the pickup "in Ceylon Nooks messages", not WhatsApp, as agreed on 5 Dec.
 - Older admin desktop sidebars said "Policies"; they now say "Changes to review", like the newer screens.

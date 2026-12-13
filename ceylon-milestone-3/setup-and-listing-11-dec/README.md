@@ -27,14 +27,14 @@ We filled in every step of "Add Experience" with our own test draft on 11 Dec an
 - **L1 Basics:** title, type, description, highlights, search words, start and meeting point, photos.
 - **L2 Itinerary and price:** private or group, format, start and length, who can join, price with "Travellers pay" and "You receive".
 - **L3 What's included:** how guests join, inclusions, fitness, insurance, FAQs.
-- **L4 Policies and booking:** instant or accept each one, booking cutoff, cancellation presets or your own tiers, add-ons, terms.
+- **L4 Policies and booking:** instant or accept each one, booking cutoff, cancellation presets or custom tiers (the P7.2 component), add-ons, terms.
 - **L5 Review and submit**, **L6 With our team**, **L7 Needs changes**, **L8 Live**.
 - **L9, L10 Phone.**
 
 Changes from live:
 - Live says "Minimum 5 photos recommended", then blocks with "Upload at least 5 files". The 400-character description minimum only shows as an error. Both are now shown up front.
 - Currency sits next to the price (live puts it in step 4).
-- Step 4 is renamed "Policies and booking". Custom cancellation tiers sit inside "Your own".
+- Step 4 is renamed "Policies and booking". Booking cutoff and the cancellation policy (Flexible, Moderate, Strict, Non-refundable, Custom tiers) are the approved P7.2 components, unchanged (corrected 13 Dec in Figma; `src/gen_lst.py` still has the older version, Figma is the reference).
 - A review step before submitting; live submits straight from step 4.
 - The paid "Highlight this listing" offer moves to after the listing is live.
 
