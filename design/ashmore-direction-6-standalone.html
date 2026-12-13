@@ -791,7 +791,7 @@ p{margin:0}
 .cons-tab i{grid-column:2;grid-row:1/3;font-style:normal;font-size:1.3rem;transition:transform .2s ease-out}
 .cons-tab:hover i{transform:translateX(3px)}
 .cons-note{font-size:var(--s-xs);color:var(--mute)}
-.cons-note .tbc{margin-left:.4rem}
+.cons-note .tbc{margin-left:.4rem;white-space:nowrap;display:inline-block}
 @media (max-width:1000px){.pop{grid-template-columns:repeat(2,minmax(0,1fr))}.consults ul{grid-template-columns:1fr}}
 @media (max-width:560px){.pop-txt{padding-right:0}.pop-go{display:none}.pop-txt h3{font-size:1.2rem}}
 /* home treatments as tablets */
@@ -838,7 +838,7 @@ p{margin:0}
 .dgrid figcaption{margin-top:.7rem;font-size:var(--s-xs);color:var(--mute)}
 .dgrid .g-pic img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .dgrid li:hover .g-pic img{transform:scale(1.04)}
-@media (max-width:760px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid .d-tall{grid-row:auto}.dgrid .g-pic,.dgrid .d-tall .g-pic{aspect-ratio:1;min-height:0;flex:none}.dgrid li:last-child{grid-column:1/-1}.dgrid li:last-child .g-pic{aspect-ratio:16/9}.story-pic{max-width:22rem}}
 /* scroll reveal */
 .rv-on .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .rv-on .rv.in{opacity:1;transform:none}
