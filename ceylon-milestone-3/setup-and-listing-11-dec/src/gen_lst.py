@@ -68,8 +68,8 @@ field('Food included',chips(['Breakfast','Lunch','Dinner','Snacks'],on=('Breakfa
 {sec('Your price','Enter what you want to earn before our commission. Don\'t include VAT.',
 '<div class="kr2" style="margin-top:0">'+field('Price for the whole group',inp('200.00'),'One price for 1 to 6 people.')+field('Currency',sel('US$ · US dollar'),'Travellers see prices in their own currency.')+'</div>'+
 field('Price changes with group size?',seg(['Same price for any size','Changes with group size'],on=0))+
-'<div class="lpr"><div class="lpr-h">How this price works</div><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee, paid by the traveller (10%)</span><b>+ US$20.00</b></div><div class="lpr-r"><span>VAT</span><b>Not registered</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div>'+
-'<div class="lpr-r"><span>Your commission (10%)</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00 <small>≈ LKR 54,180</small></b></div><p class="kf-h">Paid in LKR at the rate on payout day. Your commission rate is set in your partner agreement.</p></div>')}
+'<div class="lpr"><div class="lpr-h">How this price works</div><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee, paid by the traveller</span><b>+ US$20.00</b></div><div class="lpr-r"><span>VAT</span><b>Not registered</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div>'+
+'<div class="lpr-r"><span>Your commission</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00 <small>≈ LKR 54,180</small></b></div><p class="kf-h">Paid in LKR at the rate on payout day. Your commission rate is set in your partner agreement.</p></div>')}
 {footer(left='All done on this step',cta='Continue to what\'s included')}'''
 L2=TB()+'<div class="kw">'+steps(2,(1,))+'<div>'+S2+'</div>'+right([('Private or group','ok','Private'),('Format and times','ok','7 AM · 4 h'),('Who can join','ok','1 to 6'),('Price','ok','US$200')])+'</div>'
 
@@ -162,7 +162,7 @@ P1=mtop()+mstep(1,'Basics')+f'''<div class="mb"><div class="mpv">{ic("compass","
 P2=mtop()+mstep(2,'Itinerary and price')+f'''<div class="mb">
 {sec('Private or group?','',cards([('Private','One price for the whole group.'),('Group','Priced per person.')],on=0,cols=1))}
 {sec('Your price','Before our commission. No VAT.',field('Price for the whole group',inp('200.00'))+field('Currency',sel('US$ · US dollar'))+
-'<div class="lpr"><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee (10%)</span><b>+ US$20.00</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div><div class="lpr-r"><span>Commission (10%)</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00</b></div><p class="kf-h">≈ LKR 54,180, paid in LKR on payout day.</p></div>')}</div>
+'<div class="lpr"><div class="lpr-r"><span>Your price</span><b>US$200.00</b></div><div class="lpr-r"><span>Platform fee</span><b>+ US$20.00</b></div><div class="lpr-r tot"><span>Travellers pay</span><b>US$220.00</b></div><div class="lpr-r"><span>Commission</span><b>− US$20.00</b></div><div class="lpr-r tot g"><span>You receive</span><b>US$180.00</b></div><p class="kf-h">≈ LKR 54,180, paid in LKR on payout day.</p></div>')}</div>
 <div class="mfb"><span class="kb">Back</span><span class="kb pri">Continue</span></div>'''
 
 L0='''<div class="fig-frame doc" id="l0" data-name="L0 · Notes · adding an experience and sending it for review" style="width:1440px;background:#fff"><div class="kdoc">
