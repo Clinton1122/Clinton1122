@@ -1,0 +1,13 @@
+<style id="dec14">
+:root{--h:Inter,system-ui,sans-serif!important;--t:Inter,system-ui,sans-serif!important}
+body,body *{font-family:Inter,system-ui,sans-serif!important}
+h1,h2,h3{letter-spacing:-.02em!important}
+.krl{border:1px solid var(--line);border-radius:12px;background:#fff}
+.krl>div{padding:14px 16px}.krl>div+div{border-top:1px solid var(--line)}
+.krl b{display:block;font-size:15px;line-height:1.4;font-weight:700;color:var(--ink)}
+.krl .kf-h{margin-top:2px}
+.kc span.koth{border-style:dashed;border-color:#C43D12;color:#C43D12;font-weight:700}
+.kx-x{font-style:normal;margin-left:6px;font-size:15px;line-height:1}
+.koin{max-width:360px;color:var(--mut)}
+.zchip{white-space:nowrap;flex:none}
+</style>

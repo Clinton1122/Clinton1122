@@ -4,10 +4,10 @@ Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start h
 
 | Area | Where | Contains |
 |---|---|---|
-| A · Web (desktop) · light mode | top left | 148 frames |
-| C · Phone · light mode | top right | 148 frames |
-| B · Web (desktop) · dark mode | bottom left | 130 frames (no dark PDFs, emails, notes or the printable guest sheet) |
-| D · Phone · dark mode | bottom right | 148 frames |
+| A · Web (desktop) · light mode | top left | 153 frames |
+| C · Phone · light mode | top right | 155 frames |
+| B · Web (desktop) · dark mode | bottom left | 135 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 155 frames |
 
 Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
@@ -21,6 +21,8 @@ Each area has one row per user (Traveller, Partner, Admin) with a large label. I
 A phone screen has the same code as its web screen. A phone screen's name ends in "· phone", and a dark screen's name ends in "· dark". Details: `all-screens-13-dec/README.md`.
 
 **Prototype:** all four areas are clickable. In Present mode the flow list has one starting point per flow, named "Web · light · …", "Web · dark · …", "Phone · light · …" and "Phone · dark · …" (132 in total). Main buttons go to the next screen, Back, Cancel and Close go back, and sidebar, tab bar and admin menu items open their section. State screens without a button move on with a click anywhere. Links stay inside their own area. The only exceptions: web T6.1 (email) opens the T6.2 phone dashboard, and web dark links to PDFs and the guest sheet open the light versions, because those documents only exist in light.
+
+**14 Dec round** (`round-14-dec/README.md`): new state frames L2.1, L2.2, L3.1, L4.1, L4.2, L10.1 (phone) and T7.0a–c (phone), plus updated J6–J15, L6 and A11.1. Traveller dark mode has two new tokens, canvas and field.
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
