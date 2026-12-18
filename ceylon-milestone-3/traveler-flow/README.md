@@ -34,6 +34,17 @@ Built from the approved Milestone 2 traveller site templates (homepage, category
 
 Assumptions to confirm with Akila: taxi priced per route for the whole vehicle; hire priced per day; drivers always included (no self-drive); 60 minutes' free airport wait; short stops up to 30 minutes included; the partner confirms within 24 hours, otherwise the booking is released automatically.
 
-Next: TR4 checkout and confirmation for transport, vehicle hire results and listing (per day), then the partner side ("Add a vehicle", like "Add an experience").
+## TR 4–5 · Transport checkout and confirmation (17 Dec)
 
-`src/gen_tr1.py` (search and results) and `src/gen_tr3.py` (listing) generate the pages from the Milestone 2 source; `src/cap_tr.js` freezes them into fixed-width frames for Figma.
+From the approved Milestone 2 checkout and confirmation. Same four steps, sign-in, payment methods, promo code, fees and VAT, pay later and cancellation rules. Web and phone, light and dark.
+
+- **TR4.1 · Trip details** (step 2, in place of Pickup): flight number (optional) and the landing time from the booking, drop-off address (or "tell the driver on the day"), children's ages for free child seats (only when children are booked), notes for the partner, and a line on when the driver's details appear.
+- **TR4.2 · When to pay** and **TR4.3 · Payment**: unchanged from experiences, shown with pay later.
+- Summary: the vehicle (photo placeholder), the route, date, pickup time and journey length, passengers and bags, one line for the vehicle price.
+- **TR5.1 · Booking confirmed** (pay later): "Your ride" with pickup at arrivals and the flight, drop-off, passengers and partner. What happens next adds: the partner confirms within 24 hours (or it's released automatically, not charged, with an email), the driver is added, then meeting the driver at arrivals. "Your driver" shows "Not added yet" until the partner adds them (TF 7 shows the card once added).
+
+Found while building: on the approved Experiences checkout, step 4 (payment) is 22 px wider than a 390 px phone screen, because the card logos don't wrap. Fixed only on the transport checkout (the logos wrap); the approved page is unchanged and needs the same one-line fix.
+
+Next: vehicle hire results and listing (priced per day), then the partner side ("Add a vehicle", like "Add an experience").
+
+`src/gen_tr1.py` (search and results), `src/gen_tr3.py` (listing) and `src/gen_tr4.py` (checkout and confirmation) generate the pages from the Milestone 2 source; `src/cap_tr.js` freezes them into fixed-width frames for Figma.

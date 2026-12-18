@@ -11,13 +11,19 @@ const JOBS0=[
  ['results-phone','Ceylon-Transport.html',390,[['TR2.1 · Results, Airport to Kandy','page']]],
  ['listing-web','Ceylon-Transport-Listing.html',1440,[['TR3.1 · Vehicle listing and booking box','page'],['TR3.2 · Passengers and bags','clip',"document.getElementById('f-gst').click()"],['TR3.3 · Pickup time','clip',"document.getElementById('f-time').click()"]]],
  ['listing-phone','Ceylon-Transport-Listing.html',390,[['TR3.1 · Vehicle listing','page'],['TR3.2 · Booking sheet','sheet'],['TR3.3 · Passengers and bags','sheet',"document.getElementById('f-gst').click()"]]],
+ ['checkout-web','Ceylon-Transport-Checkout.html#d=2026-10-24&t=10:30&a=2&c=1&bags=3&p=flexible&b=1&v=1',1440,[['TR4.1 · Checkout, trip details','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=1;step=2;render();scrollTo(0,0)"],['TR4.2 · Checkout, when to pay','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=2;step=3;payLater=true;render();scrollTo(0,0)"],['TR4.3 · Checkout, payment','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=3;step=4;payLater=true;render();scrollTo(0,0)"]]],
+ ['confirm-web','Ceylon-Transport-Confirmation.html#ref=CNT40518227&d=2026-10-24&t=10:30&a=2&c=1&bags=3&p=flexible&b=1&v=1&later=1&fn=John&em=john.carter%40example.com&flt=UL%20504',1440,[['TR5.1 · Booking confirmed, pay later','page']]],
+ ['checkout-phone','Ceylon-Transport-Checkout.html#d=2026-10-24&t=10:30&a=2&c=1&bags=3&p=flexible&b=1&v=1',390,[['TR4.1 · Checkout, trip details','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=1;step=2;render();scrollTo(0,0)"],['TR4.2 · Checkout, when to pay','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=2;step=3;payLater=true;render();scrollTo(0,0)"],['TR4.3 · Checkout, payment','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#flt').value='UL 504';$('#hotel').value='The Radh Hotel, Kandy';$('#kage').value='4';doneUpTo=3;step=4;payLater=true;render();scrollTo(0,0)"]]],
+ ['confirm-phone','Ceylon-Transport-Confirmation.html#ref=CNT40518227&d=2026-10-24&t=10:30&a=2&c=1&bags=3&p=flexible&b=1&v=1&later=1&fn=John&em=john.carter%40example.com&flt=UL%20504',390,[['TR5.1 · Booking confirmed, pay later','page']]],
 ];
 async function grabPage(p,file,W,frames,theme){
-  await p.goto('file://'+D+file+'?theme='+theme);await p.waitForTimeout(800);
+  const [fp,fh]=file.split('#');const url='file://'+D+fp+'?theme='+theme+(fh?'#'+fh:'');
+  await p.goto(url);await p.reload();await p.waitForTimeout(800);
   const out=[];
   for(const [name,mode,setup] of frames){
     if(setup){await p.evaluate(setup);await p.waitForTimeout(300)}
     const h=await p.evaluate(([mode,W,H])=>{
+      document.querySelectorAll('input,textarea,select').forEach(i=>{if(i.type==='checkbox'||i.type==='radio'){i.checked?i.setAttribute('checked',''):i.removeAttribute('checked')}else if(i.tagName==='TEXTAREA'){i.textContent=i.value}else if(i.tagName==='SELECT'){[...i.options].forEach(o=>o.selected?o.setAttribute('selected',''):o.removeAttribute('selected'))}else i.setAttribute('value',i.value)});
       const kill=['[hidden]','#proto','#fsearch','#mscrim','#modal','#gm','#vw','.toast','#toast','.spop'];
       const clone=document.body.cloneNode(true);
       kill.forEach(s=>clone.querySelectorAll(s).forEach(e=>e.remove()));
@@ -43,7 +49,7 @@ async function grabPage(p,file,W,frames,theme){
       return {inner,style};
     },[mode,W,W<600?PH_H:WEB_H]);
     out.push(`<div class="fig-frame" data-theme="${theme}" data-name="${name}${theme==='dark'?' · dark':''}" style="${h.style}">${h.inner}</div>`);
-    if(setup){await p.goto('file://'+D+file+'?theme='+theme);await p.waitForTimeout(700)}
+    if(setup){await p.goto(url);await p.reload();await p.waitForTimeout(700)}
   }
   return out;
 }
@@ -54,7 +60,7 @@ async function grabPage(p,file,W,frames,theme){
   const errs=[];p.on('pageerror',e=>errs.push(e.message));
   let fr=[];
   for(const th of ['light','dark']){fr=fr.concat(await grabPage(p,file,W,frames,th));if(file2)fr=fr.concat(await grabPage(p,file2,W,frames2,th));}
-  await p.goto('file://'+D+file+'?theme=light');await p.waitForTimeout(500);
+  await p.goto('file://'+D+file.split('#')[0]+'?theme=light');await p.waitForTimeout(500);
   const css=await p.evaluate(([W,H])=>{
     const ser=rules=>[...rules].map(r=>{if(r.type===4)return matchMedia(r.conditionText||r.media.mediaText).matches?ser(r.cssRules):'';return r.cssText}).join('\n');
     let s=[...document.styleSheets].map(sh=>{try{return ser(sh.cssRules)}catch(e){return ''}}).join('\n');

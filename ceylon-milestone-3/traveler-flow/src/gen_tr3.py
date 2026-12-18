@@ -176,7 +176,7 @@ H=must(H,"$('#bill').innerHTML=`<div><span class=\"k\">${S.adults} adult${S.adul
  "$('#bill').innerHTML=`<div><span class=\"k\">Private van, one way</span><span>${fmt(l.a)}</span></div>`+")
 H=must(H,":'per adult'}</small>",":'for the van'}</small>")
 H=must(H,"if(x.g){S[x.g]+=+x.d;renderGst();renderWidget();return}","if(x.g){T[x.g]+=+x.d;renderGst();renderWidget();return}")
-H=must(H,"location.href='checkout.html#'+new URLSearchParams({d:S.date,t:S.time,a:S.adults,c:S.children,","location.href='checkout.html#'+new URLSearchParams({d:S.date,t:S.time,a:T.adults,c:T.children,bags:T.bags,")
+H=must(H,"location.href='checkout.html#'+new URLSearchParams({d:S.date,t:S.time,a:S.adults,c:S.children,","location.href='transport-checkout.html#'+new URLSearchParams({d:S.date,t:S.time,a:T.adults,c:T.children,bags:T.bags,")
 # host card
 H=must(H,'<span class="av">AP<span class="vf"','<span class="av">HC<span class="vf"')
 H=must(H,'<p class="hs">Licensed guide in Kandy · Hosting since 2019</p>','<p class="hs">Transport partner in Kandy · On Ceylon Nooks since 2019 · 6 vehicles, 5 drivers</p>')
