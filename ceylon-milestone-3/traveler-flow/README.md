@@ -73,4 +73,4 @@ The Milestone 2 base already matches the site for page, paper, ink, body, muted,
 | input, dark | #3F3F46 | #6B6B73 |
 | dark surfaces | paper #17171A, border #2C2C31 (Milestone 2) | 14 Dec override: paper #1F1F24, border #3A3A41, field #111114 |
 
-To check with Akila: the site's dark values differ from the 14 Dec dark-mode corrections applied to the traveller frames in Figma (paper #1F1F24, border #3A3A41, input #62626B, field #111114). Those Figma frames are unchanged. The approved Milestone 2 frames also still show the brighter #F15623 buttons. The site's dashboard tokens (cn-*) are noted for the partner side.
+Akila, 18 Dec: the tokens page is the traveller end, so traveller screens follow it, including over the 14 Dec dark values. The partner and admin dashboards keep the Milestone 3 dashboard colours, and the Transport partner and admin screens use those too. New colours are fine where new features need them; they get added to the token list. The approved Milestone 2/3 traveller frames in Figma are unchanged (still the older button orange and 14 Dec dark values).
