@@ -1,6 +1,7 @@
 # Transport flow, step 1 (17 Dec): search with a Transport tab, and transport results.
 # Built from the approved Milestone 2 templates (homepage.html, category.html); only transport parts change.
 import os,re,sys
+SITE=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site_tokens.css')).read()
 P=sys.argv[1]  # .../ceylon-milestone-2/src/pages
 def rd(n):return open(os.path.join(P,n)).read()
 def must(s,a,b,c=1):
@@ -25,8 +26,6 @@ def tsearch(mode,ctx):
     st='' if ctx=='panel' else f' style="grid-template-columns:{cols}"'
     return f'<form class="search tsearch {ctx}" role="search" autocomplete="off">{tabs}{seg}<div class="{cls}"{st}>{"".join(f)}<button class="btn primary sgo" type="submit">{SVG("search")}<span>Search</span></button></div></form>'
 TCSS='''
-/* dark mode: Akila's 14 Dec traveller tokens (canvas, paper, field, border, input), local to the transport pages */
-html[data-theme=dark]{--cn-page:#0E0E10;--cn-paper:#1F1F24;--dk-paper:#1F1F24;--cn-border:#3A3A41;--dk-border:#3A3A41;--cn-input:#62626B;--dk-input:#62626B;--dk-field:#111114;--dk-glass:rgba(31,31,36,.9)}
 /* ===== Transport search (17 Dec): same .search/.stabs/.sf styles as the homepage, plus a taxi or hire switch ===== */
 .tseg{display:inline-flex;gap:4px;padding:4px;margin:0 4px 10px;border-radius:999px;background:var(--dk-soft,#F4F4F5)}
 .tseg button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:8px 14px;border-radius:999px;font:600 13.5px var(--text);color:var(--cn-muted);cursor:pointer;white-space:nowrap}
@@ -57,7 +56,7 @@ form_start=H.index('<form class="search" id="hero-search"');form_end=H.index('</
 orig=H[form_start:form_end]
 for mode in ('taxi','hire'):
     h=H[:form_start]+tsearch(mode,'home')+orig.replace('<form class="search" id="hero-search"','<form class="search" id="hero-search" hidden',1)+H[form_end:]
-    h=h.replace('</style>',TCSS+'</style>',1)
+    h=h.replace('</style>',TCSS+SITE+'</style>',1)
     h=must(h,'aria-label="Search experiences"><svg class="i"><use href="#i-search"/></svg>Search experiences</button>','aria-label="Search transport"><svg class="i"><use href="#i-search"/></svg>Search transport</button>')
     h=must(h,".observe($('#hero-search'));",".observe($('.tsearch'));")
     h=must(h,'<div class="squick" id="squick"><span>Popular:</span><a href="category.html">Sigiriya</a><a href="category.html">Whale watching</a><a href="category.html">3-day tours</a><a href="category.html">Ella Rock hike</a><a href="category.html">Yala safari</a></div>',
@@ -176,6 +175,6 @@ PCSS="""
 .tfields.col .sgo{margin:8px;min-height:52px}
 @media (max-width:600px){.tsearch.panel{margin-top:0}.tfields.col{grid-template-columns:1fr}.tfields.col .sf{border-right:0!important;border-bottom:1px solid var(--cn-border)!important}.tfields.col .sf:nth-of-type(1){border-radius:18px 18px 0 0}}
 """
-C=C.replace('</style>',BASE_S+TCSS+VCSS+PCSS+'</style>',1)
+C=C.replace('</style>',BASE_S+TCSS+VCSS+PCSS+SITE+'</style>',1)
 open(os.path.join(P,'transport.html'),'w').write(C)
 print('ok')

@@ -1,0 +1,8 @@
+/* Traveller tokens from the finished site (dev2.ceylonnooks.com/design-tokens, Akila 18 Dec).
+   The Milestone 2 base already matches the site for page, paper, ink, body, muted, border, primary-text and tint,
+   in light and dark. Only the differences are set here. */
+:root{--dk-faint:#71717A}                                   /* subtle: field prompts, placeholders */
+html[data-theme=dark]{--cn-input:#3F3F46;--dk-input:#3F3F46; /* input */
+  --dk-faint:#8E8E96}                                        /* subtle */
+.btn.primary{background:#D4431A;border-color:#D4431A}       /* primary-fill: white text on orange */
+.btn.primary:hover{background:#BF3A14;border-color:#BF3A14} /* primary-fill-hover */

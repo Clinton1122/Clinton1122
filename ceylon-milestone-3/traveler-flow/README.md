@@ -34,7 +34,7 @@ Experiences, Transport and Stays are three separate flows that travellers search
 
 ## TR 1–3 · Transport, traveller side (17 Dec)
 
-Built from the approved Milestone 2 traveller site templates (homepage, category, listing) and its shared booking rules, which are unchanged. Only the transport content is new. Web and phone, light and dark. Dark uses Akila's 14 Dec traveller tokens (canvas #0E0E10, paper #1F1F24, field #111114, border #3A3A41, input #62626B), set only on these pages.
+Built from the approved Milestone 2 traveller site templates (homepage, category, listing) and its shared booking rules, which are unchanged. Only the transport content is new. Web and phone, light and dark. Colours follow the finished site's traveller tokens (see Tokens below).
 
 - **TR1.1 / TR1.2 · Search.** The homepage search gets tabs: Experiences, Transport, Stays (coming soon). Transport has a Taxi or Vehicle hire with driver switch. Taxi: From, To (swap), Pickup date and time, Passengers and bags. Hire: Pick up from, Start, For (days), Passengers and bags. Popular searches become routes.
 - **TR2.1 · Results** (Airport to Kandy). Same layout as the category page: route hero with the search box, vehicle type chips (cars, vans, mini-coaches), filters (driver language, luggage, price, free cancellation, pay later, child seat, SLTDA registered driver), sort (adds Most seats). Cards show vehicle type and seats, rating, model, large bags, A/C, partner and languages, the policy pill, and one price for the vehicle for this trip.
@@ -57,3 +57,20 @@ Found while building: on the approved Experiences checkout, step 4 (payment) is 
 Next: vehicle hire results and listing (priced per day), then the partner side ("Add a vehicle", like "Add an experience").
 
 `src/gen_tr1.py` (search and results), `src/gen_tr3.py` (listing) and `src/gen_tr4.py` (checkout and confirmation) generate the pages from the Milestone 2 source; `src/cap_tr.js` freezes them into fixed-width frames for Figma.
+
+
+## Tokens (18 Dec)
+
+Akila shared the tokens used on the finished traveller site: https://dev2.ceylonnooks.com/design-tokens. All Transport screens now follow them, and the rest of the flow will too. They live in `src/site_tokens.css`, which all three generators load.
+
+The Milestone 2 base already matches the site for page, paper, ink, body, muted, border, primary text and tint, in light and dark. The differences, now applied:
+
+| Token | Site value | Before |
+|---|---|---|
+| primary-fill (button orange, white text) | #D4431A, hover #BF3A14 | #F15623, hover #D9481A |
+| subtle (placeholders), light | #71717A | #A3A3A3 |
+| subtle, dark | #8E8E96 | #74747C |
+| input, dark | #3F3F46 | #6B6B73 |
+| dark surfaces | paper #17171A, border #2C2C31 (Milestone 2) | 14 Dec override: paper #1F1F24, border #3A3A41, field #111114 |
+
+To check with Akila: the site's dark values differ from the 14 Dec dark-mode corrections applied to the traveller frames in Figma (paper #1F1F24, border #3A3A41, input #62626B, field #111114). Those Figma frames are unchanged. The approved Milestone 2 frames also still show the brighter #F15623 buttons. The site's dashboard tokens (cn-*) are noted for the partner side.

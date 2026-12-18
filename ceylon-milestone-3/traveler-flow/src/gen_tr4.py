@@ -1,12 +1,12 @@
 # Transport flow, step 4 (17 Dec): checkout and confirmation for a transport booking.
 # Built from the approved Milestone 2 checkout.html and confirmation.html; booking.js is unchanged.
 import os,re,sys
+SITE=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site_tokens.css')).read()
 P=sys.argv[1]
 def must(s,a,b,c=1):
     assert s.count(a)==c,(s.count(a),a[:100]);return s.replace(a,b)
 def rx(s,pat,rep):
     n=len(re.findall(pat,s,flags=re.S));assert n==1,(n,pat[:80]);return re.sub(pat,lambda m:rep,s,flags=re.S)
-DARK='html[data-theme=dark]{--cn-page:#0E0E10;--cn-paper:#1F1F24;--dk-paper:#1F1F24;--cn-border:#3A3A41;--dk-border:#3A3A41;--cn-input:#62626B;--dk-input:#62626B;--dk-field:#111114;--dk-glass:rgba(31,31,36,.9)}'
 VPH='''.vph{display:grid;place-items:center;background:var(--dk-soft,#F4F4F5);border:1px solid var(--cn-border);color:var(--cn-muted);flex:none}
 .vph .i{width:30px;height:30px;stroke-width:1.4}
 '''
@@ -72,7 +72,7 @@ CK_CSS='''
 #land[readonly]{color:var(--cn-ink);background:var(--dk-soft,#F4F4F5)}
 /* phones: the card logos wrap instead of pushing the payment step wider than the screen (the approved checkout has the same overflow at 390) */
 @media (max-width:600px){.pmr{min-width:0}.pmr .logo-pay{flex-wrap:wrap;justify-content:flex-end;min-width:0;flex-shrink:1}}
-'''+DARK+'\n'
+'''+SITE+'\n'
 C=C.replace('</style>',CK_CSS+'</style>',1)
 open(os.path.join(P,'transport-checkout.html'),'w').write(C)
 # ================= confirmation
@@ -108,7 +108,7 @@ CF_CSS='''
 .av.drv{background:var(--dk-soft,#F4F4F5);color:var(--cn-muted);border:1.5px dashed var(--cn-input)}
 .hostc+p+.mbs{margin-top:12px}
 @media (max-width:600px){.trip .vph{width:100%}}
-'''+DARK+'\n'
+'''+SITE+'\n'
 F=F.replace('</style>',CF_CSS+'</style>',1)
 body=re.sub(r'<style>.*?</style>','',F,flags=re.S)
 for w in ['Aravinda','Kandy Cultural City Tour']:

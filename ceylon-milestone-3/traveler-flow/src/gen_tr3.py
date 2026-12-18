@@ -1,6 +1,7 @@
 # Transport flow, step 3 (17 Dec): one vehicle's listing with the booking box.
 # Built from the approved Milestone 2 listing.html; the booking rules (booking.js) are unchanged.
 import os,re,sys
+SITE=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site_tokens.css')).read()
 P=sys.argv[1]
 def must(s,a,b,c=1):
     assert s.count(a)==c,(s.count(a),a[:90]);return s.replace(a,b)
@@ -209,8 +210,7 @@ CSS='''
 .route .rchg{font-size:13.5px;font-weight:600;color:var(--cn-primary-text);text-decoration:underline;text-underline-offset:3px}
 .gnote{font-size:13px;color:var(--cn-muted);margin:10px 0 0}
 #pop-gst .gst+.gst{margin-top:0}
-html[data-theme=dark]{--cn-page:#0E0E10;--cn-paper:#1F1F24;--dk-paper:#1F1F24;--cn-border:#3A3A41;--dk-border:#3A3A41;--cn-input:#62626B;--dk-input:#62626B;--dk-field:#111114;--dk-glass:rgba(31,31,36,.9)}
 '''
-H=H.replace('</style>',CSS+'</style>',1)
+H=H.replace('</style>',CSS+SITE+'</style>',1)
 open(os.path.join(P,'transport-listing.html'),'w').write(H)
 print('ok')
