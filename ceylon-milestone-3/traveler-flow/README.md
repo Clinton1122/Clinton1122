@@ -71,6 +71,8 @@ Figma section: "Transport · vehicle hire by the day". Made from the taxi pages 
 
 Assumptions to confirm with Akila: priced per day for the whole vehicle; 1 to 14 days; 150 km a day included, counted over the whole trip, then USD 0.30 a km paid to the partner at the end; the driver's meals and room included; the same driver for the whole hire; drop-off can be somewhere other than the start.
 
+**Parked (Akila, 18 Dec, comment 09):** travellers may also hire vehicles without a driver and should be able to search for either or both. Akila then remembered that hire with a driver was planned as part of the Experiences flow, and is checking his notes. The vehicle hire screens stay as they are until he decides.
+
 ## Tokens (18 Dec)
 
 Akila shared the tokens used on the finished traveller site: https://dev2.ceylonnooks.com/design-tokens. All Transport screens now follow them, and the rest of the flow will too. They live in `src/site_tokens.css`, which all three generators load.
