@@ -59,6 +59,18 @@ Next: vehicle hire results and listing (priced per day), then the partner side (
 `src/gen_tr1.py` (search and results), `src/gen_tr3.py` (listing) and `src/gen_tr4.py` (checkout and confirmation) generate the pages from the Milestone 2 source; `src/cap_tr.js` freezes them into fixed-width frames for Figma.
 
 
+## TR 6–8 · Vehicle hire with a driver, priced per day (18 Dec)
+
+Figma section: "Transport · vehicle hire by the day". Made from the taxi pages (`src/gen_tr6.py`), so the layout, booking rules, fees, VAT, policy and pay later are the same. The booking rules count one unit per day (5 days × USD 55).
+
+- **TR6.1 · Results** (Kandy, 5 days from Mon 26 Oct): hire search in the hero, cards show the day rate, the total for the trip and the daily km allowance. "Good to know" covers the driver staying with you, the daily price and planning around 150 km a day.
+- **TR7.1 · Listing**: from 1 to 14 days, 150 km a day included, driver's meals and room included. How it works: book and share a rough plan, driver on the booking, day 1 pickup, last-day drop-off and settling extra km. Hire questions and reviews.
+- **TR7.2 · Dates and days**: one popover for the start date and number of days, with the range shaded on the calendar. Pickup time is for day 1.
+- **TR8.1 · Checkout, trip details**: pickup address for day 1, drop-off on the last day (back in Kandy, the airport, or somewhere else), a rough plan for the days, children's ages, notes. Summary: dates, pickup, "5 days × USD 55" and a line on extra distance.
+- **TR8.2 · Booked**: dates, pickup, drop-off, passengers, partner; the timeline adds day 1 pickup and the last-day drop-off with extra km.
+
+Assumptions to confirm with Akila: priced per day for the whole vehicle; 1 to 14 days; 150 km a day included, counted over the whole trip, then USD 0.30 a km paid to the partner at the end; the driver's meals and room included; the same driver for the whole hire; drop-off can be somewhere other than the start.
+
 ## Tokens (18 Dec)
 
 Akila shared the tokens used on the finished traveller site: https://dev2.ceylonnooks.com/design-tokens. All Transport screens now follow them, and the rest of the flow will too. They live in `src/site_tokens.css`, which all three generators load.
