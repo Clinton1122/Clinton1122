@@ -88,3 +88,16 @@ The Milestone 2 base already matches the site for page, paper, ink, body, muted,
 | dark surfaces | paper #17171A, border #2C2C31 (Milestone 2) | 14 Dec override: paper #1F1F24, border #3A3A41, field #111114 |
 
 Akila, 18 Dec: the tokens page is the traveller end, so traveller screens follow it, including over the 14 Dec dark values. The partner and admin dashboards keep the Milestone 3 dashboard colours, and the Transport partner and admin screens use those too. New colours are fine where new features need them; they get added to the token list. The approved Milestone 2/3 traveller frames in Figma are unchanged (still the older button orange and 14 Dec dark values).
+
+## TR 9 · Self-drive rental, and the brief's traveller page fixes (21 Dec)
+
+From Akila's My Transport brief. Figma section: "Transport · self-drive rental" (TR9.0 notes, TR1.3, TR9.1, TR9.2), web and phone, light and dark. Made from the vehicle hire page (`src/gen_tr9.py`), so the booking rules, fees, VAT, policy and pay later are unchanged.
+
+- **Search.** Every transport search now has a third option, Self-drive, next to Taxi and Vehicle hire with driver (comment 09). TR1.3 shows it picked: pick up at, pick-up, return, driver's age. TR1.1, TR1.2, TR2.1 and TR6.1 were re-captured with the option.
+- **TR9.1 · Self-drive listing** (Toyota Aqua hybrid, Arkam Sahdi Tours): "From USD 41.00 a day, fees included" (the day price the total adds up to); pick-up and return place; extras (child seat, extra driver, pick-up after 10 PM); "Every driver is 23 or older"; self-drive handover steps; the documents, including the Sri Lankan temporary licence with no fee; who can drive; deposit; "Response time about 10 min"; one rating figure.
+- **TR9.2** Pick-up and return dates (web), and the booking sheet with extras and the age check (phone).
+- **Review sub-ratings by type.** Self-drive: Vehicle condition, Cleanliness, Pick-up experience, Value for money, Ease of booking. Transfers and vehicle hire with driver: Professionalism, Safety, Punctuality, Vehicle comfort, Communication (TR3.1 and TR7.1 re-captured).
+
+Brief fixes 1 to 16: 1, 2, 7, 8, 9, 10, 12 on TR9; 3, 4, 5, 6, 11, 13, 14 already covered by TR1 to TR3 and the shared booking rules; 16 is the vehicle hire pages (TR6 to TR8), which the brief calls "Car with driver". 15 (the disclaimer's company name) waits for Akila.
+
+Two things to confirm: the traveller site's platform fee comes out lower than the 10% shown in the partner price box (US$41.00 against US$41.80 a day), and whether the traveller label should change from "Vehicle hire with driver" to the brief's "Car with driver".

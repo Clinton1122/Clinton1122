@@ -9,7 +9,7 @@ Built in batches:
 | 1 | **P13** Transport listings and the vehicle register | In Figma (web and phone, light and dark) |
 | 2 | **P14** Add Transport flow: type picker, steps 1 to 4 for each type, Review and submit | In Figma (web and phone, light and dark) |
 | 3 | **P15** Editing an approved listing: instant, review and locked sections, pending and paused states | In Figma (web and phone, light and dark) |
-| 4 | Traveller page fixes 1 to 16 and the car-with-driver page | Next |
+| 4 | Traveller page fixes 1 to 16 and the car-with-driver page | Done, see `traveler-flow/README.md` (TR 9) |
 
 ## P13 · Transport listings and vehicles
 

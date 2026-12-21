@@ -23,6 +23,10 @@ const JOBS0=[
  ['hire-checkout-phone','Ceylon-Transport-Hire-Checkout.html#days=5&d=2026-10-26&t=08:00&a=2&c=1&bags=3&p=flexible&b=1&v=1',390,[['TR8.1 · Hire checkout, trip details','page',"setSigned(true);$('#ph').value='+44 7700 900123';$('#hotel').value='The Radh Hotel, Kandy';document.querySelector('input[name=drop][value=cmb]').checked=true;$('#plan').value='Day 1 Sigiriya and Dambulla, Day 2 Polonnaruwa, Day 3 to Ella';$('#kage').value='4';doneUpTo=1;step=2;render();scrollTo(0,0)"]]],
  ['hire-confirm-web','Ceylon-Transport-Hire-Confirmation.html#ref=CNT40518390&days=5&drop=cmb&d=2026-10-26&t=08:00&a=2&c=1&bags=3&p=flexible&b=1&v=1&later=1&fn=John&em=john.carter%40example.com',1440,[['TR8.2 · Hire booked, pay later','page']]],
  ['hire-confirm-phone','Ceylon-Transport-Hire-Confirmation.html#ref=CNT40518390&days=5&drop=cmb&d=2026-10-26&t=08:00&a=2&c=1&bags=3&p=flexible&b=1&v=1&later=1&fn=John&em=john.carter%40example.com',390,[['TR8.2 · Hire booked, pay later','page']]],
+ ['self-home-web','Ceylon-Home-Transport-Self.html',1440,[['TR1.3 · Search, Transport tab, self-drive','hero']]],
+ ['self-home-phone','Ceylon-Home-Transport-Self.html',390,[['TR1.3 · Search, Transport tab, self-drive','hero']]],
+ ['self-listing-web','Ceylon-Transport-Self-Drive.html',1440,[['TR9.1 · Self-drive listing and booking box','page'],['TR9.2 · Pick-up and return dates','clip',"document.getElementById('f-date').click()"]]],
+ ['self-listing-phone','Ceylon-Transport-Self-Drive.html',390,[['TR9.1 · Self-drive listing','page'],['TR9.2 · Booking sheet, extras and age check','sheet']]],
 ];
 async function grabPage(p,file,W,frames,theme){
   const [fp,fh]=file.split('#');const url='file://'+D+fp+'?theme='+theme+(fh?'#'+fh:'');
