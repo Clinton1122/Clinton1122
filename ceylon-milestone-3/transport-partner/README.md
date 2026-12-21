@@ -83,3 +83,18 @@ An approved listing opens on an edit page, not back in the form. Editing never t
 | Phone | Edit page, pending, sent back, saved, pause sheet. |
 
 A first submission that fails shows as Not approved on Listings (P13.1) and reopens in the form (P14).
+
+## Experience flow fixes from the brief (21 Dec)
+
+Checked the approved Add an experience screens (L) against the brief's list:
+
+| Brief item | Where it stands |
+|---|---|
+| Step 4 ends in "Publish" | Already "Submit for review" (L5) |
+| Currency selector; funds 3 to 5 business days after | **Fixed in Figma:** the currency field on every price step (L2, L2.1 to L2.5, L10, L10.1, light and dark) is now a fixed "US dollars (USD)" with no dropdown, the hint reads "Prices are in USD. Travellers see their own currency.", and the payout line says "Paid in LKR on Tuesdays and Fridays." Nothing else on those frames changed |
+| "Require a deposit at booking" | Not in the designs |
+| "Continue to Logistic", grey stepper labels | Already "Continue to itinerary and price", named steps |
+| Infants "0-4" against "1-5" | One rule: "Infants under 5" |
+| Typos ("RequiredBe", "Itenerary", "canceled") | None in the designs |
+| Manual or auto-confirmation, availability calendar, listing preview | L4 confirmation cards, P12 Availability, L5 preview |
+| "$20/month" highlight | Left out (L0 notes) |
