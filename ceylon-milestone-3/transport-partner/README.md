@@ -8,8 +8,8 @@ Built in batches:
 |---|---|---|
 | 1 | **P13** Transport listings and the vehicle register | In Figma (web and phone, light and dark) |
 | 2 | **P14** Add Transport flow: type picker, steps 1 to 4 for each type, Review and submit | In Figma (web and phone, light and dark) |
-| 3 | Editing an approved listing: instant, review and locked sections, pending and paused states | Next |
-| 4 | Traveller page fixes 1 to 16 and the car-with-driver page | To do |
+| 3 | **P15** Editing an approved listing: instant, review and locked sections, pending and paused states | In Figma (web and phone, light and dark) |
+| 4 | Traveller page fixes 1 to 16 and the car-with-driver page | Next |
 
 ## P13 · Transport listings and vehicles
 
@@ -64,3 +64,22 @@ Built on the approved Add an experience screens (L1 to L5): same top bar, steppe
 Every section carries one of the brief's edit-rule tags: Goes live instantly (green), Needs review (amber), Locked after approval (red). Prices are in US$ without VAT; the price box shows what travellers pay and what the partner receives as amounts, with the brief's payout line. Blocked dates link to Availability (P12). Self-drive documents are fixed and shown: home licence, passport, and the Sri Lankan temporary licence from Colombo airport arrivals, with no fee.
 
 `src/gen_tadd.py` runs from the design scratch folder next to the other generators (gen_pph3, gen_lst, gen_kit, gen_trp), the same way as the earlier rounds.
+
+## P15 · Editing an approved listing
+
+An approved listing opens on an edit page, not back in the form. Editing never takes it off the site.
+
+| Frame | What it shows |
+|---|---|
+| P15.0 | Notes (web light only) |
+| P15.1 | Nothing pending. Three groups: Goes live instantly (prices, extras, deposit, confirmation, advance notice, blocked dates, pause), Needs review (title, overview, photos, inclusions, insurance wording, cancellation, locations, vehicles and drivers), Locked after approval (type, pricing model, make and model, plate) with Duplicate as new listing. |
+| P15.2, P15.3 | Changing the price inline, then "Live now. New bookings pay from US$46.20 a day. The 3 bookings already made keep their original terms." |
+| P15.4 | Review changes collected, with "Submit changes for review". |
+| P15.5 | Changes with our team: Live now and Proposed side by side, Withdraw changes. |
+| P15.6 | Sent back: red box with the reviewer's note, Discard changes. |
+| P15.7, P15.8 | Pause with an optional date to open again by itself; bookings already made go ahead. Paused state with Resume now. |
+| P15.9 | Changes approved: upcoming bookings keep the terms they were made under. |
+| P15.10 | Save failed, nothing changed. |
+| Phone | Edit page, pending, sent back, saved, pause sheet. |
+
+A first submission that fails shows as Not approved on Listings (P13.1) and reopens in the form (P14).

@@ -4,10 +4,10 @@ Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start h
 
 | Area | Where | Contains |
 |---|---|---|
-| A · Web (desktop) · light mode | top left | 195 frames |
-| C · Phone · light mode | top right | 177 frames |
-| B · Web (desktop) · dark mode | bottom left | 174 frames (no dark PDFs, emails, notes or the printable guest sheet) |
-| D · Phone · dark mode | bottom right | 177 frames |
+| A · Web (desktop) · light mode | top left | 206 frames |
+| C · Phone · light mode | top right | 182 frames |
+| B · Web (desktop) · dark mode | bottom left | 184 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 182 frames |
 
 Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
@@ -30,7 +30,7 @@ A phone screen has the same code as its web screen. A phone screen's name ends i
 
 **20 Dec** (`availability-20-dec/README.md`): new P12, Availability. One calendar per business profile, block dates that open again by themselves (web and phone, light and dark).
 
-**21 Dec** (`transport-partner/README.md`): new P13, Transport listings and the vehicle register, from Akila's My Transport brief (web and phone, light and dark). Then P14, Add transport: type picker, 4 steps for each type, review and the states around them.
+**21 Dec** (`transport-partner/README.md`): new P13, Transport listings and the vehicle register, from Akila's My Transport brief (web and phone, light and dark). Then P14, Add transport: type picker, 4 steps for each type, review and the states around them. Then P15, editing an approved listing.
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
@@ -65,6 +65,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | P12 | Partner · Availability: one calendar for the business, block dates (20 Dec) |
 | P13 | Partner · Transport: listings and the vehicle register (21 Dec) |
 | P14 | Partner · Add transport: type picker, steps 1 to 4 per type, review and submit (21 Dec) |
+| P15 | Partner · Edit an approved transport listing: instant, review and locked, pending, paused (21 Dec) |
 | A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
