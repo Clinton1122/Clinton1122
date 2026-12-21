@@ -1,13 +1,13 @@
-# Where everything is in Figma (updated 19 Dec)
+# Where everything is in Figma (updated 20 Dec)
 
 Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. The page has four areas. Web is on the left, phone on the right; light mode on top, dark mode below:
 
 | Area | Where | Contains |
 |---|---|---|
-| A · Web (desktop) · light mode | top left | 159 frames |
-| C · Phone · light mode | top right | 161 frames |
-| B · Web (desktop) · dark mode | bottom left | 141 frames (no dark PDFs, emails, notes or the printable guest sheet) |
-| D · Phone · dark mode | bottom right | 161 frames |
+| A · Web (desktop) · light mode | top left | 163 frames |
+| C · Phone · light mode | top right | 164 frames |
+| B · Web (desktop) · dark mode | bottom left | 144 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 164 frames |
 
 Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
@@ -27,6 +27,8 @@ A phone screen has the same code as its web screen. A phone screen's name ends i
 **18 Dec round** (`round-18-dec/README.md`): new state frames L2.3, L2.4, L2.5 (web and phone) and A10.2a, A10.2b (web and phone), plus updated J6, J10, L2, L2.1, L2.2, L10.1 and A10.2. Each in light and dark.
 
 **19 Dec** (`round-19-dec/README.md`): new A4.4, New listing review (web and phone, light and dark).
+
+**20 Dec** (`availability-20-dec/README.md`): new P12, Availability. One calendar per business profile, block dates that open again by themselves (web and phone, light and dark).
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
@@ -58,6 +60,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | J | Partner joining: business setup J5–J15 (11 Dec), after submitting J0–J4 (9 Dec) |
 | L | Partner · add an experience and send it for review, L0–L10 (11 Dec) |
 | P11 | Partner · Reviews: reply, ask us to remove, decisions (12 Dec) |
+| P12 | Partner · Availability: one calendar for the business, block dates (20 Dec) |
 | A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
