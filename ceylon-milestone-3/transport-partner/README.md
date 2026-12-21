@@ -7,8 +7,8 @@ Built in batches:
 | Batch | Section | Status |
 |---|---|---|
 | 1 | **P13** Transport listings and the vehicle register | In Figma (web and phone, light and dark) |
-| 2 | Add Transport flow: type picker, steps 1 to 4 for each type, Review and submit | Next |
-| 3 | Editing an approved listing: instant, review and locked sections, pending and paused states | To do |
+| 2 | **P14** Add Transport flow: type picker, steps 1 to 4 for each type, Review and submit | In Figma (web and phone, light and dark) |
+| 3 | Editing an approved listing: instant, review and locked sections, pending and paused states | Next |
 | 4 | Traveller page fixes 1 to 16 and the car-with-driver page | To do |
 
 ## P13 · Transport listings and vehicles
@@ -41,3 +41,26 @@ Decisions designed with the brief's recommended option: an expired document give
 Vehicle pictures are simple drawings by body type, standing in for the partner's photos, the same way the traveller transport pages show "Partner's photo of the vehicle".
 
 `src/gen_trp.py` builds the frames. It reuses `partner-dashboard/gen_dash.py` and the styles in `availability-20-dec/src/gen_avail.py`. Renders are in `screens/`.
+
+## P14 · Add transport
+
+Built on the approved Add an experience screens (L1 to L5): same top bar, stepper, sections, preview and footer. A type picker comes first, then 4 steps and Review and submit, so the stepper has 5 steps like experiences and phone reads "Step 2 of 5".
+
+| Frame | What it shows |
+|---|---|
+| P14.0 | Notes (web light only) |
+| P14.1 | Choose a type: self-drive rental, airport and private transfer, car with driver, each with an example. "You can't change the transport type after your listing is approved." and "Have a fixed route or itinerary? List it as an experience." |
+| P14.2 to P14.6 | Self-drive: core details, vehicle and service, logistics and policies, pricing and availability, review. Step 1 is the same for every type. |
+| P14.7 to P14.9 | Transfer: vehicle tiers and features, meeting points and booking, route prices. |
+| P14.10 to P14.13 | Car with driver: tiers, driver and meals; pick-up zone; day rate with km; review. |
+| P14.14 | Transfer review with 2 missing answers, in red, and Submit turned off. |
+| P14.15, P14.16 | Self-drive scooters (several identical scooters, helmets, pillion, licence rule) and bicycles (counted, sizes, youngest rider, per day only). |
+| P14.17 | Errors on Continue: overview with a phone number and a link blocked, too few photos. |
+| P14.18 | Transfer switched to "You accept each one", with the short-notice warning. |
+| P14.19 | Draft saved. |
+| P14.20 | After submitting: Listings, With our team, with "usually 1 to 2 working days". |
+| Phone | Type picker, step 1 errors, self-drive step 2, transfer tiers, car with driver day rate, review with missing answers, sent. |
+
+Every section carries one of the brief's edit-rule tags: Goes live instantly (green), Needs review (amber), Locked after approval (red). Prices are in US$ without VAT; the price box shows what travellers pay and what the partner receives as amounts, with the brief's payout line. Blocked dates link to Availability (P12). Self-drive documents are fixed and shown: home licence, passport, and the Sri Lankan temporary licence from Colombo airport arrivals, with no fee.
+
+`src/gen_tadd.py` runs from the design scratch folder next to the other generators (gen_pph3, gen_lst, gen_kit, gen_trp), the same way as the earlier rounds.
