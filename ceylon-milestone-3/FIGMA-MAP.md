@@ -1,13 +1,13 @@
-# Where everything is in Figma (updated 20 Dec)
+# Where everything is in Figma (updated 21 Dec)
 
 Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. The page has four areas. Web is on the left, phone on the right; light mode on top, dark mode below:
 
 | Area | Where | Contains |
 |---|---|---|
-| A · Web (desktop) · light mode | top left | 163 frames |
-| C · Phone · light mode | top right | 164 frames |
-| B · Web (desktop) · dark mode | bottom left | 144 frames (no dark PDFs, emails, notes or the printable guest sheet) |
-| D · Phone · dark mode | bottom right | 164 frames |
+| A · Web (desktop) · light mode | top left | 174 frames |
+| C · Phone · light mode | top right | 170 frames |
+| B · Web (desktop) · dark mode | bottom left | 154 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 170 frames |
 
 Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
@@ -29,6 +29,8 @@ A phone screen has the same code as its web screen. A phone screen's name ends i
 **19 Dec** (`round-19-dec/README.md`): new A4.4, New listing review (web and phone, light and dark).
 
 **20 Dec** (`availability-20-dec/README.md`): new P12, Availability. One calendar per business profile, block dates that open again by themselves (web and phone, light and dark).
+
+**21 Dec** (`transport-partner/README.md`): new P13, Transport listings and the vehicle register, from Akila's My Transport brief (web and phone, light and dark).
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
@@ -61,6 +63,7 @@ Every frame name starts with a code: section, then number. Names read: code · s
 | L | Partner · add an experience and send it for review, L0–L10 (11 Dec) |
 | P11 | Partner · Reviews: reply, ask us to remove, decisions (12 Dec) |
 | P12 | Partner · Availability: one calendar for the business, block dates (20 Dec) |
+| P13 | Partner · Transport: listings and the vehicle register (21 Dec) |
 | A1 | Admin · Overview with KPIs, Finance (A1.3, reworked 7 Dec) and its period menu (A1.4) |
 | A2 | Admin · deciding a refund |
 | A3 | Admin · waiting on partners, applying together |
