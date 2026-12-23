@@ -26,3 +26,21 @@ Open questions for Akila:
 2. Stays: same calendar with one row per room or unit? Shown as "coming soon".
 
 `src/gen_avail.py` builds the frames; it reuses the partner shell from `partner-dashboard/gen_dash.py`. Renders are in `screens/`.
+
+## 23 Dec · completing the calendar (before the break, as Akila asked)
+
+| Frame | What it shows |
+|---|---|
+| P12.0 | Notes, updated with the new states |
+| P12.4 | Month view, with a day panel (the block, the booking that still goes ahead, Block more dates) |
+| P12.5 | Block dates with "Choose listings or vehicles": vehicles and experiences ticked separately; blocking a vehicle closes it on every listing that uses it |
+| P12.6 | Edit a block: shorter dates, when it opens again, the booking still in the dates, Remove block |
+| P12.7 | Remove a block: the dates open straight away; bookings aren't affected |
+| P12.8 | Days it runs and bookings a day, with a change for one date; goes live as soon as it's saved |
+| Phone | P12.5, P12.6 and P12.8 as sheets |
+
+Prototype: Month and By listing switch views; Choose listings or vehicles opens P12.5; Edit and Remove on a block open P12.6 and P12.7; the Dambulla row opens P12.8.
+
+Travellers see blocked and closed dates crossed out in the date picker, the same as sold-out dates on the traveller pages today (TR3, TR9.2), so no new traveller screen is needed.
+
+`src/gen_avail2.py` builds these frames from `gen_avail.py`.

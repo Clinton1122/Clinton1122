@@ -1,13 +1,13 @@
-# Where everything is in Figma (updated 21 Dec)
+# Where everything is in Figma (updated 23 Dec)
 
 Everything for Milestone 3 is on one page: **Milestone 3 · All designs (start here)**. The page has four areas. Web is on the left, phone on the right; light mode on top, dark mode below:
 
 | Area | Where | Contains |
 |---|---|---|
-| A · Web (desktop) · light mode | top left | 206 frames |
-| C · Phone · light mode | top right | 182 frames |
-| B · Web (desktop) · dark mode | bottom left | 184 frames (no dark PDFs, emails, notes or the printable guest sheet) |
-| D · Phone · dark mode | bottom right | 182 frames |
+| A · Web (desktop) · light mode | top left | 211 frames |
+| C · Phone · light mode | top right | 185 frames |
+| B · Web (desktop) · dark mode | bottom left | 189 frames (no dark PDFs, emails, notes or the printable guest sheet) |
+| D · Phone · dark mode | bottom right | 185 frames |
 
 Each area has one row per user (Traveller, Partner, Admin) with a large label. Inside a row the flow sections sit side by side, named "<flow> · web|phone · light|dark". Above the four areas:
 
@@ -31,6 +31,8 @@ A phone screen has the same code as its web screen. A phone screen's name ends i
 **20 Dec** (`availability-20-dec/README.md`): new P12, Availability. One calendar per business profile, block dates that open again by themselves (web and phone, light and dark).
 
 **21 Dec** (`transport-partner/README.md`): new P13, Transport listings and the vehicle register, from Akila's My Transport brief (web and phone, light and dark). Then P14, Add transport: type picker, 4 steps for each type, review and the states around them. Then P15, editing an approved listing.
+
+**23 Dec** (`availability-20-dec/README.md`): P12 completed: month view, block chosen listings or vehicles, edit and remove a block, days it runs and bookings a day.
 
 Colour variables (Light and Dark) and text styles live in the file's local variables and styles.
 
